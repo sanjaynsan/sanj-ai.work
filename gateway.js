@@ -388,4 +388,23 @@ document.addEventListener('DOMContentLoaded', function () {
     cards.forEach(function (card) { card.classList.add('visible'); });
     if (viewAllLink) viewAllLink.classList.add('visible');
   }
+
+  // ── CAREER JOURNEY: click an area or card to open its details (same as the category pages) ──
+  document.querySelectorAll('[data-tip]').forEach(function (area) {
+    area.addEventListener('click', function (e) {
+      var tipId = 'tip-' + area.getAttribute('data-tip');
+      var tip = document.getElementById(tipId);
+      if (!tip) return;
+      document.querySelectorAll('.tl-area-tip.visible').forEach(function (t) {
+        if (t.id !== tipId) t.classList.remove('visible');
+      });
+      tip.classList.toggle('visible');
+      e.stopPropagation();
+    });
+  });
+  document.addEventListener('click', function () {
+    document.querySelectorAll('.tl-area-tip.visible').forEach(function (t) {
+      t.classList.remove('visible');
+    });
+  });
 });

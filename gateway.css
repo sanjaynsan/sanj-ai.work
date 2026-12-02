@@ -9,6 +9,20 @@ body {
   overflow-x: hidden;
   font-family: 'Inter', sans-serif;
   color: #f1f5f9;
+  line-height: normal; /* shared.css sets 1.6; keep the hero and cards as they were */
+}
+
+/* ── ABOUT + CAREER JOURNEY (styles come from shared.css, like the category pages) ── */
+
+.home-about {
+  position: relative;
+  z-index: 1;               /* above the particle canvas */
+  --accent: #A78BFA;        /* violet, as on computation/ */
+  line-height: 1.6;         /* same as the category pages */
+}
+
+.home-about-intro {         /* About + Career Journey, inside the cards section, above the cards */
+  width: 100%;
 }
 
 /* ── HERO SECTION (full viewport) ── */
