@@ -2,6 +2,7 @@
   {
     "id": "aecai_01_ai_code_compliance",
     "title": "Ai Code Compliance",
+    "year": 2022,
     "category": "AEC AI",
     "order": 1,
     "coverImage": "projects/AECAI_01_AI_CODE_COMPLIANCE/cover.png",
@@ -20,6 +21,7 @@
   {
     "id": "aecai_02_text to cim(city information model)",
     "title": "Text To Cim(City Information Model)",
+    "year": 2022,
     "category": "AEC AI",
     "order": 2,
     "coverImage": "projects/AECAI_02_TEXT TO CIM(CITY INFORMATION MODEL)/cover.png",
@@ -51,6 +53,7 @@
   {
     "id": "aecautomation_01_guided_generative_design_workspace",
     "title": "Guided Generative Design Workspace",
+    "year": 2022,
     "category": "AEC Automation",
     "order": 1,
     "coverImage": "projects/AECAUTOMATION_01_GUIDED_GENERATIVE_DESIGN_WORKSPACE/cover.gif",
@@ -75,34 +78,61 @@
     ]
   },
   {
-    "id": "aecautomation_02_dfma (modular construction toolkit)",
-    "title": "Dfma (Modular Construction Toolkit)",
+    "id": "aecautomation_02_manai_ai_housing_feasibility_study_for_india",
+    "title": "Manai AI \u2014 Housing Feasibility Study for India",
+    "year": 2026,
     "category": "AEC Automation",
     "order": 2,
-    "coverImage": "projects/AECAUTOMATION_02_DFMA (MODULAR CONSTRUCTION TOOLKIT)/cover.png",
+    "coverImage": "projects/AECAUTOMATION_02_MANAI_AI_HOUSING_FEASIBILITY_STUDY_FOR_INDIA/cover.gif",
     "quote": {
-      "Desc": "\"DFMA (Modular Construction Toolkit) was a project developed in collaboration with CellCone Precast concrete housing company to automate Design for Manufacturing and Assembly workflows for modular construction housing. The toolkit generates optimized modular housing units that comply with manufacturing constraints and assembly guidelines while considering design manufacturability principles. Using parametric design tools integrated with Rhino and Grasshopper, the project created a generative design environment that produces diverse housing configurations from standardized manufacturing modules.",
-      "img01": "\"Workflow diagram showing the end-to-end DFMA process from site input and design provider specifications through manufacturing guidelines, generator design constraints, and output stages including documentation\"",
-      "img02": "\" The project resulted in a proof-of-concept demonstrating the feasibility of mass-customizable prefabricated housing solutions with web-based visualization and marketing capabilities through the ShapeDiver platform.\""
+      "Desc": "\"<strong>Feasibility for healthier homes.</strong> Manai AI is a live housing feasibility tool for India. Describe a plot (its size, which side the road is on, its setbacks), choose 1 to 3 bedrooms, a car park and a staircase, answer a few short questions, and Manai draws a grid of different buildable designs in seconds, each following local contextual construction rules.<br><br>Every design can then be checked for how it will feel to live in, for the homeowner's own city, across 112 places in India: which rooms the sun heats through the day, how the breeze moves through the house, and how much daylight each room gets. Inside a design, variations move the staircase or rearrange the living room, and rooms can be resized and changed with undo and redo.<br><br>The chosen house opens in 3D, furnished, in one of eight styles, with finishes to try on walls, floors and cabinets. Quantities come straight from the plan, a chat answers cost questions at the homeowner's own rate, and the plan downloads as an image, a PDF, a DXF drawing or a 3D model. The aim: healthier, happier homes, accessible to everyone.\"",
+      "img02": "\"Plans drawn by Manai, redrawn as the plot changes shape.\"",
+      "img03": "\"Manai runs in the browser on laptop, tablet and phone. Sign in with a Google account and start from your plot.\"",
+      "img04": "\"Plan: set up the site and the rooms step by step, and Manai generates a grid of designs to choose from, then refine the one you like.\"",
+      "img05": "\"Feel: Heat, Breeze and Light for the homeowner's own city. Here, a home in Chennai in May: the afternoon sun hits the west side and the kitchen becomes the hottest room. The views are estimates, made to compare designs before anything is built.\"",
+      "img06": "\"Chat and 3D: ask in plain English. Quantities come straight from the plan, the cost uses your own rate, and the whole house can be explored in 3D.\""
     },
     "media": [
       {
-        "type": "image",
-        "src": "projects/AECAUTOMATION_02_DFMA (MODULAR CONSTRUCTION TOOLKIT)/01_image.jpg"
+        "type": "link",
+        "src": "https://manai.city",
+        "label": "Try live: manai.city"
+      },
+      {
+        "type": "video",
+        "src": "projects/AECAUTOMATION_02_MANAI_AI_HOUSING_FEASIBILITY_STUDY_FOR_INDIA/01_splash.mp4"
       },
       {
         "type": "image",
-        "src": "projects/AECAUTOMATION_02_DFMA (MODULAR CONSTRUCTION TOOLKIT)/02_image.jpg"
+        "src": "projects/AECAUTOMATION_02_MANAI_AI_HOUSING_FEASIBILITY_STUDY_FOR_INDIA/03_devices.jpg"
+      },
+      {
+        "type": "video",
+        "src": "projects/AECAUTOMATION_02_MANAI_AI_HOUSING_FEASIBILITY_STUDY_FOR_INDIA/04_short_plan_to_grid.mp4"
+      },
+      {
+        "type": "video",
+        "src": "projects/AECAUTOMATION_02_MANAI_AI_HOUSING_FEASIBILITY_STUDY_FOR_INDIA/05_short_plan_to_feel.mp4"
+      },
+      {
+        "type": "video",
+        "src": "projects/AECAUTOMATION_02_MANAI_AI_HOUSING_FEASIBILITY_STUDY_FOR_INDIA/06_short_feel_to_3d.mp4"
+      },
+      {
+        "type": "link",
+        "src": "https://manai.city",
+        "label": "Try live: manai.city"
       },
       {
         "type": "image",
-        "src": "projects/AECAUTOMATION_02_DFMA (MODULAR CONSTRUCTION TOOLKIT)/cover.png"
+        "src": "projects/AECAUTOMATION_02_MANAI_AI_HOUSING_FEASIBILITY_STUDY_FOR_INDIA/cover.gif"
       }
     ]
   },
   {
     "id": "arch_01_cheers_stadium_(competition_zonal_winner)",
     "title": "Cheers Stadium (Competition Zonal Winner)",
+    "year": 2020,
     "category": "Architecture",
     "order": 1,
     "coverImage": "projects/ARCH_01_CHEERS_STADIUM_(Competition_zonal_winner)/cover.jpg",
@@ -152,6 +182,7 @@
   {
     "id": "arch_02_refound_retreat_city",
     "title": "Refound Retreat City",
+    "year": 2019,
     "category": "Architecture",
     "order": 2,
     "coverImage": "projects/ARCH_02_REFOUND_RETREAT_CITY/cover.jpg",
@@ -191,6 +222,7 @@
   {
     "id": "arch_03_hiatus_the office",
     "title": "Hiatus The Office",
+    "year": 2018,
     "category": "Architecture",
     "order": 3,
     "coverImage": "projects/ARCH_03_HIATUS_THE OFFICE/cover.jpg",
@@ -222,6 +254,7 @@
   {
     "id": "arch_04_the_diagrid_school",
     "title": "The Diagrid School",
+    "year": 2018,
     "category": "Architecture",
     "order": 4,
     "coverImage": "projects/ARCH_04_THE_DIAGRID_SCHOOL/cover.jpg",
@@ -250,6 +283,7 @@
   {
     "id": "arch_05_the_cuming_duality(competition_top_10)",
     "title": "The Cuming Duality(Competition Top 10)",
+    "year": 2021,
     "category": "Architecture",
     "order": 5,
     "coverImage": "projects/ARCH_05_THE_CUMING_DUALITY(Competition_Top_10)/cover.jpg",
@@ -278,6 +312,7 @@
   {
     "id": "fabrication_01_more than human_clay_printing \u2014 santa coloma, barcelona",
     "title": "More Than Human Clay Printing \u2014 Santa Coloma, Barcelona",
+    "year": 2024,
     "category": "Fabrication",
     "order": 1,
     "coverImage": "projects/FABRICATION_01_MORE THAN HUMAN_CLAY_PRINTING \u2014 Santa Coloma, Barcelona/cover.jpg",
@@ -310,6 +345,7 @@
   {
     "id": "fabrication_02_mass_customization_web_to_manufacture",
     "title": "Mass Customization Web To Manufacture",
+    "year": 2021,
     "category": "Fabrication",
     "order": 2,
     "coverImage": "projects/FABRICATION_02_MASS_CUSTOMIZATION_WEB_TO_MANUFACTURE/cover.png",
@@ -334,6 +370,7 @@
   {
     "id": "fabrication_03_printing_the_mines",
     "title": "Printing The Mines",
+    "year": 2019,
     "category": "Fabrication",
     "order": 3,
     "coverImage": "projects/FABRICATION_03_PRINTING_THE_MINES/cover.jpg",
@@ -370,6 +407,7 @@
   {
     "id": "fabrication_04_lexus",
     "title": "Lexus",
+    "year": 2019,
     "category": "Fabrication",
     "order": 4,
     "coverImage": "projects/FABRICATION_04_LEXUS/cover.jpg",
@@ -406,6 +444,7 @@
   {
     "id": "pi_01_heat_archipelagoes",
     "title": "Heat Archipelagoes",
+    "year": 2024,
     "category": "Planetary Computation",
     "order": 1,
     "coverImage": "projects/PI_01_HEAT_ARCHIPELAGOES/cover.gif",
@@ -466,6 +505,7 @@
   {
     "id": "pi_02_firelines \u2014 multi-scale wildfire risk intelligence",
     "title": "Firelines \u2014 Multi-Scale Wildfire Risk Intelligence",
+    "year": 2025,
     "category": "Planetary Computation",
     "order": 2,
     "coverImage": "projects/PI_02_FIRELINES \u2014 Multi-Scale Wildfire Risk Intelligence/cover.gif",
@@ -534,6 +574,7 @@
   {
     "id": "urban_01_generative_urban_planning_ al quoz, dubai",
     "title": "Generative Urban Planning  Al Quoz, Dubai",
+    "year": 2024,
     "category": "Urban Computation",
     "order": 1,
     "coverImage": "projects/URBAN_01_GENERATIVE_URBAN_PLANNING_ Al Quoz, Dubai/cover.gif",
@@ -569,6 +610,7 @@
   {
     "id": "urban_02_sounds_of_cities_gr\u00e0cia, barcelona",
     "title": "Sounds Of Cities Gr\u00e0cia, Barcelona",
+    "year": 2025,
     "category": "Urban Computation",
     "order": 2,
     "coverImage": "projects/URBAN_02_SOUNDS_OF_CITIES_Gr\u00e0cia, Barcelona/cover.png",
@@ -620,6 +662,7 @@
   {
     "id": "urban_03_safety_maps_jakarta, indonesia",
     "title": "Safety Maps Jakarta, Indonesia",
+    "year": 2025,
     "category": "Urban Computation",
     "order": 3,
     "coverImage": "projects/URBAN_03_SAFETY_MAPS_Jakarta, Indonesia/cover.gif",
@@ -661,6 +704,7 @@
   {
     "id": "urban_04_micromobility_validation_with_ai_agents_riyadh, saudi arabia",
     "title": "Micromobility Validation With Ai Agents Riyadh, Saudi Arabia",
+    "year": 2025,
     "category": "Urban Computation",
     "order": 4,
     "coverImage": "projects/URBAN_04_MICROMOBILITY_VALIDATION_WITH_AI_AGENTS_Riyadh, Saudi Arabia/cover.jpg",
@@ -724,6 +768,7 @@
   {
     "id": "urban_05_15_minute_city",
     "title": "15 Minute City",
+    "year": 2023,
     "category": "Urban Computation",
     "order": 5,
     "coverImage": "projects/URBAN_05_15_MINUTE_CITY/cover.png",
@@ -760,6 +805,7 @@
   {
     "id": "urban_06_data_analysis_barcelona_parking",
     "title": "Data Analysis Barcelona Parking",
+    "year": 2024,
     "category": "Urban Computation",
     "order": 6,
     "coverImage": "projects/URBAN_06_DATA_ANALYSIS_BARCELONA_PARKING/cover.gif",
@@ -812,6 +858,7 @@
   {
     "id": "urban_07_land_art - temporal crop monitoring (research assistant)",
     "title": "Land Art - Temporal Crop Monitoring (Research Assistant)",
+    "year": 2025,
     "category": "Urban Computation",
     "order": 7,
     "coverImage": "projects/URBAN_07_Land_Art - Temporal Crop Monitoring (Research Assistant)/cover.gif",

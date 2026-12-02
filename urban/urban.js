@@ -159,7 +159,8 @@
         card.innerHTML =
           '<div class="img-wrapper"><img src="' + imgSrc + '" alt="' + project.title + '" loading="lazy"></div>' +
           '<div class="card-overlay"><p class="overlay-desc">' + project.category + '</p></div>' +
-          '<div class="card-caption"><strong>' + project.title + '</strong>' +
+          '<div class="card-caption"><strong>' + project.title +
+            (project.year ? ' <span style="white-space:nowrap">(' + project.year + ')</span>' : '') + '</strong>' +
           '<span class="card-tag">' + project.category + '</span></div>';
         var wrapper = card.querySelector('.img-wrapper');
         var img = wrapper.querySelector('img');

@@ -61,6 +61,18 @@ def detect_media(folder_path, web_path):
     for file in files:
         ext = os.path.splitext(file)[1].lower()
 
+        # NN_link.txt → a link item. Line 1 = URL, optional line 2 = label shown on the page.
+        if file.lower().endswith("_link.txt"):
+            with open(os.path.join(folder_path, file), "r", encoding="utf-8") as f:
+                lines = [l.strip() for l in f if l.strip()]
+            if lines:
+                media.append({
+                    "type": "link",
+                    "src": lines[0],
+                    "label": lines[1] if len(lines) > 1 else lines[0]
+                })
+            continue
+
         for media_type, extensions in MEDIA_EXTENSIONS.items():
             if ext in extensions:
                 media.append({
@@ -112,6 +124,14 @@ def detect_quote(folder_path):
     return quote
 
 
+def read_meta(folder_path):
+    meta_file = os.path.join(folder_path, "meta.json")
+    if not os.path.exists(meta_file):
+        return {}
+    with open(meta_file, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
 
 # ==============================
 # MAIN
@@ -126,10 +146,13 @@ for folder in sorted(os.listdir(PROJECTS_DIR)):
         continue
 
     web_path = f"{PROJECTS_DIR}/{folder}"
+    meta = read_meta(folder_path)
 
     project = {
         "id": folder.lower(),
-        "title": extract_title(folder),
+        # meta.json "title" overrides the folder name (e.g. to keep "AI" in capitals)
+        "title": meta.get("title") or extract_title(folder),
+        "year": meta.get("year"),
         "category": extract_category(folder),
         "order": extract_order(folder),
         "coverImage": detect_cover(folder_path, web_path),
@@ -146,4 +169,4 @@ projects.sort(key=lambda p: (p["category"], p["order"]))
 with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
     json.dump(projects, f, indent=2)
 
-print(f"✅ Generated {OUTPUT_FILE} with {len(projects)} projects")
+print(f"Generated {OUTPUT_FILE} with {len(projects)} projects")

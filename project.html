@@ -126,7 +126,8 @@
       transform: translateY(0);
     }
 
-    .media-item img {
+    .media-item img,
+    .media-item video {
       width: 100%;
       max-width: 100%;
       display: block;
@@ -155,6 +156,38 @@
       transition: opacity 0.2s;
     }
     .media-item a:hover { opacity: 0.7; }
+
+    /* ">> Try live: manai.city ((•))" call to action */
+    .media-item a.live-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+      font-family: var(--font-heading);
+      font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+      font-weight: 500;
+    }
+    .live-dot {
+      position: relative;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ff4d4d;
+      flex-shrink: 0;
+    }
+    .live-dot::before,
+    .live-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid #ff4d4d;
+      animation: live-ring 1.8s ease-out infinite;
+    }
+    .live-dot::after { animation-delay: 0.9s; }
+    @keyframes live-ring {
+      from { transform: scale(1); opacity: 0.8; }
+      to   { transform: scale(3.2); opacity: 0; }
+    }
 
     .media-caption {
       font-size: 0.88rem;
@@ -323,7 +356,8 @@
           // Build hero
           var html = '<div class="project-hero">';
           html += '<span class="project-category reveal-up">' + project.category + '</span>';
-          html += '<h1 class="project-title reveal-up">' + project.title + '</h1>';
+          var yearHTML = project.year ? ' <span style="white-space:nowrap">(' + project.year + ')</span>' : '';
+          html += '<h1 class="project-title reveal-up">' + project.title + yearHTML + '</h1>';
           html += '<p class="project-desc reveal-up">' + mainDesc + '</p>';
           html += '</div>';
 
@@ -337,11 +371,12 @@
             html += '<div class="media-item">';
 
             if (media.type === "video") {
-              html += '<iframe src="' + media.src + '" frameborder="0" allowfullscreen></iframe>';
+              html += '<video src="' + media.src + '" autoplay muted loop playsinline></video>';
             } else if (media.type === "pdf") {
               html += '<embed src="' + media.src + '" type="application/pdf">';
             } else if (media.type === "link") {
-              html += '<a href="' + media.src + '" target="_blank" rel="noopener">' + media.src + '</a>';
+              html += '<a class="live-link" href="' + media.src + '" target="_blank" rel="noopener">&gt;&gt; ' +
+                (media.label || media.src) + ' <span class="live-dot"></span></a>';
             } else {
               html += '<img src="' + media.src + '" alt="" loading="lazy">';
             }

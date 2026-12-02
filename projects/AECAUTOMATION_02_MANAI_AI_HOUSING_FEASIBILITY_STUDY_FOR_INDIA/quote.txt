@@ -1,0 +1,11 @@
+Desc: "<strong>Feasibility for healthier homes.</strong> Manai AI is a live housing feasibility tool for India. Describe a plot (its size, which side the road is on, its setbacks), choose 1 to 3 bedrooms, a car park and a staircase, answer a few short questions, and Manai draws a grid of different buildable designs in seconds, each following local contextual construction rules.<br><br>Every design can then be checked for how it will feel to live in, for the homeowner's own city, across 112 places in India: which rooms the sun heats through the day, how the breeze moves through the house, and how much daylight each room gets. Inside a design, variations move the staircase or rearrange the living room, and rooms can be resized and changed with undo and redo.<br><br>The chosen house opens in 3D, furnished, in one of eight styles, with finishes to try on walls, floors and cabinets. Quantities come straight from the plan, a chat answers cost questions at the homeowner's own rate, and the plan downloads as an image, a PDF, a DXF drawing or a 3D model. The aim: healthier, happier homes, accessible to everyone."
+
+img02: "Plans drawn by Manai, redrawn as the plot changes shape."
+
+img03: "Manai runs in the browser on laptop, tablet and phone. Sign in with a Google account and start from your plot."
+
+img04: "Plan: set up the site and the rooms step by step, and Manai generates a grid of designs to choose from, then refine the one you like."
+
+img05: "Feel: Heat, Breeze and Light for the homeowner's own city. Here, a home in Chennai in May: the afternoon sun hits the west side and the kitchen becomes the hottest room. The views are estimates, made to compare designs before anything is built."
+
+img06: "Chat and 3D: ask in plain English. Quantities come straight from the plan, the cost uses your own rate, and the whole house can be explored in 3D."
