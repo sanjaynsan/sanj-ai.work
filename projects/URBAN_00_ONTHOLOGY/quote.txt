@@ -1,0 +1,17 @@
+Desc: <strong>A Digital Blue Foam product.</strong> My role: collaborator, as AI engineer and on the product development roadmap.
+
+Contributed to Onthology (“a city that remembers”), a graph-based geospatial memory layer for cities built with Pydantic AI, working alongside the engineering team. It gives cities persistent memory so they can be queried and reasoned about across many steps and in time.
+
+Helped develop an autonomous multi-agent workflow that breaks open-ended planning questions into analysis tasks. It reasons over OSM categories, census data, district boundaries and proprietary datasets.
+
+Created evaluations measuring tool-call accuracy and latency, and used them to iterate on the system and make geospatial analysis feel like a conversation.
+
+Onthology is developed and owned by Digital Blue Foam. Video and screenshots © Digital Blue Foam.
+
+img02: Ask a planning question in plain language (here: where can Sydney add 500,000 residents without breaking its infrastructure?). The question is broken into analysis phases and answered on the map. Video © Digital Blue Foam.
+
+img03: Onthology for Greater Sydney, live on digitalbluefoam.com: a structured model of the city (parcels, districts, roads, amenity) that answers spatial questions with ranked scenarios. Screenshot © Digital Blue Foam.
+
+img04: Ranked scenarios, each traceable back to the data through an evidence chain: decision → metric → relationship → entity → geometry → source. Screenshot © Digital Blue Foam.
+
+img05: Greater Sydney is already in the model: 55,727 cadastral parcels, 373 districts, 31,405 road segments and 15-minute walk isochrones. Screenshot © Digital Blue Foam.

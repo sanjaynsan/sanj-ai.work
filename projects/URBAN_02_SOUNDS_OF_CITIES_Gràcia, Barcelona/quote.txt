@@ -1,7 +1,7 @@
-Desc: "(Not everything matters can be measured) Can urban sound be measured, interpreted, and designed rather than simply mitigated? This project investigates how artificial intelligence and machine learning can be used to identify and evaluate intangible urban phenomena—specifically sound—as a spatial and cultural asset. Focusing on the Gràcia district in Barcelona, the study challenges the assumption that all urban noise is inherently negative and instead asks how different sound types contribute to urban experience and identity.
+Desc: "(Not everything that matters can be measured) Can urban sound be measured, interpreted, and designed rather than simply mitigated? This project investigates how artificial intelligence and machine learning can be used to identify and evaluate intangible urban phenomena—specifically sound—as a spatial and cultural asset. Focusing on the Gràcia district in Barcelona, the study challenges the assumption that all urban noise is inherently negative and instead asks how different sound types contribute to urban experience and identity.
 
 A computational methodology was developed combining audio analysis, computer vision, and large visual language models (VLMs). Site-recorded videos were decomposed into audio tracks and frame-by-frame imagery. AI models were trained to segregate, classify, and predict sound events across time, enabling the construction of a multi-layered urban sound map. The project reveals sonic conditions that are often imperceptible to human senses and proposes sound as an active design parameter in urban analysis and representation.
-Tech stack used: VLM (Mistral , N8N ,Rag ,SVI)"
+Tech stack used: VLM (Mistral, n8n, RAG, SVI)"
 
 img01: "On-site video and audio recordings were collected and processed using AI-based sound segregation models, separating composite urban noise into distinct sound sources for further analysis."
 

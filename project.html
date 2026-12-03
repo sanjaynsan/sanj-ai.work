@@ -189,6 +189,44 @@
       to   { transform: scale(3.2); opacity: 0; }
     }
 
+    /* "Sound on" button over a video with music (shown only when the browser started it muted) */
+    .media-item { position: relative; }
+    .sound-btn {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      font: 500 0.85rem var(--font-heading);
+      color: #0a0a0f;
+      background: var(--accent);
+      border: 0;
+      border-radius: 999px;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.45);
+    }
+    .sound-btn:hover { filter: brightness(1.1); }
+    .sound-btn[hidden] { display: none; }
+
+    .project-new {
+      display: inline-block;
+      margin-left: 0.6rem;
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #0a0a0f;
+      background: var(--accent);
+      border-radius: 999px;
+      padding: 0.22rem 0.7rem;
+      vertical-align: middle;
+    }
+
+    .project-credit {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin: -0.4rem 0 1.2rem;
+    }
+
     .media-caption {
       font-size: 0.88rem;
       color: var(--text-muted);
@@ -298,7 +336,7 @@
 
   <div class="project-footer">
     <a href="index.html">Back to Portfolio</a>
-    <p class="copy">&copy; 2025 Sanjay Kumar V</p>
+    <p class="copy">&copy; 2026 Sanjay Kumar V</p>
   </div>
 
   <script>
@@ -328,7 +366,7 @@
         backLink.href = fromSite + "/";
         backLink.textContent = "\u2190 " + (backLabel[fromSite] || "Portfolio");
       } else {
-        backLink.href = "index.html";
+        backLink.href = "index.html#explore";
         backLink.textContent = "\u2190 All Work";
       }
 
@@ -351,13 +389,17 @@
           var quote = project.quote || {};
           var cover = project.coverImage || "";
           var mediaItems = (project.media || []).filter(function (m) { return m.src !== cover; });
-          var mainDesc = quote.Desc || "No description available.";
+          // line breaks written in quote.txt show on the page
+          function lines(s) { return String(s).replace(/\n/g, "<br>"); }
+          var mainDesc = lines(quote.Desc || "No description available.");
 
           // Build hero
           var html = '<div class="project-hero">';
           html += '<span class="project-category reveal-up">' + project.category + '</span>';
+          if (project.new) html += '<span class="project-new reveal-up">New addition</span>';
           var yearHTML = project.year ? ' <span style="white-space:nowrap">(' + project.year + ')</span>' : '';
           html += '<h1 class="project-title reveal-up">' + project.title + yearHTML + '</h1>';
+          if (project.credit) html += '<p class="project-credit reveal-up">Credit: ' + project.credit + '</p>';
           html += '<p class="project-desc reveal-up">' + mainDesc + '</p>';
           html += '</div>';
 
@@ -366,11 +408,15 @@
           mediaItems.forEach(function (media, index) {
             var key1 = "img" + (index + 1);
             var key2 = "img0" + (index + 1);
-            var description = quote[key1] || quote[key2] || "";
+            var description = lines(quote[key1] || quote[key2] || "");
 
             html += '<div class="media-item">';
 
-            if (media.type === "video") {
+            if (media.type === "video" && /_sound\.[a-z0-9]+$/i.test(media.src)) {
+              // a video with music: player controls, starts by itself with sound when the browser allows it
+              html += '<video class="sound-video" src="' + media.src + '" controls playsinline preload="auto"></video>' +
+                '<button class="sound-btn" type="button" hidden>&#9835; Sound on</button>';
+            } else if (media.type === "video") {
               html += '<video src="' + media.src + '" autoplay muted loop playsinline></video>';
             } else if (media.type === "pdf") {
               html += '<embed src="' + media.src + '" type="application/pdf">';
@@ -390,6 +436,7 @@
           html += '</div>';
 
           contentEl.innerHTML = html;
+          startSoundVideos();
 
           // Prev / Next navigation within same category
           var sameCat = projects
@@ -414,6 +461,41 @@
           document.getElementById("project-content").innerHTML =
             '<p class="loading-text">Error: ' + err.message + '</p>';
         });
+
+      // Videos named *_sound.mp4 play with their music, starting by themselves once they scroll into view.
+      // Browsers often block sound until the visitor has clicked something on the site; then the video
+      // starts muted with a "Sound on" button, and the first click or key press anywhere turns the sound on.
+      function startSoundVideos() {
+        document.querySelectorAll('video.sound-video').forEach(function (v) {
+          if (!('IntersectionObserver' in window)) { startSound(v); return; }
+          var obs = new IntersectionObserver(function (entries) {
+            if (!entries[0].isIntersecting) return;
+            obs.disconnect();
+            startSound(v);
+          }, { threshold: 0.4 });
+          obs.observe(v);
+        });
+      }
+      function startSound(v) {
+        var btn = v.parentNode.querySelector('.sound-btn');
+        var evs = ['pointerdown', 'keydown', 'touchend'];
+        function stopListening() { evs.forEach(function (ev) { document.removeEventListener(ev, soundOn, true); }); }
+        function soundOn() {
+          v.muted = false;
+          if (v.paused && !v.ended) v.play().catch(function () {});
+          btn.hidden = true;
+          stopListening();
+        }
+        btn.addEventListener('click', soundOn);
+        v.addEventListener('volumechange', function () { if (!v.muted) { btn.hidden = true; stopListening(); } });
+        v.muted = false;
+        v.play().catch(function () {   // sound blocked: play muted, offer the button
+          v.muted = true;
+          v.play().catch(function () {});
+          btn.hidden = false;
+          evs.forEach(function (ev) { document.addEventListener(ev, soundOn, true); });
+        });
+      }
 
       function initScrollReveal() {
         var els = document.querySelectorAll('.media-item, .reveal-up');

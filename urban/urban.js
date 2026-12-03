@@ -144,37 +144,40 @@
   fetch('../projects.json')
     .then(function (r) { return r.json(); })
     .then(function (projects) {
-      var urban = projects
-        .filter(function (p) { return p.category === 'Urban Computation'; })
-        .sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
-      var planetary = projects
-        .filter(function (p) { return p.category === 'Planetary Computation'; })
-        .sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
-      var all = urban.concat(planetary);
-      var gallery = document.getElementById('urban-gallery');
-      all.forEach(function (project) {
-        var card = document.createElement('div');
-        card.className = 'project-card reveal';
-        var imgSrc = project.coverImage ? '../' + project.coverImage : '';
-        card.innerHTML =
-          '<div class="img-wrapper"><img src="' + imgSrc + '" alt="' + project.title + '" loading="lazy"></div>' +
-          '<div class="card-overlay"><p class="overlay-desc">' + project.category + '</p></div>' +
-          '<div class="card-caption"><strong>' + project.title +
-            (project.year ? ' <span style="white-space:nowrap">(' + project.year + ')</span>' : '') + '</strong>' +
-          '<span class="card-tag">' + project.category + '</span></div>';
-        var wrapper = card.querySelector('.img-wrapper');
-        var img = wrapper.querySelector('img');
-        img.onload = function () { wrapper.classList.add('loaded'); };
-        if (img.complete) wrapper.classList.add('loaded');
-        card.addEventListener('click', function () {
-          window.location.href = '../project.html?id=' + encodeURIComponent(project.id) + '&from=urban';
-        });
-        gallery.appendChild(card);
+      // Two groups, each under its own subheading: Planetary first, then Urban
+      [['Planetary Computation', 'planetary-gallery'], ['Urban Computation', 'urban-gallery']].forEach(function (group) {
+        var gallery = document.getElementById(group[1]);
+        projects
+          .filter(function (p) { return p.category === group[0]; })
+          .sort(function (a, b) { return (a.order || 0) - (b.order || 0); })
+          .forEach(function (project) { gallery.appendChild(makeCard(project)); });
       });
       initReveal();
       initSkillBars();
     })
     .catch(function (e) { console.error('projects.json load error', e); });
+
+  function makeCard(project) {
+    var card = document.createElement('div');
+    card.className = 'project-card reveal';
+    var imgSrc = project.coverImage ? '../' + project.coverImage : '';
+    card.innerHTML =
+      '<div class="img-wrapper"><img src="' + imgSrc + '" alt="' + project.title + '" loading="lazy">' +
+          (project.new ? '<span class="card-new">New addition</span>' : '') + '</div>' +
+      '<div class="card-overlay"><p class="overlay-desc">' + project.category + '</p></div>' +
+      '<div class="card-caption"><strong>' + project.title +
+        (project.year ? ' <span style="white-space:nowrap">(' + project.year + ')</span>' : '') + '</strong>' +
+          (project.credit ? '<span class="card-credit">Credit: ' + project.credit + '</span>' : '') +
+      '<span class="card-tag">' + project.category + '</span></div>';
+    var wrapper = card.querySelector('.img-wrapper');
+    var img = wrapper.querySelector('img');
+    img.onload = function () { wrapper.classList.add('loaded'); };
+    if (img.complete) wrapper.classList.add('loaded');
+    card.addEventListener('click', function () {
+      window.location.href = '../project.html?id=' + encodeURIComponent(project.id) + '&from=urban';
+    });
+    return card;
+  }
 
   // ── TIMELINE AREA CLICK TOOLTIPS ──
   function initTimelineAreas() {

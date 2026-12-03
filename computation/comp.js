@@ -102,8 +102,6 @@
 
 // ── COMPUTATION PROJECTS ──
 (function () {
-  var EXCLUDE_ID = 'aecai_01_ai_code_compliance';
-
   fetch('../projects.json')
     .then(function (r) { return r.json(); })
     .then(function (projects) {
@@ -111,9 +109,7 @@
         .filter(function (p) { return p.category === 'AEC Automation'; })
         .sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
       var ai = projects
-        .filter(function (p) {
-          return p.category === 'AEC AI' && p.id !== EXCLUDE_ID;
-        })
+        .filter(function (p) { return p.category === 'AEC AI'; })
         .sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
       var all = automation.concat(ai);
       var gallery = document.getElementById('comp-gallery');
@@ -122,10 +118,12 @@
         card.className = 'project-card reveal';
         var imgSrc = project.coverImage ? '../' + project.coverImage : '';
         card.innerHTML =
-          '<div class="img-wrapper"><img src="' + imgSrc + '" alt="' + project.title + '" loading="lazy"></div>' +
+          '<div class="img-wrapper"><img src="' + imgSrc + '" alt="' + project.title + '" loading="lazy">' +
+          (project.new ? '<span class="card-new">New addition</span>' : '') + '</div>' +
           '<div class="card-overlay"><p class="overlay-desc">' + project.category + '</p></div>' +
           '<div class="card-caption"><strong>' + project.title +
             (project.year ? ' <span style="white-space:nowrap">(' + project.year + ')</span>' : '') + '</strong>' +
+          (project.credit ? '<span class="card-credit">Credit: ' + project.credit + '</span>' : '') +
           '<span class="card-tag">' + project.category + '</span></div>';
         var wrapper = card.querySelector('.img-wrapper');
         var img = wrapper.querySelector('img');

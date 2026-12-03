@@ -91,6 +91,20 @@ def detect_cover(folder_path, web_path):
     return None
 
 
+def clean_text(lines):
+    """
+    One Desc/imgNN block of quote.txt → the text shown on the project page.
+    Keeps the author's line breaks (project.html shows them); several blank lines count as one.
+    The text is written between quote marks in quote.txt: those outer marks are not shown
+    (quote marks inside the text stay).
+    """
+    text = "\n".join(lines).strip()
+    text = re.sub(r"\n[ \t]*(\n[ \t]*)+", "\n\n", text)
+    if len(text) >= 2 and text[0] in '"“' and text[-1] in '"”' and not re.search('["“”]', text[1:-1]):
+        text = text[1:-1].strip()
+    return text
+
+
 def detect_quote(folder_path):
     quote_file = os.path.join(folder_path, "quote.txt")
     if not os.path.exists(quote_file):
@@ -109,7 +123,7 @@ def detect_quote(folder_path):
             if match:
                 # save previous block
                 if current_key:
-                    quote[current_key] = "\n\n".join(buffer).strip()
+                    quote[current_key] = clean_text(buffer)
 
                 current_key = match.group(1)  # KEEP ORIGINAL CASE
                 buffer = [match.group(2)]
@@ -119,7 +133,7 @@ def detect_quote(folder_path):
 
         # save last block
         if current_key:
-            quote[current_key] = "\n\n".join(buffer).strip()
+            quote[current_key] = clean_text(buffer)
 
     return quote
 
@@ -159,6 +173,12 @@ for folder in sorted(os.listdir(PROJECTS_DIR)):
         "quote": detect_quote(folder_path),
         "media": detect_media(folder_path, web_path)
     }
+    # meta.json "credit" -> "Credit: ..." line on the cards and the project page
+    if meta.get("credit"):
+        project["credit"] = meta["credit"]
+    # meta.json "new": true -> a "New addition" tag on the cards and the project page
+    if meta.get("new"):
+        project["new"] = True
 
     projects.append(project)
 

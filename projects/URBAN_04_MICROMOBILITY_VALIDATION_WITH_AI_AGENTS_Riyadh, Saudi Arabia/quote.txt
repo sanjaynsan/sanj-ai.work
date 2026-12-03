@@ -1,9 +1,9 @@
 Desc: "How can proposed mobility interventions be evaluated before they are built?
-This project introduces an AI-driven simulation framework to validate micro-mobility and superblock-inspired proposals at the neighborhood scale. Developed during an academic workshop with Bureau Happold, the study adapts the Barcelona superblock concept to the urban structure of Riyadh, where blocks are significantly larger and mobility is overwhelmingly car-oriented.
+This project introduces an AI-driven simulation framework to validate micro-mobility and superblock-inspired proposals at the neighborhood scale. Developed during an academic workshop with Buro Happold, the study adapts the Barcelona superblock concept to the urban structure of Riyadh, where blocks are significantly larger and mobility is overwhelmingly car-oriented.
 
 A selected Riyadh neighborhood was analyzed to understand modal share imbalance and access gaps in public transportation. The findings revealed limited walkable coverage from metro and bus stations, leaving large areas underserved. In response, the project proposes a network of shaded, walkable green corridors integrated with autonomous and low-speed mobility systems. To assess feasibility and social acceptance, an AI-agent–based simulation tool was developed, enabling participatory validation through diverse, behavior-driven mobility personas.
 
-More info:https://blog.iaac.net/riyadh-superblock/"
+More info: https://blog.iaac.net/riyadh-superblock/"
 
 img01: "An access and modal-share analysis highlights the dominance of private vehicles and the fragmented coverage of metro lines and bus stops within the selected Riyadh neighborhood, revealing significant mobility gaps."
 

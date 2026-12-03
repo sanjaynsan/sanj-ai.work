@@ -11,5 +11,4 @@ img03: "A detailed methodology diagram outlines the full data pipeline, integrat
 
 img04: "A comparative analysis visualizes key performance metrics across multiple route options, enabling transparent evaluation of safety-related factors rather than distance-based optimization alone."
 
-img05: "The project concludes with a transferable framework for safety-oriented routing that can be applied to other cities. The methodology supports inclusive mobility planning and data-informed micro-mobility strategies.
-GitHub Repository: [link placeholder]"
+img05: "The project concludes with a transferable framework for safety-oriented routing that can be applied to other cities. The methodology supports inclusive mobility planning and data-informed micro-mobility strategies."

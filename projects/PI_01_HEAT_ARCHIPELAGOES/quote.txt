@@ -1,15 +1,15 @@
-Desc: "Heat Archipelagoes is a project Done in iaac with 
+Desc: "Heat Archipelagoes is a project done at IAAC. 
 
 This study concentrates on the application of novel satellite imagery to develop a comprehensive Heat Island Vulnerability Index (HIVI), aimed at identifying and prioritizing areas most susceptible to the urban heat island effect. By integrating high-resolution remote sensing data with socio-environmental parameters, the index captures spatial variations in land surface temperature, vegetation cover, and built-up density. These physical indicators are then cross-referenced with demographic and infrastructural data, including population vulnerability (age, income levels, health conditions), access to shaded or green spaces, and availability of cooling infrastructure.
 
 The resulting multi-criteria index enables a nuanced understanding of urban heat exposure and its differential impacts, allowing policymakers and urban planners to allocate resources more effectively. Priority zones are mapped to guide targeted interventions such as tree planting, reflective surface implementation, and the establishment of public cooling shelters. This data-driven approach not only enhances adaptive capacity in rapidly urbanizing regions but also supports equitable climate resilience strategies that center marginalized communities. The study underscores the critical role of geospatial analytics in crafting informed, just, and responsive heat mitigation policies in the face of escalating climate risks.
 
-More information:https://blog.iaac.net/heat-archipelagos/"
+More information: https://blog.iaac.net/heat-archipelagos/"
 
 img01: "CCVI – understanding global condition:
 In order to understand the global impact of heat, we studied the Climate—Conflict—Vulnerability Index (CCVI). It maps current global risks by integrating climate and conflict hazards with local vulnerabilities. CCVI is a scientifically informed tool that enables policymakers and researchers to assess and map current global risks to human security arising from climate and conflict hazards, their intersections and the potential for harmful interactions. Additionally, the CCVI reveals how vulnerabilities can amplify the impacts of climate and conflict hazards."
 
-img02: "Based on the CCVI data, we visualize maps showing the places affected due to heat waves in world with respect to vulnerability."
+img02: "Based on the CCVI data, we visualize maps showing the places affected by heat waves in the world with respect to vulnerability."
 
 img03: "In order to learn the effects more in detail, we started to use the urban scale lenses and pick the cities from the index."
 
@@ -20,9 +20,9 @@ img05: "Heat shapes of city – loop and repetition
 The process of studying the cities ranked high by the CCV index started by creating images according to the presented process. Through a Python Script the map creation was automated and looped. The maps present the impacts of heat according to the parameters chosen in a binary manner."
 
 img06: "Machine Learning and Clustering:
-Categorizing the maps was a huge task and the prowess of machine learning were quite insightful in this chapter. We started with unsupervised machine learning and feed with heat archipelagos map."
+Categorizing the maps was a huge task and the prowess of machine learning was quite insightful in this chapter. We started with unsupervised machine learning, fed with the heat archipelagos maps."
 
-img07: "Major strategy of using the machine learning is to categorize the shapes of heat in the city. This was achieved by converting the binary maps of city into archipelagos (contour) model by grouping the points based on values."
+img07: "Major strategy of using the machine learning is to categorize the shapes of heat in the city. This was achieved by converting the binary maps of the city into archipelagos (contour) model by grouping the points based on values."
 
 img08: "Clusters and analysis:
-One city from 5 clusters were picked and modeled as to study the distribution, concentration and other attributes of heat archipelagos in the city."
+One city from each of the 5 clusters was picked and modeled to study the distribution, concentration and other attributes of heat archipelagos in the city."

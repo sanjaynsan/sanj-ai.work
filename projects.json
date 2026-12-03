@@ -1,35 +1,16 @@
 [
   {
-    "id": "aecai_01_ai_code_compliance",
-    "title": "Ai Code Compliance",
-    "year": 2022,
-    "category": "AEC AI",
-    "order": 1,
-    "coverImage": "projects/AECAI_01_AI_CODE_COMPLIANCE/cover.png",
-    "quote": {
-      "Desc": "\"Loreum ipsum\"",
-      "img01": "\"describe image 1\"",
-      "img04": "\"describe image 4\""
-    },
-    "media": [
-      {
-        "type": "image",
-        "src": "projects/AECAI_01_AI_CODE_COMPLIANCE/cover.png"
-      }
-    ]
-  },
-  {
     "id": "aecai_02_text to cim(city information model)",
-    "title": "Text To Cim(City Information Model)",
+    "title": "Text to CIM (City Information Model)",
     "year": 2022,
     "category": "AEC AI",
     "order": 2,
     "coverImage": "projects/AECAI_02_TEXT TO CIM(CITY INFORMATION MODEL)/cover.png",
     "quote": {
-      "Desc": "\"Text to CIM was a project developed to bridge natural language input with structured urban data representation through Large Language Model (LLM) processing. The system accepts dynamic text inputs describing urban conditions and contextual information, which are then transformed into a formalized ontology structure. This early-stage ontology framework captures essential urban design elements, relationships, and spatial attributes relevant to comprehensive urban planning. The project demonstrates how AI-driven text analysis can be translated into machine-readable City Information Models that serve architects, planners, and design professionals in creating shared vocabularies for urban design workflows.\"",
-      "img01": "\"LLM dynamic text-based inputs integrated with urban site data, showing the interface between natural language processing and spatial datasets\"",
-      "img02": "\"Urban site data represented as a point cloud structure, providing baseline spatial information for urban analysis and modeling\"",
-      "img03": "\"Star-shaped city representation with structured infrastructure networks and connectivity data overlaid on urban fabric geometry\""
+      "Desc": "Text to CIM was a project developed to bridge natural language input with structured urban data representation through Large Language Model (LLM) processing. The system accepts dynamic text inputs describing urban conditions and contextual information, which are then transformed into a formalized ontology structure. This early-stage ontology framework captures essential urban design elements, relationships, and spatial attributes relevant to comprehensive urban planning. The project demonstrates how AI-driven text analysis can be translated into machine-readable City Information Models that serve architects, planners, and design professionals in creating shared vocabularies for urban design workflows.",
+      "img01": "LLM dynamic text-based inputs integrated with urban site data, showing the interface between natural language processing and spatial datasets",
+      "img02": "Urban site data represented as a point cloud structure, providing baseline spatial information for urban analysis and modeling",
+      "img03": "Star-shaped city representation with structured infrastructure networks and connectivity data overlaid on urban fabric geometry"
     },
     "media": [
       {
@@ -58,9 +39,9 @@
     "order": 1,
     "coverImage": "projects/AECAUTOMATION_01_GUIDED_GENERATIVE_DESIGN_WORKSPACE/cover.gif",
     "quote": {
-      "Desc": "\"Guided Generative Design Workspace was a project developed to automate and optimize architectural floor plan generation through parametric design principles and intelligent constraint-based algorithms. The system accepts programmatic briefs and spatial requirements, then generates multiple design iterations that comply with building codes, occupancy standards, and design metrics. By leveraging generative design workflows, the project enables architects to rapidly explore design alternatives while maintaining control over key performance indicators such as space efficiency, circulation patterns, and occupancy metrics. The workspace serves as a bridge between user intent and computational design, allowing for interactive refinement of generated solutions.\"",
-      "img01": "\"Optimized generative floor plan with comprehensive spatial metrics panel displaying area calculations, utilization ratios, occupancy counts by zone, and qualitative performance indicators derived from the generative design algorithm.\"",
-      "img02": "\"Circulation network analysis showing blue flow paths and daylighting and views to outside patterns across the generated floor plan, visualizing how the generative algorithm optimized movement through spaces based on user constraints and design objectives.\""
+      "Desc": "Guided Generative Design Workspace was a project developed to automate and optimize architectural floor plan generation through parametric design principles and intelligent constraint-based algorithms. The system accepts programmatic briefs and spatial requirements, then generates multiple design iterations that comply with building codes, occupancy standards, and design metrics. By leveraging generative design workflows, the project enables architects to rapidly explore design alternatives while maintaining control over key performance indicators such as space efficiency, circulation patterns, and occupancy metrics. The workspace serves as a bridge between user intent and computational design, allowing for interactive refinement of generated solutions.",
+      "img01": "Optimized generative floor plan with comprehensive spatial metrics panel displaying area calculations, utilization ratios, occupancy counts by zone, and qualitative performance indicators derived from the generative design algorithm.",
+      "img02": "Circulation network analysis showing blue flow paths and daylighting and views to outside patterns across the generated floor plan, visualizing how the generative algorithm optimized movement through spaces based on user constraints and design objectives."
     },
     "media": [
       {
@@ -85,12 +66,12 @@
     "order": 2,
     "coverImage": "projects/AECAUTOMATION_02_MANAI_AI_HOUSING_FEASIBILITY_STUDY_FOR_INDIA/cover.gif",
     "quote": {
-      "Desc": "\"<strong>Feasibility for healthier homes.</strong> Manai AI is a live housing feasibility tool for India. Describe a plot (its size, which side the road is on, its setbacks), choose 1 to 3 bedrooms, a car park and a staircase, answer a few short questions, and Manai draws a grid of different buildable designs in seconds, each following local contextual construction rules.<br><br>Every design can then be checked for how it will feel to live in, for the homeowner's own city, across 112 places in India: which rooms the sun heats through the day, how the breeze moves through the house, and how much daylight each room gets. Inside a design, variations move the staircase or rearrange the living room, and rooms can be resized and changed with undo and redo.<br><br>The chosen house opens in 3D, furnished, in one of eight styles, with finishes to try on walls, floors and cabinets. Quantities come straight from the plan, a chat answers cost questions at the homeowner's own rate, and the plan downloads as an image, a PDF, a DXF drawing or a 3D model. The aim: healthier, happier homes, accessible to everyone.\"",
-      "img02": "\"Plans drawn by Manai, redrawn as the plot changes shape.\"",
-      "img03": "\"Manai runs in the browser on laptop, tablet and phone. Sign in with a Google account and start from your plot.\"",
-      "img04": "\"Plan: set up the site and the rooms step by step, and Manai generates a grid of designs to choose from, then refine the one you like.\"",
-      "img05": "\"Feel: Heat, Breeze and Light for the homeowner's own city. Here, a home in Chennai in May: the afternoon sun hits the west side and the kitchen becomes the hottest room. The views are estimates, made to compare designs before anything is built.\"",
-      "img06": "\"Chat and 3D: ask in plain English. Quantities come straight from the plan, the cost uses your own rate, and the whole house can be explored in 3D.\""
+      "Desc": "<strong>Feasibility for healthier homes.</strong> Manai AI is a live housing feasibility tool for India. Describe a plot (its size, which side the road is on, its setbacks), choose 1 to 3 bedrooms, a car park and a staircase, answer a few short questions, and Manai draws a grid of different buildable designs in seconds, each following local contextual construction rules.<br><br>Every design can then be checked for how it will feel to live in, for the homeowner's own city, across 112 places in India: which rooms the sun heats through the day, how the breeze moves through the house, and how much daylight each room gets. Inside a design, variations move the staircase or rearrange the living room, and rooms can be resized and changed with undo and redo.<br><br>The chosen house opens in 3D, furnished, in one of eight styles, with finishes to try on walls, floors and cabinets. Quantities come straight from the plan, a chat answers cost questions at the homeowner's own rate, and the plan downloads as an image, a PDF, a DXF drawing or a 3D model. The aim: healthier, happier homes, accessible to everyone.",
+      "img02": "Plans drawn by Manai, redrawn as the plot changes shape.",
+      "img03": "Manai runs in the browser on laptop, tablet and phone. Sign in with a Google account and start from your plot.",
+      "img04": "Plan: set up the site and the rooms step by step, and Manai generates a grid of designs to choose from, then refine the one you like.",
+      "img05": "Feel: Heat, Breeze and Light for the homeowner's own city. Here, a home in Chennai in May: the afternoon sun hits the west side and the kitchen becomes the hottest room. The views are estimates, made to compare designs before anything is built.",
+      "img06": "Chat and 3D: ask in plain English. Quantities come straight from the plan, the cost uses your own rate, and the whole house can be explored in 3D."
     },
     "media": [
       {
@@ -127,7 +108,8 @@
         "type": "image",
         "src": "projects/AECAUTOMATION_02_MANAI_AI_HOUSING_FEASIBILITY_STUDY_FOR_INDIA/cover.gif"
       }
-    ]
+    ],
+    "new": true
   },
   {
     "id": "arch_01_cheers_stadium_(competition_zonal_winner)",
@@ -137,12 +119,12 @@
     "order": 1,
     "coverImage": "projects/ARCH_01_CHEERS_STADIUM_(Competition_zonal_winner)/cover.jpg",
     "quote": {
-      "Desc": "\"What if the stadium cheers with you?\n\nGhaziabad, part of the National Capital Region of Delhi, has hosted several cricket matches and attracts large crowds. The site is bordered by dense urban fabric on one side and natural, cultivable farmlands on the others, creating a strong contrast in context. Water tunnels running along the southeast and southwest edges act as visual and environmental attractors. These conditions generate multiple proximity pulls, demanding a stadium that is both iconic and responsive. The design is fully driven by parametric workflows, developed as a single script where optimizers explore multiple formal and structural possibilities based on site conditions.\"",
-      "img01": "\"The stadium integrates a sound-responsive roof system developed as a smart fabric. This adaptive layer absorbs excess crowd noise while deforming in response to sound intensity, allowing the roof to visually react to the energy of the spectators.\"",
-      "img02": "\"The entire stadium envelope is conceived as a smart fabric system that responds dynamically to crowd noise. It modulates acoustics by absorbing excess sound while translating collective cheering into spatial and formal transformations.\"",
-      "img03": "\"The stadium geometry and structure are generated parametrically, enabling efficient structural optimization and geometric form-finding. This approach allows seamless coordination between form, performance, and constructability.\"",
-      "img05": "\"Section, elevation, and isometric views illustrate the spatial organization, structural logic, and relationship between the adaptive roof system and seating bowl. These drawings clarify how parametric rules translate into buildable architectural elements.\"",
-      "img06": "\"The project demonstrates how parametric design and responsive materials can redefine large-scale public architecture, transforming the stadium into an interactive entity that responds to both site forces and human activity.\""
+      "Desc": "What if the stadium cheers with you?\nGhaziabad, part of the National Capital Region of Delhi, has hosted several cricket matches and attracts large crowds. The site is bordered by dense urban fabric on one side and natural, cultivable farmlands on the others, creating a strong contrast in context. Water tunnels running along the southeast and southwest edges act as visual and environmental attractors. These conditions generate multiple proximity pulls, demanding a stadium that is both iconic and responsive. The design is fully driven by parametric workflows, developed as a single script where optimizers explore multiple formal and structural possibilities based on site conditions.",
+      "img01": "The stadium integrates a sound-responsive roof system developed as a smart fabric. This adaptive layer absorbs excess crowd noise while deforming in response to sound intensity, allowing the roof to visually react to the energy of the spectators.",
+      "img02": "The entire stadium envelope is conceived as a smart fabric system that responds dynamically to crowd noise. It modulates acoustics by absorbing excess sound while translating collective cheering into spatial and formal transformations.",
+      "img03": "The stadium geometry and structure are generated parametrically, enabling efficient structural optimization and geometric form-finding. This approach allows seamless coordination between form, performance, and constructability.",
+      "img05": "Section, elevation, and isometric views illustrate the spatial organization, structural logic, and relationship between the adaptive roof system and seating bowl. These drawings clarify how parametric rules translate into buildable architectural elements.",
+      "img06": "The project demonstrates how parametric design and responsive materials can redefine large-scale public architecture, transforming the stadium into an interactive entity that responds to both site forces and human activity."
     },
     "media": [
       {
@@ -187,10 +169,10 @@
     "order": 2,
     "coverImage": "projects/ARCH_02_REFOUND_RETREAT_CITY/cover.jpg",
     "quote": {
-      "Desc": "\"Refound Retreat Center was an architectural design project that envisioned a sustainable forest-integrated retreat destination emphasizing wellness, community connection, and environmental harmony. The master-planned development features biomorphic pod structures nestled within dense forest canopy, each housing dedicated retreat programs ranging from meditation to cultural activities. The design integrates nature-centric architecture with experiential spaces, utilizing parametrically-designed dome and cone structures that minimize environmental impact while maximizing inhabitant experience. The project demonstrates a holistic approach to eco-tourism and wellness architecture, creating a transformative landscape where built form and natural environment coexist in symbiotic relationship.\"",
-      "img01": "\"Interior perspective of the central retreat pavilion showcasing organic architectural geometry with dramatic natural lighting filtered through parametric wooden lattice structures.\"",
-      "img02": "\"Aerial view of the retreat center campus with pod-like dome structures scattered throughout dense forest vegetation highlighted in lime-green accents.\"",
-      "img04": "\"Master plan of the retreat centre site showing spatial organization of program elements including individual retreat pods, central gathering spaces, and landscape features.\""
+      "Desc": "Refound Retreat Center was an architectural design project that envisioned a sustainable forest-integrated retreat destination emphasizing wellness, community connection, and environmental harmony. The master-planned development features biomorphic pod structures nestled within dense forest canopy, each housing dedicated retreat programs ranging from meditation to cultural activities. The design integrates nature-centric architecture with experiential spaces, utilizing parametrically-designed dome and cone structures that minimize environmental impact while maximizing inhabitant experience. The project demonstrates a holistic approach to eco-tourism and wellness architecture, creating a transformative landscape where built form and natural environment coexist in symbiotic relationship.",
+      "img01": "Interior perspective of the central retreat pavilion showcasing organic architectural geometry with dramatic natural lighting filtered through parametric wooden lattice structures.",
+      "img02": "Aerial view of the retreat center campus with pod-like dome structures scattered throughout dense forest vegetation highlighted in lime-green accents.",
+      "img04": "Master plan of the retreat centre site showing spatial organization of program elements including individual retreat pods, central gathering spaces, and landscape features."
     },
     "media": [
       {
@@ -227,10 +209,10 @@
     "order": 3,
     "coverImage": "projects/ARCH_03_HIATUS_THE OFFICE/cover.jpg",
     "quote": {
-      "Desc": "\"This project explores an office building conceived through voids rather than solid mass. The design prioritizes spatial porosity, daylight penetration, and social interaction by carving vertical and horizontal voids into a compact urban volume. Programmatic stacking, environmental analysis, and fa\u00e7ade articulation are used to balance corporate efficiency with collective space, resulting in an office environment defined by circulation, light, and shared experience.\"",
-      "img01": "\"Exterior night view of the office building within an urban context. The massing is expressed as a stacked volume with a patterned fa\u00e7ade system that responds to solar orientation. The building is perceived as a luminous object, where fa\u00e7ade geometry and glazing articulate internal program and depth.\"",
-      "img02": "\"Interior perspective showing the central atrium and circulation balconies. The void acts as a social condenser, visually connecting multiple floors. Artificial lighting elements emphasize the ceiling geometry while reinforcing vertical continuity and spatial hierarchy.\"",
-      "img03": "\"Exploded diagrams and analytical drawings illustrating programmatic massing, environmental strategies, and fa\u00e7ade systems. The images explain solar analysis, service distribution, terracotta fa\u00e7ade logic, and the transformation from solid mass to spatial voids that structure the overall design.\""
+      "Desc": "This project explores an office building conceived through voids rather than solid mass. The design prioritizes spatial porosity, daylight penetration, and social interaction by carving vertical and horizontal voids into a compact urban volume. Programmatic stacking, environmental analysis, and fa\u00e7ade articulation are used to balance corporate efficiency with collective space, resulting in an office environment defined by circulation, light, and shared experience.",
+      "img01": "Exterior night view of the office building within an urban context. The massing is expressed as a stacked volume with a patterned fa\u00e7ade system that responds to solar orientation. The building is perceived as a luminous object, where fa\u00e7ade geometry and glazing articulate internal program and depth.",
+      "img02": "Interior perspective showing the central atrium and circulation balconies. The void acts as a social condenser, visually connecting multiple floors. Artificial lighting elements emphasize the ceiling geometry while reinforcing vertical continuity and spatial hierarchy.",
+      "img03": "Exploded diagrams and analytical drawings illustrating programmatic massing, environmental strategies, and fa\u00e7ade systems. The images explain solar analysis, service distribution, terracotta fa\u00e7ade logic, and the transformation from solid mass to spatial voids that structure the overall design."
     },
     "media": [
       {
@@ -259,7 +241,7 @@
     "order": 4,
     "coverImage": "projects/ARCH_04_THE_DIAGRID_SCHOOL/cover.jpg",
     "quote": {
-      "Desc": "\"CAN A GRID WILL MAKE EFFICIENT SPACE FOR CHILDRENS....?\n\nTHE SCHOOL WAS DESIGNED IN DIAGRID TO HAVE DIFFERENT POCKET SPACES, SPECIALLY FOR CHILDREN AS A SPACE FOR EXPLORATOIN AND ZIG ZAG GRID PATTERN WAS USED TO MAKE THE TRANSITION MORE DYNAMIC.THE DESIGN WOULD IN-CREASE SENIOR AND JUNIORS INTERATION THROUGH THE POCKET PLAYGROUNDS.\""
+      "Desc": "Can a grid make efficient spaces for children?\n\nThe school was designed on a diagrid to create different pocket spaces, especially for children, as spaces for exploration, and a zig-zag grid pattern was used to make the transitions more dynamic. The design would increase interaction between seniors and juniors through the pocket playgrounds."
     },
     "media": [
       {
@@ -282,13 +264,13 @@
   },
   {
     "id": "arch_05_the_cuming_duality(competition_top_10)",
-    "title": "The Cuming Duality(Competition Top 10)",
+    "title": "The Cuming Duality (Competition Top 10)",
     "year": 2021,
     "category": "Architecture",
     "order": 5,
     "coverImage": "projects/ARCH_05_THE_CUMING_DUALITY(Competition_Top_10)/cover.jpg",
     "quote": {
-      "Desc": "\"The Cuming Duality was a competition design project exploring the relationship between contrasting urban conditions and the creation of dynamic public spaces that bridge different contexts. The design investigates the interplay between solid and void, permanence and ephemera, and cultural identity and global influence. Through carefully orchestrated spatial sequences and material contrasts, the project creates environments that celebrate dualities while fostering unity and unexpected connections. The architecture demonstrates how thoughtful design can transform challenging site conditions into opportunities for innovative place-making.\""
+      "Desc": "The Cuming Duality was a competition design project exploring the relationship between contrasting urban conditions and the creation of dynamic public spaces that bridge different contexts. The design investigates the interplay between solid and void, permanence and ephemera, and cultural identity and global influence. Through carefully orchestrated spatial sequences and material contrasts, the project creates environments that celebrate dualities while fostering unity and unexpected connections. The architecture demonstrates how thoughtful design can transform challenging site conditions into opportunities for innovative place-making."
     },
     "media": [
       {
@@ -317,11 +299,11 @@
     "order": 1,
     "coverImage": "projects/FABRICATION_01_MORE THAN HUMAN_CLAY_PRINTING \u2014 Santa Coloma, Barcelona/cover.jpg",
     "quote": {
-      "Desc": "\"What does design mean when the client is not human?\n\nThis project was developed within the More-Than-Human research studio and applies a non-anthropocentric design approach to a neighborhood in Santa Coloma, Barcelona. The study began with a multispecies mapping of the area, identifying relationships between urban form, ecological systems, and non-human inhabitants. Through this process, the barn swallow was identified as a vulnerable species whose nesting habitats have been progressively disappearing.\n\n\n\nThe project proposes a parametric, clay-based fabrication system to create adaptive nesting structures integrated into the built environment. Using computational design and robotic clay printing, the intervention reframes architecture as a shared ecological interface. Developed in collaboration with local residents and NGOs, the project positions fabrication as a tool for coexistence rather than occupation.\"",
-      "img01": "\"A conceptual design study illustrates how the clay-printed nesting structures can be integrated into urban surfaces and architectural elements within Santa Coloma.\"",
-      "img02": "\"A modular clay-printed nest prototype demonstrates how parametric design logic adapts form, thickness, and porosity to the nesting needs of the barn swallow.\"",
-      "img03": "\"A full-scale robotic clay-printing setup fabricates the nesting modules at 1:1 scale, validating the constructability and material behavior of the system.\"",
-      "img04": "\"The project concludes by proposing clay printing as a scalable, low-impact method for supporting endangered urban species, reframing architectural production through a more-than-human lens.\""
+      "Desc": "What does design mean when the client is not human?\nThis project was developed within the More-Than-Human research studio and applies a non-anthropocentric design approach to a neighborhood in Santa Coloma, Barcelona. The study began with a multispecies mapping of the area, identifying relationships between urban form, ecological systems, and non-human inhabitants. Through this process, the barn swallow was identified as a vulnerable species whose nesting habitats have been progressively disappearing.\n\nThe project proposes a parametric, clay-based fabrication system to create adaptive nesting structures integrated into the built environment. Using computational design and robotic clay printing, the intervention reframes architecture as a shared ecological interface. Developed in collaboration with local residents and NGOs, the project positions fabrication as a tool for coexistence rather than occupation.",
+      "img01": "A conceptual design study illustrates how the clay-printed nesting structures can be integrated into urban surfaces and architectural elements within Santa Coloma.",
+      "img02": "A modular clay-printed nest prototype demonstrates how parametric design logic adapts form, thickness, and porosity to the nesting needs of the barn swallow.",
+      "img03": "A full-scale robotic clay-printing setup fabricates the nesting modules at 1:1 scale, validating the constructability and material behavior of the system.",
+      "img04": "The project concludes by proposing clay printing as a scalable, low-impact method for supporting endangered urban species, reframing architectural production through a more-than-human lens."
     },
     "media": [
       {
@@ -344,13 +326,13 @@
   },
   {
     "id": "fabrication_02_mass_customization_web_to_manufacture",
-    "title": "Mass Customization Web To Manufacture",
+    "title": "Mass Customization \u2014 Web to Manufacture",
     "year": 2021,
     "category": "Fabrication",
     "order": 2,
     "coverImage": "projects/FABRICATION_02_MASS_CUSTOMIZATION_WEB_TO_MANUFACTURE/cover.png",
     "quote": {
-      "Desc": "\" FROM CENTRALIZED GLOBALLY ACCESSIBLE DESIGN PLATFORM TO\n\n  DECENTRALIZED LOCALLY ACCESSIBLE MANUFACTURERS\"\n\nWEB TO MANUFACTURE TECHNOLOGY\n\nCustom Space is an online platform that allows users around the world to create their own personalized objects & spaces by connecting users to designers worldwide with locally accessible makers. At Custom Space we hope to foster local jobs and businesses that were previously shut out due to the economies of scale that the big brands monopolize\n\nCustom Space has been able to do this by creating a 'web to manufacturer' technology that links data generated by parametric design tools online to the manufacturing processes of a decentralized network of makers and machines. The project was built under shape diver cloud based computation tool where I was part of the multidisciplinary team for creating the configurator and automating the fabrication drawings to millimeter precision for custom space decentralized network of manufacturers globally. The project led to the exploitation of web app development, API and cloud computing. The project also led to an exploration of generalizing the workflow for the designer and scripters around the world.\""
+      "Desc": "\"FROM CENTRALIZED GLOBALLY ACCESSIBLE DESIGN PLATFORM TO DECENTRALIZED LOCALLY ACCESSIBLE MANUFACTURERS\"\nWEB TO MANUFACTURE TECHNOLOGY\nCustom Space is an online platform that allows users around the world to create their own personalized objects & spaces by connecting users to designers worldwide with locally accessible makers. At Custom Space we hope to foster local jobs and businesses that were previously shut out due to the economies of scale that the big brands monopolize.\nCustom Space has been able to do this by creating a 'web to manufacturer' technology that links data generated by parametric design tools online to the manufacturing processes of a decentralized network of makers and machines. The project was built on ShapeDiver, a cloud-based computation tool, where I was part of the multidisciplinary team for creating the configurator and automating the fabrication drawings to millimeter precision for Custom Space's decentralized network of manufacturers globally. The project led to the exploration of web app development, APIs and cloud computing. The project also led to an exploration of generalizing the workflow for designers and scripters around the world."
     },
     "media": [
       {
@@ -369,13 +351,13 @@
   },
   {
     "id": "fabrication_03_printing_the_mines",
-    "title": "Printing The Mines",
+    "title": "Printing the Mines",
     "year": 2019,
     "category": "Fabrication",
     "order": 3,
     "coverImage": "projects/FABRICATION_03_PRINTING_THE_MINES/cover.jpg",
     "quote": {
-      "Desc": "\"This project explores 3D printing as a rapid-prototyping tool for architectural design. The fabrication process was driven by personal interest in manifesting diverse and complex spatial forms that challenge traditional building methods. The images display various experimental models printed and fabricated to investigate these novel architectural spaces. This approach utilizes digital fabrication to explore unique geometries and material applications that allow for high levels of customization.\""
+      "Desc": "This project explores 3D printing as a rapid-prototyping tool for architectural design. The fabrication process was driven by personal interest in manifesting diverse and complex spatial forms that challenge traditional building methods. The images display various experimental models printed and fabricated to investigate these novel architectural spaces. This approach utilizes digital fabrication to explore unique geometries and material applications that allow for high levels of customization."
     },
     "media": [
       {
@@ -412,7 +394,7 @@
     "order": 4,
     "coverImage": "projects/FABRICATION_04_LEXUS/cover.jpg",
     "quote": {
-      "Desc": "\"This Lexus Car Showroom project is a self-directed fabrication research into parametric spaces, utilizing glass and light as primary materials for experimentation. The innovative design uses a system of vertical fins to create dynamic visual patterns and unique spatial experiences within the showroom environment, exploring how a diagrid pattern can define different pockets of space. The project successfully bridges digital design and physical model-making, resulting in an immersive, luxury space that showcases the brand's vehicles.\""
+      "Desc": "This Lexus Car Showroom project is a self-directed fabrication research into parametric spaces, utilizing glass and light as primary materials for experimentation. The innovative design uses a system of vertical fins to create dynamic visual patterns and unique spatial experiences within the showroom environment, exploring how a diagrid pattern can define different pockets of space. The project successfully bridges digital design and physical model-making, resulting in an immersive, luxury space that showcases the brand's vehicles."
     },
     "media": [
       {
@@ -449,15 +431,15 @@
     "order": 1,
     "coverImage": "projects/PI_01_HEAT_ARCHIPELAGOES/cover.gif",
     "quote": {
-      "Desc": "\"Heat Archipelagoes is a project Done in iaac with\n\n\n\nThis study concentrates on the application of novel satellite imagery to develop a comprehensive Heat Island Vulnerability Index (HIVI), aimed at identifying and prioritizing areas most susceptible to the urban heat island effect. By integrating high-resolution remote sensing data with socio-environmental parameters, the index captures spatial variations in land surface temperature, vegetation cover, and built-up density. These physical indicators are then cross-referenced with demographic and infrastructural data, including population vulnerability (age, income levels, health conditions), access to shaded or green spaces, and availability of cooling infrastructure.\n\n\n\nThe resulting multi-criteria index enables a nuanced understanding of urban heat exposure and its differential impacts, allowing policymakers and urban planners to allocate resources more effectively. Priority zones are mapped to guide targeted interventions such as tree planting, reflective surface implementation, and the establishment of public cooling shelters. This data-driven approach not only enhances adaptive capacity in rapidly urbanizing regions but also supports equitable climate resilience strategies that center marginalized communities. The study underscores the critical role of geospatial analytics in crafting informed, just, and responsive heat mitigation policies in the face of escalating climate risks.\n\n\n\nMore information:https://blog.iaac.net/heat-archipelagos/\"",
-      "img01": "\"CCVI \u2013 understanding global condition:\n\nIn order to understand the global impact of heat, we studied the Climate\u2014Conflict\u2014Vulnerability Index (CCVI). It maps current global risks by integrating climate and conflict hazards with local vulnerabilities. CCVI is a scientifically informed tool that enables policymakers and researchers to assess and map current global risks to human security arising from climate and conflict hazards, their intersections and the potential for harmful interactions. Additionally, the CCVI reveals how vulnerabilities can amplify the impacts of climate and conflict hazards.\"",
-      "img02": "\"Based on the CCVI data, we visualize maps showing the places affected due to heat waves in world with respect to vulnerability.\"",
-      "img03": "\"In order to learn the effects more in detail, we started to use the urban scale lenses and pick the cities from the index.\"",
-      "img04": "\"Urban Heat: A Spatial Perspective:\n\nDrawing from case studies and insights from various research papers, our approach was structured around key elements, including Urban Heat Islands (UHI), urban form, sensitive layers, and relief systems. To effectively visualize these concepts, we selected cities that are significantly impacted, focusing on Rome as a representative example due to its high vulnerability within the European context. The city was systematically divided into grid cells measuring 300 x 300 meters, enabling detailed spatial analysis. Data manipulation and integration of diverse datasets were employed to achieve comprehensive insights. To illustrate the findings, heat archipelagos maps were developed using a monochromatic color scheme, effectively representing binary values within each dot to enhance clarity and interpretability.\"",
-      "img05": "\"Heat shapes of city \u2013 loop and repetition\n\nThe process of studying the cities ranked high by the CCV index started by creating images according to the presented process. Through a Python Script the map creation was automated and looped. The maps present the impacts of heat according to the parameters chosen in a binary manner.\"",
-      "img06": "\"Machine Learning and Clustering:\n\nCategorizing the maps was a huge task and the prowess of machine learning were quite insightful in this chapter. We started with unsupervised machine learning and feed with heat archipelagos map.\"",
-      "img07": "\"Major strategy of using the machine learning is to categorize the shapes of heat in the city. This was achieved by converting the binary maps of city into archipelagos (contour) model by grouping the points based on values.\"",
-      "img08": "\"Clusters and analysis:\n\nOne city from 5 clusters were picked and modeled as to study the distribution, concentration and other attributes of heat archipelagos in the city.\""
+      "Desc": "Heat Archipelagoes is a project done at IAAC.\n\nThis study concentrates on the application of novel satellite imagery to develop a comprehensive Heat Island Vulnerability Index (HIVI), aimed at identifying and prioritizing areas most susceptible to the urban heat island effect. By integrating high-resolution remote sensing data with socio-environmental parameters, the index captures spatial variations in land surface temperature, vegetation cover, and built-up density. These physical indicators are then cross-referenced with demographic and infrastructural data, including population vulnerability (age, income levels, health conditions), access to shaded or green spaces, and availability of cooling infrastructure.\n\nThe resulting multi-criteria index enables a nuanced understanding of urban heat exposure and its differential impacts, allowing policymakers and urban planners to allocate resources more effectively. Priority zones are mapped to guide targeted interventions such as tree planting, reflective surface implementation, and the establishment of public cooling shelters. This data-driven approach not only enhances adaptive capacity in rapidly urbanizing regions but also supports equitable climate resilience strategies that center marginalized communities. The study underscores the critical role of geospatial analytics in crafting informed, just, and responsive heat mitigation policies in the face of escalating climate risks.\n\nMore information: https://blog.iaac.net/heat-archipelagos/",
+      "img01": "CCVI \u2013 understanding global condition:\nIn order to understand the global impact of heat, we studied the Climate\u2014Conflict\u2014Vulnerability Index (CCVI). It maps current global risks by integrating climate and conflict hazards with local vulnerabilities. CCVI is a scientifically informed tool that enables policymakers and researchers to assess and map current global risks to human security arising from climate and conflict hazards, their intersections and the potential for harmful interactions. Additionally, the CCVI reveals how vulnerabilities can amplify the impacts of climate and conflict hazards.",
+      "img02": "Based on the CCVI data, we visualize maps showing the places affected by heat waves in the world with respect to vulnerability.",
+      "img03": "In order to learn the effects more in detail, we started to use the urban scale lenses and pick the cities from the index.",
+      "img04": "Urban Heat: A Spatial Perspective:\nDrawing from case studies and insights from various research papers, our approach was structured around key elements, including Urban Heat Islands (UHI), urban form, sensitive layers, and relief systems. To effectively visualize these concepts, we selected cities that are significantly impacted, focusing on Rome as a representative example due to its high vulnerability within the European context. The city was systematically divided into grid cells measuring 300 x 300 meters, enabling detailed spatial analysis. Data manipulation and integration of diverse datasets were employed to achieve comprehensive insights. To illustrate the findings, heat archipelagos maps were developed using a monochromatic color scheme, effectively representing binary values within each dot to enhance clarity and interpretability.",
+      "img05": "Heat shapes of city \u2013 loop and repetition\nThe process of studying the cities ranked high by the CCV index started by creating images according to the presented process. Through a Python Script the map creation was automated and looped. The maps present the impacts of heat according to the parameters chosen in a binary manner.",
+      "img06": "Machine Learning and Clustering:\nCategorizing the maps was a huge task and the prowess of machine learning was quite insightful in this chapter. We started with unsupervised machine learning, fed with the heat archipelagos maps.",
+      "img07": "Major strategy of using the machine learning is to categorize the shapes of heat in the city. This was achieved by converting the binary maps of the city into archipelagos (contour) model by grouping the points based on values.",
+      "img08": "Clusters and analysis:\nOne city from each of the 5 clusters was picked and modeled to study the distribution, concentration and other attributes of heat archipelagos in the city."
     },
     "media": [
       {
@@ -510,15 +492,15 @@
     "order": 2,
     "coverImage": "projects/PI_02_FIRELINES \u2014 Multi-Scale Wildfire Risk Intelligence/cover.gif",
     "quote": {
-      "Desc": "\"Can wildfire risk be anticipated before it becomes an emergency?\n\nThis research project develops a multi-scale computational framework to forecast wildfire occurrence, spread, and risk zones using machine learning and planetary-scale geospatial data. Initiated during a six-month research studio with Forensic Architecture, the project was motivated by recent wildfire events\u2014most notably in Los Angeles\u2014where risk was known in advance by institutional actors but not communicated to communities.\n\n\n\nThe project combines environmental indices, spatial infrastructure data, and object detection models to support emergency preparedness and land-management decision-making. Operating across macro, meso, and micro scales, the system translates complex environmental intelligence into actionable insights for citizens, planners, and local authorities. The research culminates in a public-facing web application built on Google Earth Engine, enabling open access to wildfire risk awareness.\"",
-      "img01": "\"A global overview of recent wildfire events contextualizes the increasing frequency and geographic spread of fires across multiple regions.\"",
-      "img02": "\"A temporal data visualization highlights the rising number of wildfire-related fatalities over time, indicating an accelerating global risk trend.\"",
-      "img03": "\"A narrative comic translates wildfire intelligence for different stakeholders, including insurance actors, local residents, community leaders, and urban planners, emphasizing varied preparedness needs.\"",
-      "img04": "\"The project framework is structured across three spatial scales\u2014macro, meso, and micro\u2014defining how data, analysis, and decision support adapt to different levels of intervention.\"",
-      "img05": "\"At the macro scale, NDVI and NDMI indices are correlated to identify global vegetation and moisture patterns associated with wildfire-prone regions, validated across multiple cities.\"",
-      "img06": "\"At the meso scale, global environmental data is combined with local infrastructure datasets such as fire stations, hospitals, and water access points to generate regional wildfire vulnerability maps.\"",
-      "img07": "\"At the micro scale, satellite imagery and machine learning models trained in Roboflow detect community-level resources\u2014such as swimming pools\u2014that can act as emergency fire-response assets.\"",
-      "img08": "\"The project concludes by demonstrating how multi-scale environmental intelligence can support community preparedness, equitable risk communication, and informed land-use decisions through an open, accessible digital platform.\""
+      "Desc": "Can wildfire risk be anticipated before it becomes an emergency?\nThis research project develops a multi-scale computational framework to forecast wildfire occurrence, spread, and risk zones using machine learning and planetary-scale geospatial data. Initiated during a six-month research studio with Forensic Architecture, the project was motivated by recent wildfire events\u2014most notably in Los Angeles\u2014where risk was known in advance by institutional actors but not communicated to communities.\n\nThe project combines environmental indices, spatial infrastructure data, and object detection models to support emergency preparedness and land-management decision-making. Operating across macro, meso, and micro scales, the system translates complex environmental intelligence into actionable insights for citizens, planners, and local authorities. The research culminates in a public-facing web application built on Google Earth Engine, enabling open access to wildfire risk awareness.",
+      "img01": "A global overview of recent wildfire events contextualizes the increasing frequency and geographic spread of fires across multiple regions.",
+      "img02": "A temporal data visualization highlights the rising number of wildfire-related fatalities over time, indicating an accelerating global risk trend.",
+      "img03": "A narrative comic translates wildfire intelligence for different stakeholders, including insurance actors, local residents, community leaders, and urban planners, emphasizing varied preparedness needs.",
+      "img04": "The project framework is structured across three spatial scales\u2014macro, meso, and micro\u2014defining how data, analysis, and decision support adapt to different levels of intervention.",
+      "img05": "At the macro scale, NDVI and NDMI indices are correlated to identify global vegetation and moisture patterns associated with wildfire-prone regions, validated across multiple cities.",
+      "img06": "At the meso scale, global environmental data is combined with local infrastructure datasets such as fire stations, hospitals, and water access points to generate regional wildfire vulnerability maps.",
+      "img07": "At the micro scale, satellite imagery and machine learning models trained in Roboflow detect community-level resources\u2014such as swimming pools\u2014that can act as emergency fire-response assets.",
+      "img08": "The project concludes by demonstrating how multi-scale environmental intelligence can support community preparedness, equitable risk communication, and informed land-use decisions through an open, accessible digital platform."
     },
     "media": [
       {
@@ -572,17 +554,61 @@
     ]
   },
   {
+    "id": "urban_00_onthology",
+    "title": "Onthology",
+    "year": 2026,
+    "category": "Urban Computation",
+    "order": 0,
+    "coverImage": "projects/URBAN_00_ONTHOLOGY/cover.jpg",
+    "quote": {
+      "Desc": "<strong>A Digital Blue Foam product.</strong> My role: collaborator, as AI engineer and on the product development roadmap.\n\nContributed to Onthology (\u201ca city that remembers\u201d), a graph-based geospatial memory layer for cities built with Pydantic AI, working alongside the engineering team. It gives cities persistent memory so they can be queried and reasoned about across many steps and in time.\n\nHelped develop an autonomous multi-agent workflow that breaks open-ended planning questions into analysis tasks. It reasons over OSM categories, census data, district boundaries and proprietary datasets.\n\nCreated evaluations measuring tool-call accuracy and latency, and used them to iterate on the system and make geospatial analysis feel like a conversation.\n\nOnthology is developed and owned by Digital Blue Foam. Video and screenshots \u00a9 Digital Blue Foam.",
+      "img02": "Ask a planning question in plain language (here: where can Sydney add 500,000 residents without breaking its infrastructure?). The question is broken into analysis phases and answered on the map. Video \u00a9 Digital Blue Foam.",
+      "img03": "Onthology for Greater Sydney, live on digitalbluefoam.com: a structured model of the city (parcels, districts, roads, amenity) that answers spatial questions with ranked scenarios. Screenshot \u00a9 Digital Blue Foam.",
+      "img04": "Ranked scenarios, each traceable back to the data through an evidence chain: decision \u2192 metric \u2192 relationship \u2192 entity \u2192 geometry \u2192 source. Screenshot \u00a9 Digital Blue Foam.",
+      "img05": "Greater Sydney is already in the model: 55,727 cadastral parcels, 373 districts, 31,405 road segments and 15-minute walk isochrones. Screenshot \u00a9 Digital Blue Foam."
+    },
+    "media": [
+      {
+        "type": "link",
+        "src": "https://www.digitalbluefoam.com/onthology/sydney/",
+        "label": "See it live at Digital Blue Foam: Greater Sydney"
+      },
+      {
+        "type": "video",
+        "src": "projects/URBAN_00_ONTHOLOGY/01_video_sound.mp4"
+      },
+      {
+        "type": "image",
+        "src": "projects/URBAN_00_ONTHOLOGY/02_dbf_sydney.jpg"
+      },
+      {
+        "type": "image",
+        "src": "projects/URBAN_00_ONTHOLOGY/03_dbf_ranked_scenarios.jpg"
+      },
+      {
+        "type": "image",
+        "src": "projects/URBAN_00_ONTHOLOGY/04_dbf_city_model.jpg"
+      },
+      {
+        "type": "image",
+        "src": "projects/URBAN_00_ONTHOLOGY/cover.jpg"
+      }
+    ],
+    "credit": "Digital Blue Foam",
+    "new": true
+  },
+  {
     "id": "urban_01_generative_urban_planning_ al quoz, dubai",
-    "title": "Generative Urban Planning  Al Quoz, Dubai",
+    "title": "Generative Urban Planning \u2014 Al Quoz, Dubai",
     "year": 2024,
     "category": "Urban Computation",
     "order": 1,
     "coverImage": "projects/URBAN_01_GENERATIVE_URBAN_PLANNING_ Al Quoz, Dubai/cover.gif",
     "quote": {
-      "Desc": "\"This project explores the use of generative design workflows combined with environmental simulation to support the regenerative redevelopment of Al Quoz, Dubai. The study applies parametric systems to transform an existing industrial district into a mixed-use, human-centered urban fabric. By enabling multi-scenario design exploration, the framework supports informed decision-making while responding to contextual, environmental, and stakeholder-driven constraints.\n\n\n\nEnvironmental performance criteria\u2014including daylight availability, thermal comfort, and urban wind behavior\u2014are embedded within the generative process. This allows the evaluation of adaptive reuse strategies and spatial configurations based on measurable performance outcomes. The project demonstrates how algorithmic design can guide sustainable urban transformation aligned with Dubai\u2019s evolving urban agenda.\"",
-      "img01": "\"Generative Framework and Stakeholder Constraints. The generative system was developed to accommodate stakeholder-defined parameters, including mixed-use ratios, high-rise and low-rise distribution, and achievable floor area ratio (FAR). These constraints are embedded directly into the parametric logic to ensure regulatory and programmatic compliance across multiple design scenarios.\"",
-      "img02": "\" Performance Metrics and Microclimate Simulation. Key performance indicators were integrated into the workflow to evaluate each generated scenario. Environmental simulations were conducted to assess microclimatic behavior, enabling comparison of design options based on thermal comfort, shading performance, and wind flow efficiency.\"",
-      "img03": "\"capability Across Urban and Building Scales. The same generative methodology was extended to smaller scales, including towers and high-rise buildings. This iteration focuses on daylight performance across multiple scenarios, demonstrating the adaptability of the algorithm from urban-scale planning to architectural-scale optimization.\u201d"
+      "Desc": "This project explores the use of generative design workflows combined with environmental simulation to support the regenerative redevelopment of Al Quoz, Dubai. The study applies parametric systems to transform an existing industrial district into a mixed-use, human-centered urban fabric. By enabling multi-scenario design exploration, the framework supports informed decision-making while responding to contextual, environmental, and stakeholder-driven constraints.\n\nEnvironmental performance criteria\u2014including daylight availability, thermal comfort, and urban wind behavior\u2014are embedded within the generative process. This allows the evaluation of adaptive reuse strategies and spatial configurations based on measurable performance outcomes. The project demonstrates how algorithmic design can guide sustainable urban transformation aligned with Dubai\u2019s evolving urban agenda.",
+      "img01": "Generative Framework and Stakeholder Constraints. The generative system was developed to accommodate stakeholder-defined parameters, including mixed-use ratios, high-rise and low-rise distribution, and achievable floor area ratio (FAR). These constraints are embedded directly into the parametric logic to ensure regulatory and programmatic compliance across multiple design scenarios.",
+      "img02": "Performance Metrics and Microclimate Simulation. Key performance indicators were integrated into the workflow to evaluate each generated scenario. Environmental simulations were conducted to assess microclimatic behavior, enabling comparison of design options based on thermal comfort, shading performance, and wind flow efficiency.",
+      "img03": "Capability Across Urban and Building Scales. The same generative methodology was extended to smaller scales, including towers and high-rise buildings. This iteration focuses on daylight performance across multiple scenarios, demonstrating the adaptability of the algorithm from urban-scale planning to architectural-scale optimization."
     },
     "media": [
       {
@@ -609,20 +635,20 @@
   },
   {
     "id": "urban_02_sounds_of_cities_gr\u00e0cia, barcelona",
-    "title": "Sounds Of Cities Gr\u00e0cia, Barcelona",
+    "title": "Sounds of Cities \u2014 Gr\u00e0cia, Barcelona",
     "year": 2025,
     "category": "Urban Computation",
     "order": 2,
     "coverImage": "projects/URBAN_02_SOUNDS_OF_CITIES_Gr\u00e0cia, Barcelona/cover.png",
     "quote": {
-      "Desc": "\"(Not everything matters can be measured) Can urban sound be measured, interpreted, and designed rather than simply mitigated? This project investigates how artificial intelligence and machine learning can be used to identify and evaluate intangible urban phenomena\u2014specifically sound\u2014as a spatial and cultural asset. Focusing on the Gr\u00e0cia district in Barcelona, the study challenges the assumption that all urban noise is inherently negative and instead asks how different sound types contribute to urban experience and identity.\n\n\n\nA computational methodology was developed combining audio analysis, computer vision, and large visual language models (VLMs). Site-recorded videos were decomposed into audio tracks and frame-by-frame imagery. AI models were trained to segregate, classify, and predict sound events across time, enabling the construction of a multi-layered urban sound map. The project reveals sonic conditions that are often imperceptible to human senses and proposes sound as an active design parameter in urban analysis and representation.\n\nTech stack used: VLM (Mistral , N8N ,Rag ,SVI)\"",
-      "img01": "\"On-site video and audio recordings were collected and processed using AI-based sound segregation models, separating composite urban noise into distinct sound sources for further analysis.\"",
-      "img02": "\"Video frames extracted per second were analyzed using visual language models (VLMs), enabling the system to infer past and potential future sound events based on visual cues within the scene.\"",
-      "img03": "\"A district-scale sound map of Gr\u00e0cia was generated, classifying localized sound types such as wind, rustling, ambient activity, and mechanical noise across the urban fabric.\"",
-      "img04": "\"A graph neural network was constructed to visualize relationships between visual data, sound sources, and spatial context, highlighting interdependencies across the dataset.\"",
-      "img05": "\"Sound intensity was mapped onto the Gr\u00e0cia district using wave-based representations, identifying zones of high and low acoustic activity.\"",
-      "img06": "\"All detected sounds were categorized into semantic groups\u2014nature, human activity, warning signals, mechanical noise, and unpleasant sounds\u2014forming a composite, color-coded urban soundscape.\"",
-      "img07": "\"The project culminated in an AI-driven art installation, translating collected urban sounds into musical compositions and spatial bubbles that simulate the sonic personas of Gr\u00e0cia\u2019s inhabitants.\""
+      "Desc": "(Not everything that matters can be measured) Can urban sound be measured, interpreted, and designed rather than simply mitigated? This project investigates how artificial intelligence and machine learning can be used to identify and evaluate intangible urban phenomena\u2014specifically sound\u2014as a spatial and cultural asset. Focusing on the Gr\u00e0cia district in Barcelona, the study challenges the assumption that all urban noise is inherently negative and instead asks how different sound types contribute to urban experience and identity.\n\nA computational methodology was developed combining audio analysis, computer vision, and large visual language models (VLMs). Site-recorded videos were decomposed into audio tracks and frame-by-frame imagery. AI models were trained to segregate, classify, and predict sound events across time, enabling the construction of a multi-layered urban sound map. The project reveals sonic conditions that are often imperceptible to human senses and proposes sound as an active design parameter in urban analysis and representation.\nTech stack used: VLM (Mistral, n8n, RAG, SVI)",
+      "img01": "On-site video and audio recordings were collected and processed using AI-based sound segregation models, separating composite urban noise into distinct sound sources for further analysis.",
+      "img02": "Video frames extracted per second were analyzed using visual language models (VLMs), enabling the system to infer past and potential future sound events based on visual cues within the scene.",
+      "img03": "A district-scale sound map of Gr\u00e0cia was generated, classifying localized sound types such as wind, rustling, ambient activity, and mechanical noise across the urban fabric.",
+      "img04": "A graph neural network was constructed to visualize relationships between visual data, sound sources, and spatial context, highlighting interdependencies across the dataset.",
+      "img05": "Sound intensity was mapped onto the Gr\u00e0cia district using wave-based representations, identifying zones of high and low acoustic activity.",
+      "img06": "All detected sounds were categorized into semantic groups\u2014nature, human activity, warning signals, mechanical noise, and unpleasant sounds\u2014forming a composite, color-coded urban soundscape.",
+      "img07": "The project culminated in an AI-driven art installation, translating collected urban sounds into musical compositions and spatial bubbles that simulate the sonic personas of Gr\u00e0cia\u2019s inhabitants."
     },
     "media": [
       {
@@ -661,18 +687,18 @@
   },
   {
     "id": "urban_03_safety_maps_jakarta, indonesia",
-    "title": "Safety Maps Jakarta, Indonesia",
+    "title": "Safety Maps \u2014 Jakarta, Indonesia",
     "year": 2025,
     "category": "Urban Computation",
     "order": 3,
     "coverImage": "projects/URBAN_03_SAFETY_MAPS_Jakarta, Indonesia/cover.gif",
     "quote": {
-      "Desc": "\"Transportation planning has traditionally optimized for shortest and fastest routes\u2014but are these routes the ones people actually feel safe using?\n\nThis project investigates urban mobility in Jakarta through the lens of safety perception, with a particular focus on gender-based mobility inequality. Field research and interviews revealed that women experience significant safety challenges in everyday travel, despite ongoing efforts by NGOs and local initiatives to improve urban mobility conditions.\n\n\n\nA data-driven methodology was developed to identify and prioritize the safest routes rather than the shortest ones. By collaborating with local non-profit organizations such as RaraRara and KotaKota, the project integrates social, environmental, temporal, and personal factors into route evaluation. Using multi-source urban data, the system supports NGOs and planners in identifying safer mobility corridors and informing equitable micro-mobility development in a rapidly evolving transportation landscape.\"",
-      "img01": "\"An interactive route-selection prototype demonstrates three alternative paths between two points. Each route is evaluated using city data silos and assigned performance metrics such as street lighting, pavement quality, human presence, and environmental comfort. A text-based query allows users to request routes based on safety preferences, such as night-time lighting, shade, or active street life.\"",
-      "img02": "\"The project foregrounds lived experience, particularly women\u2019s mobility in Jakarta, highlighting safety perception as a critical yet often overlooked parameter in urban transportation systems.\"",
-      "img03": "\"A detailed methodology diagram outlines the full data pipeline, integrating sources such as Google Street View (SVI), TomTom Traffic Index, OpenStreetMap (OSM), and other open datasets to construct layered urban data silos representing city assets and conditions.\"",
-      "img04": "\"A comparative analysis visualizes key performance metrics across multiple route options, enabling transparent evaluation of safety-related factors rather than distance-based optimization alone.\"",
-      "img05": "\"The project concludes with a transferable framework for safety-oriented routing that can be applied to other cities. The methodology supports inclusive mobility planning and data-informed micro-mobility strategies.\n\nGitHub Repository: [link placeholder]\""
+      "Desc": "Transportation planning has traditionally optimized for shortest and fastest routes\u2014but are these routes the ones people actually feel safe using?\nThis project investigates urban mobility in Jakarta through the lens of safety perception, with a particular focus on gender-based mobility inequality. Field research and interviews revealed that women experience significant safety challenges in everyday travel, despite ongoing efforts by NGOs and local initiatives to improve urban mobility conditions.\n\nA data-driven methodology was developed to identify and prioritize the safest routes rather than the shortest ones. By collaborating with local non-profit organizations such as RaraRara and KotaKota, the project integrates social, environmental, temporal, and personal factors into route evaluation. Using multi-source urban data, the system supports NGOs and planners in identifying safer mobility corridors and informing equitable micro-mobility development in a rapidly evolving transportation landscape.",
+      "img01": "An interactive route-selection prototype demonstrates three alternative paths between two points. Each route is evaluated using city data silos and assigned performance metrics such as street lighting, pavement quality, human presence, and environmental comfort. A text-based query allows users to request routes based on safety preferences, such as night-time lighting, shade, or active street life.",
+      "img02": "The project foregrounds lived experience, particularly women\u2019s mobility in Jakarta, highlighting safety perception as a critical yet often overlooked parameter in urban transportation systems.",
+      "img03": "A detailed methodology diagram outlines the full data pipeline, integrating sources such as Google Street View (SVI), TomTom Traffic Index, OpenStreetMap (OSM), and other open datasets to construct layered urban data silos representing city assets and conditions.",
+      "img04": "A comparative analysis visualizes key performance metrics across multiple route options, enabling transparent evaluation of safety-related factors rather than distance-based optimization alone.",
+      "img05": "The project concludes with a transferable framework for safety-oriented routing that can be applied to other cities. The methodology supports inclusive mobility planning and data-informed micro-mobility strategies."
     },
     "media": [
       {
@@ -703,20 +729,20 @@
   },
   {
     "id": "urban_04_micromobility_validation_with_ai_agents_riyadh, saudi arabia",
-    "title": "Micromobility Validation With Ai Agents Riyadh, Saudi Arabia",
+    "title": "Micromobility Validation with AI Agents \u2014 Riyadh, Saudi Arabia",
     "year": 2025,
     "category": "Urban Computation",
     "order": 4,
     "coverImage": "projects/URBAN_04_MICROMOBILITY_VALIDATION_WITH_AI_AGENTS_Riyadh, Saudi Arabia/cover.jpg",
     "quote": {
-      "Desc": "\"How can proposed mobility interventions be evaluated before they are built?\n\nThis project introduces an AI-driven simulation framework to validate micro-mobility and superblock-inspired proposals at the neighborhood scale. Developed during an academic workshop with Bureau Happold, the study adapts the Barcelona superblock concept to the urban structure of Riyadh, where blocks are significantly larger and mobility is overwhelmingly car-oriented.\n\n\n\nA selected Riyadh neighborhood was analyzed to understand modal share imbalance and access gaps in public transportation. The findings revealed limited walkable coverage from metro and bus stations, leaving large areas underserved. In response, the project proposes a network of shaded, walkable green corridors integrated with autonomous and low-speed mobility systems. To assess feasibility and social acceptance, an AI-agent\u2013based simulation tool was developed, enabling participatory validation through diverse, behavior-driven mobility personas.\n\n\n\nMore info:https://blog.iaac.net/riyadh-superblock/\"",
-      "img01": "\"An access and modal-share analysis highlights the dominance of private vehicles and the fragmented coverage of metro lines and bus stops within the selected Riyadh neighborhood, revealing significant mobility gaps.\"",
-      "img02": "\"A comparative scale study contrasts the Barcelona superblock with a typical Riyadh neighborhood block, illustrating the challenge of adapting human-scale mobility concepts to much larger urban parcels.\"",
-      "img03": "\"Shortest-path analysis maps pedestrian access from residential streets to public amenities such as metro stations, bus stops, parks, and schools, exposing inefficiencies in the existing network.\"",
-      "img04": "\"Walking-distance buffers of 5, 7, and 10 minutes from transit nodes demonstrate extensive areas beyond reasonable pedestrian reach, reinforcing the need for alternative micro-mobility solutions.\"",
-      "img05": "\"A proposed car-free green corridor network introduces shaded walkways, autonomous vehicles, and continuous pedestrian links, strategically looped to reconnect underserved zones.\"",
-      "img06": "\"An AI-agent simulation tool evaluates mobility choices between origin and destination points. Users can modify inputs and observe how different personas\u2014defined by age, gender, and daily responsibilities\u2014select among transport modes such as walking, car, taxi, autonomous vehicles, or the proposed green corridors. The system does not aim for predictive certainty but instead enables scenario testing and comparative behavioral insight.\"",
-      "img07": "\"The project concludes with a transferable validation framework that supports early-stage decision-making, participatory discussion, and risk-aware mobility planning for car-centric cities transitioning toward micro-mobility and autonomous systems.\""
+      "Desc": "How can proposed mobility interventions be evaluated before they are built?\nThis project introduces an AI-driven simulation framework to validate micro-mobility and superblock-inspired proposals at the neighborhood scale. Developed during an academic workshop with Buro Happold, the study adapts the Barcelona superblock concept to the urban structure of Riyadh, where blocks are significantly larger and mobility is overwhelmingly car-oriented.\n\nA selected Riyadh neighborhood was analyzed to understand modal share imbalance and access gaps in public transportation. The findings revealed limited walkable coverage from metro and bus stations, leaving large areas underserved. In response, the project proposes a network of shaded, walkable green corridors integrated with autonomous and low-speed mobility systems. To assess feasibility and social acceptance, an AI-agent\u2013based simulation tool was developed, enabling participatory validation through diverse, behavior-driven mobility personas.\n\nMore info: https://blog.iaac.net/riyadh-superblock/",
+      "img01": "An access and modal-share analysis highlights the dominance of private vehicles and the fragmented coverage of metro lines and bus stops within the selected Riyadh neighborhood, revealing significant mobility gaps.",
+      "img02": "A comparative scale study contrasts the Barcelona superblock with a typical Riyadh neighborhood block, illustrating the challenge of adapting human-scale mobility concepts to much larger urban parcels.",
+      "img03": "Shortest-path analysis maps pedestrian access from residential streets to public amenities such as metro stations, bus stops, parks, and schools, exposing inefficiencies in the existing network.",
+      "img04": "Walking-distance buffers of 5, 7, and 10 minutes from transit nodes demonstrate extensive areas beyond reasonable pedestrian reach, reinforcing the need for alternative micro-mobility solutions.",
+      "img05": "A proposed car-free green corridor network introduces shaded walkways, autonomous vehicles, and continuous pedestrian links, strategically looped to reconnect underserved zones.",
+      "img06": "An AI-agent simulation tool evaluates mobility choices between origin and destination points. Users can modify inputs and observe how different personas\u2014defined by age, gender, and daily responsibilities\u2014select among transport modes such as walking, car, taxi, autonomous vehicles, or the proposed green corridors. The system does not aim for predictive certainty but instead enables scenario testing and comparative behavioral insight.",
+      "img07": "The project concludes with a transferable validation framework that supports early-stage decision-making, participatory discussion, and risk-aware mobility planning for car-centric cities transitioning toward micro-mobility and autonomous systems."
     },
     "media": [
       {
@@ -767,17 +793,17 @@
   },
   {
     "id": "urban_05_15_minute_city",
-    "title": "15 Minute City",
+    "title": "15-Minute City",
     "year": 2023,
     "category": "Urban Computation",
     "order": 5,
     "coverImage": "projects/URBAN_05_15_MINUTE_CITY/cover.png",
     "quote": {
-      "Desc": "\"How walkable and self-sufficient is a city when measured beyond policy slogans?\n\nThis project evaluates the 15-minute city concept through a data-driven lens, introducing Cityness as a quantitative measure of urban self-sufficiency. Using Bengaluru\u2014often labeled the Silicon Valley of India\u2014as a case study, the project contrasts its global technological prominence with its mobility reality, where congestion and travel inefficiency dominate daily life.\n\n\n\nBuilding on Carlos Moreno\u2019s 15-minute city framework, the study analyzes whether daily urban needs can realistically be met within a 15-minute walking radius. Computational workflows using Grasshopper and OpenStreetMap (OSM) data were employed to measure amenity accessibility, spatial distribution, and population coverage. The result is a city-wide index that visualizes uneven access, revealing structural disparities between density, infrastructure, and everyday urban life.\"",
-      "img01": "\"A conceptual diagram introduces the 15-minute city framework, outlining the relationship between time-based accessibility, daily needs, and urban proximity.\"",
-      "img02": "\"The city is divided into spatial grids and evaluated based on the distribution and density of essential amenities within a 15-minute walking radius, highlighting patterns of concentration and scarcity.\"",
-      "img03": "\"A composite 15-minute Cityness index overlays population data and amenity coverage across Bengaluru, revealing mismatches between highly populated zones and accessible urban services.\"",
-      "img04": "\"The project concludes with a network-based visualization that connects origin points to reachable amenities, illustrating the fragmented nature of urban access and reinforcing the need for spatially balanced, proximity-driven planning strategies.\""
+      "Desc": "How walkable and self-sufficient is a city when measured beyond policy slogans?\nThis project evaluates the 15-minute city concept through a data-driven lens, introducing Cityness as a quantitative measure of urban self-sufficiency. Using Bengaluru\u2014often labeled the Silicon Valley of India\u2014as a case study, the project contrasts its global technological prominence with its mobility reality, where congestion and travel inefficiency dominate daily life.\n\nBuilding on Carlos Moreno\u2019s 15-minute city framework, the study analyzes whether daily urban needs can realistically be met within a 15-minute walking radius. Computational workflows using Grasshopper and OpenStreetMap (OSM) data were employed to measure amenity accessibility, spatial distribution, and population coverage. The result is a city-wide index that visualizes uneven access, revealing structural disparities between density, infrastructure, and everyday urban life.",
+      "img01": "A conceptual diagram introduces the 15-minute city framework, outlining the relationship between time-based accessibility, daily needs, and urban proximity.",
+      "img02": "The city is divided into spatial grids and evaluated based on the distribution and density of essential amenities within a 15-minute walking radius, highlighting patterns of concentration and scarcity.",
+      "img03": "A composite 15-minute Cityness index overlays population data and amenity coverage across Bengaluru, revealing mismatches between highly populated zones and accessible urban services.",
+      "img04": "The project concludes with a network-based visualization that connects origin points to reachable amenities, illustrating the fragmented nature of urban access and reinforcing the need for spatially balanced, proximity-driven planning strategies."
     },
     "media": [
       {
@@ -810,15 +836,15 @@
     "order": 6,
     "coverImage": "projects/URBAN_06_DATA_ANALYSIS_BARCELONA_PARKING/cover.gif",
     "quote": {
-      "Desc": "\"How much urban space does a city allocate to parking, and how evenly is it distributed?\n\nThis project analyzes public parking data from Barcelona to understand the spatial and temporal footprint of parking infrastructure across districts and neighborhoods. Developed as part of a Python data analysis workshop, the study processes open municipal datasets into a structured analytical workflow, transforming raw data into interpretable spatial narratives.\n\n\n\nUsing a Python notebook, parking typologies and surface allocations were examined at multiple urban scales. The analysis reveals imbalances between district size, neighborhood character, and parking area consumption. By visualizing hidden capacity and congestion patterns, the project identifies leverage points relevant to mobility policy, public space reallocation, and future transport planning.\"",
-      "img01": "\"A city-scale map overlays all parking typologies across Barcelona, revealing spatial concentration patterns relative to urban density.\"",
-      "img02": "\"District-level comparisons visualize total district area against the area allocated to parking, showing that parking provision is not proportional to district size but closely tied to historical urban form and mobility culture.\"",
-      "img03": "\"A breakdown of total parking surface by type highlights the dominance of car parking, followed by motorcycle parking and loading zones, indicating opportunities for spatial rebalancing.\"",
-      "img04": "\"Neighborhood-scale analysis reveals localized disparities in parking surface allocation, exposing areas with disproportionate loss of public space.\"",
-      "img05": "\"A count-based comparison of parking spaces by type shows motorcycles occupying the highest number of spaces, followed by cars, loading zones, and accessible parking, with bicycle parking remaining comparatively limited.\"",
-      "img06": "\"District-level totals of parking space counts demonstrate how areas with smaller parking footprints can still accommodate high parking volumes through two-wheeler infrastructure.\"",
-      "img07": "\"All bicycle parking locations are vectorized and mapped, enabling the identification of underserved and unserved areas across the city.\"",
-      "img08": "\"The project concludes by framing parking data as a policy instrument, supporting data-informed decisions for reclaiming public space and rebalancing mobility priorities.\""
+      "Desc": "How much urban space does a city allocate to parking, and how evenly is it distributed?\nThis project analyzes public parking data from Barcelona to understand the spatial and temporal footprint of parking infrastructure across districts and neighborhoods. Developed as part of a Python data analysis workshop, the study processes open municipal datasets into a structured analytical workflow, transforming raw data into interpretable spatial narratives.\n\nUsing a Python notebook, parking typologies and surface allocations were examined at multiple urban scales. The analysis reveals imbalances between district size, neighborhood character, and parking area consumption. By visualizing hidden capacity and congestion patterns, the project identifies leverage points relevant to mobility policy, public space reallocation, and future transport planning.",
+      "img01": "A city-scale map overlays all parking typologies across Barcelona, revealing spatial concentration patterns relative to urban density.",
+      "img02": "District-level comparisons visualize total district area against the area allocated to parking, showing that parking provision is not proportional to district size but closely tied to historical urban form and mobility culture.",
+      "img03": "A breakdown of total parking surface by type highlights the dominance of car parking, followed by motorcycle parking and loading zones, indicating opportunities for spatial rebalancing.",
+      "img04": "Neighborhood-scale analysis reveals localized disparities in parking surface allocation, exposing areas with disproportionate loss of public space.",
+      "img05": "A count-based comparison of parking spaces by type shows motorcycles occupying the highest number of spaces, followed by cars, loading zones, and accessible parking, with bicycle parking remaining comparatively limited.",
+      "img06": "District-level totals of parking space counts demonstrate how areas with smaller parking footprints can still accommodate high parking volumes through two-wheeler infrastructure.",
+      "img07": "All bicycle parking locations are vectorized and mapped, enabling the identification of underserved and unserved areas across the city.",
+      "img08": "The project concludes by framing parking data as a policy instrument, supporting data-informed decisions for reclaiming public space and rebalancing mobility priorities."
     },
     "media": [
       {
@@ -857,18 +883,18 @@
   },
   {
     "id": "urban_07_land_art - temporal crop monitoring (research assistant)",
-    "title": "Land Art - Temporal Crop Monitoring (Research Assistant)",
+    "title": "Land Art \u2014 Temporal Crop Monitoring (Research Assistant)",
     "year": 2025,
     "category": "Urban Computation",
     "order": 7,
     "coverImage": "projects/URBAN_07_Land_Art - Temporal Crop Monitoring (Research Assistant)/cover.gif",
     "quote": {
-      "Desc": "\"How can land-based artistic experiments be monitored with scientific rigor over time?\n\nLand + Art is an ongoing, European-funded research project involving multiple universities across Europe, exploring intersections between land, art, sound, and material experimentation. The IARC contribution focuses on land-based practices in a rural context near Barcelona, where selected crops are cultivated as both biological experiments and material resources for architectural and product-based applications.\n\n\n\nAs part of the research team, this work develops a temporal monitoring methodology to evaluate crop growth, interaction, and performance over a nine-month cultivation cycle. Satellite imagery, drone data, and environmental indices were used to track biological development, supporting interdisciplinary collaboration between architecture, agriculture, material research, and artistic practice.\"",
-      "img01": "\"A temporal satellite-based visualization tracks crop growth from September to April 2025. Monthly imagery highlights distinct cultivation zones, each dedicated to a different plant species such as sunflower, barley, rice, and flax.\"",
-      "img02": "\"Drone imagery was processed into point clouds using photogrammetry workflows, enabling spatial and volumetric analysis of crop conditions through 3D data extraction.\"",
-      "img03": "\"Students from interdisciplinary backgrounds experiment with harvested crops to develop biomaterials and physical products, linking agricultural processes to material research and fabrication.\"",
-      "img04": "\"A synthesized temporal diagram compares growth performance across twelve crop zones, quantifying production rates, water consumption, and seasonal variation over the nine-month cycle.\"",
-      "img05": "\"The project demonstrates how remote sensing and temporal analysis can support long-term monitoring of land-based artistic and material research, bridging environmental data and design experimentation.\""
+      "Desc": "How can land-based artistic experiments be monitored with scientific rigor over time?\nLand + Art is an ongoing, European-funded research project involving multiple universities across Europe, exploring intersections between land, art, sound, and material experimentation. The IAAC contribution focuses on land-based practices in a rural context near Barcelona, where selected crops are cultivated as both biological experiments and material resources for architectural and product-based applications.\n\nAs part of the research team, this work develops a temporal monitoring methodology to evaluate crop growth, interaction, and performance over a nine-month cultivation cycle. Satellite imagery, drone data, and environmental indices were used to track biological development, supporting interdisciplinary collaboration between architecture, agriculture, material research, and artistic practice.",
+      "img01": "A temporal satellite-based visualization tracks crop growth from September to April 2025. Monthly imagery highlights distinct cultivation zones, each dedicated to a different plant species such as sunflower, barley, rice, and flax.",
+      "img02": "Drone imagery was processed into point clouds using photogrammetry workflows, enabling spatial and volumetric analysis of crop conditions through 3D data extraction.",
+      "img03": "Students from interdisciplinary backgrounds experiment with harvested crops to develop biomaterials and physical products, linking agricultural processes to material research and fabrication.",
+      "img04": "A synthesized temporal diagram compares growth performance across twelve crop zones, quantifying production rates, water consumption, and seasonal variation over the nine-month cycle.",
+      "img05": "The project demonstrates how remote sensing and temporal analysis can support long-term monitoring of land-based artistic and material research, bridging environmental data and design experimentation."
     },
     "media": [
       {
