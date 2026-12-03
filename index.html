@@ -7,366 +7,1601 @@
   <meta name="description" content="Portfolio of Sanjay Kumar V, Computational Designer specializing in Urban Intelligence, Architecture, Generative AI and AEC Automation.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="shared.css">
-  <link rel="stylesheet" href="gateway.css">
+  <link rel="stylesheet" href="shared.css">    <!-- the site's career graph + footer styles -->
+  <link rel="stylesheet" href="gateway.css">   <!-- the site's hero styles (photo, name, typewriter) -->
+  <link rel="stylesheet" href="home/home.css">
+  <!-- The home page is one story: a dark Barcelona (your cursor is the light) → the city lights up → it spirals into
+       a brain with the three fields round it → About → career → projects on a world map → three cards → footer.
+       Code and data: home/ (dots.js = the dot engine, data.js = Barcelona/world/brain/pins, effects.js = click sparks).
+       Add #debug to the address for the settings panel (D). -->
+  <style>
+    #streets { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+    .story { position: relative; z-index: 2; height: 800vh; pointer-events: none; }
+    /* the page stops at each section (one scroll = one section); the picture follows a little late */
+    html { scroll-snap-type: y mandatory; }
+    .snap { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; }
+    .ov { position: fixed; z-index: 3; opacity: 0; pointer-events: none; }
+
+    /* the dark: a veil over the city with a soft hole of light at the cursor */
+    #veil, #glow { position: fixed; inset: 0; z-index: 2; pointer-events: none; --mx: 50vw; --my: 50vh; }
+    #veil { background: radial-gradient(circle 250px at var(--mx) var(--my), rgba(10,10,15,0) 0%, rgba(10,10,15,0.3) 42%, rgba(10,10,15,0.975) 100%); }
+    #glow { background: radial-gradient(circle 190px at var(--mx) var(--my), rgba(126,206,193,0.09), rgba(196,181,253,0.04) 55%, transparent 100%); mix-blend-mode: screen; }
+
+    /* hero: the live site's markup and styles, held in place while the page scrolls */
+    #ov-hero.hero-section { position: fixed; inset: 0; height: 100vh; z-index: 3; opacity: 1; pointer-events: none; }
+    #ov-hero .hero-content { will-change: transform; }
+    /* the live site holds the typing line back for 1 s and fades it in over 1.5 s — here it comes in sooner */
+    #ov-hero .typewriter-wrap { animation-delay: 0.35s; animation-duration: 0.8s; }
+
+    .about { right: 6vw; top: 50%; transform: translateY(-50%); max-width: 36vw; }   /* text on the right, the brain turns on the left */
+    .about-head { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1.2rem; }
+    .about-head h2 { margin-bottom: 0; }
+    .about-pic { width: clamp(64px, 6vw, 92px); height: clamp(64px, 6vw, 92px); border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.15); flex: none; }
+    .fields { inset: 0; }
+    /* the three fields: big letters curving round the brain (drawn in layoutFields) */
+    #fields-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    #fields-svg .big { font-family: 'Space Grotesk', sans-serif; }
+    #fields-svg tspan { transition: fill-opacity 0.12s; }
+    #fdebug { overscroll-behavior: contain; }
+    #fdebug input[type=text] { grid-column: 1 / -1; background: #0a0a0f; color: #f1f5f9; border: 1px solid #334155; border-radius: 5px; padding: 0.25rem 0.4rem; font: 500 0.78rem 'Space Grotesk', sans-serif; }
+    #fields-svg .sub { font-family: 'Inter', sans-serif; font-weight: 400; fill: #cbd5e1; }
+    .about h2, .sec h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2rem, 4.2vw, 3.6rem); font-weight: 700; line-height: 1.05; margin-bottom: 1.2rem; }
+    .about p { color: #cbd5e1; font-size: 0.95rem; line-height: 1.75; }
+    .stats { display: flex; gap: 2rem; margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,0.1); }
+    .stats strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; color: #c4b5fd; }
+    .stats span { font-size: 0.78rem; color: #64748b; }
+    .sec { left: 6vw; top: 9vh; }
+    .sec span { color: #94a3b8; font-size: 0.9rem; }
+
+    /* career: the site's graph with soft fills in category colours; the dots ARE the two lines and run along them as signals */
+    .career-wrap { left: 0; top: 6vh; width: 100%; --accent: #A78BFA; line-height: 1.6; }
+    .career-wrap .tl-area-edu { opacity: 0.13; }
+    .career-wrap .tl-area-work { opacity: 0.11; }
+    .career-wrap .tl-area-edu:hover { opacity: 0.24; }
+    .career-wrap .tl-area-work:hover { opacity: 0.2; }
+    .career-wrap .tl-progression { stroke: rgba(255, 255, 255, 0.12); }
+
+    /* cards: a dot picture on top (drawn by the dots), clean text + a clear Explore button below */
+    .cards { left: 0; top: 0; width: 100%; height: 100%; }
+    .pcard { position: absolute; display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; color: #f1f5f9;
+             border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; background: rgba(255, 255, 255, 0.015);
+             transition: border-color 0.3s, background 0.3s, box-shadow 0.3s; }
+    .pcard:hover { border-color: var(--c); background: rgba(255, 255, 255, 0.035); box-shadow: 0 0 44px -12px var(--c); }
+    .pcard-text { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; padding: 0 1.4rem 1.4rem; }
+    .pcard h3 { font: 600 1.15rem 'Space Grotesk', sans-serif; color: #f1f5f9; }
+    .pcard p { font-size: 0.82rem; line-height: 1.5; color: #94a3b8; }
+    .pcard-btn { margin-top: 0.6rem; font: 500 0.82rem 'Inter', sans-serif; color: var(--c); border: 1px solid var(--c); border-radius: 999px;
+                 padding: 0.4rem 1rem; transition: background 0.3s, color 0.3s; }
+    .pcard:hover .pcard-btn { background: var(--c); color: #0a0a0f; }
+
+    .rail { position: fixed; right: 1.4rem; top: 50%; transform: translateY(-50%); z-index: 4; display: flex; flex-direction: column; gap: 0.55rem; }
+    .rail i { width: 8px; height: 8px; border-radius: 50%; background: #334155; cursor: pointer; display: block; }
+    .rail i.on { background: #c4b5fd; }
+    .pval { position: fixed; right: 1rem; bottom: 0.6rem; z-index: 4; color: #475569; font-size: 0.7rem; font-variant-numeric: tabular-nums; display: none; }
+    body.debug .pval { display: block; }
+    .credit { position: fixed; left: 1rem; bottom: 0.6rem; z-index: 4; font-size: 0.65rem; color: #475569; }
+    .credit a { color: inherit; }
+    /* footer: the site's footer, sliding up over the cards at the very end */
+    /* footer: one line — a call to write (the mail as a button) on the left; LinkedIn, GitHub and © on the right */
+    .home-footer { position: relative; z-index: 7; background: #0a0a0f; border-top: 1px solid rgba(255, 255, 255, 0.08);
+                   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem 2rem; padding: 1.1rem 6vw; }
+    .foot-cta { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .foot-cta span { font: 600 1.05rem 'Space Grotesk', sans-serif; color: #f1f5f9; }
+    .foot-mail { font: 500 0.85rem 'Inter', sans-serif; color: #c4b5fd; text-decoration: none; border: 1px solid #c4b5fd; border-radius: 999px;
+                 padding: 0.42rem 1.05rem; transition: background 0.25s, color 0.25s; }
+    .foot-mail:hover { background: #c4b5fd; color: #0a0a0f; }
+    .foot-rest { display: flex; align-items: center; gap: 1.5rem; font-size: 0.8rem; color: #64748b; }
+    .foot-rest a { color: #94a3b8; text-decoration: none; transition: color 0.2s; }
+    .foot-rest a:hover { color: #c4b5fd; }
+    .home-footer.stop { scroll-snap-align: end; }   /* a scroll stop too — switched on only once the section stops exist, or the page would open at the footer */
+
+    /* the game: a quiet button, and a small heads-up line while playing */
+    #play { position: fixed; right: 1.4rem; bottom: 1.6rem; z-index: 5; opacity: 0; pointer-events: none;
+            font: 500 0.82rem 'Inter', sans-serif; letter-spacing: 0.02em; color: #00ff41;
+            background: rgba(0, 20, 5, 0.6); border: 1px solid rgba(0, 255, 65, 0.6); border-radius: 999px; padding: 0.5rem 1.15rem; cursor: pointer;
+            transition: background 0.2s, color 0.2s; }
+    #play:hover { background: #00ff41; color: #0a0a0f; }
+    /* a quiet "scroll" hint at the bottom of each section (Sanjay's sketch): shows when the page rests on a section */
+    #more { position: fixed; left: 50%; bottom: 1.1rem; transform: translateX(-50%); z-index: 4; opacity: 0; visibility: hidden; pointer-events: none;
+            display: flex; align-items: center; gap: 0.7rem; white-space: nowrap; font: 500 0.88rem 'Inter', sans-serif; letter-spacing: 0.03em; color: #e2e8f0;
+            background: rgba(10, 10, 15, 0.72); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; padding: 0.5rem 1.15rem 0.5rem 1rem;
+            backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    #more i { width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);
+              margin-top: -5px; animation: moreBob 2.2s ease-in-out infinite; }
+    @keyframes moreBob { 50% { transform: translateY(3px) rotate(45deg); } }
+    #hud { position: fixed; left: 50%; top: 1.1rem; transform: translateX(-50%); z-index: 6; display: none;
+           font: 0.8rem ui-monospace, Consolas, monospace; color: #00ff41; background: rgba(0, 10, 3, 0.75);
+           border: 1px solid rgba(0, 255, 65, 0.3); border-radius: 6px; padding: 0.45rem 0.8rem; white-space: nowrap; }
+    #hud button { font: inherit; color: #0a0a0f; background: #00ff41; border: 0; border-radius: 3px; padding: 0.1rem 0.45rem; margin-left: 0.7rem; cursor: pointer; }
+    body.game .rail { opacity: 0.15; pointer-events: none; }
+    body.game { touch-action: none; }   /* on a phone, dragging moves Agent Smith instead of trying to scroll */
+
+    /* first load: dark until the city (data + drawing), the photo and the fonts are ready; then the hero's
+       fade-ins and the typing start. A quiet line shows only if loading takes longer than 1.5 s. */
+    #loader { position: fixed; inset: 0; z-index: 100; background: #0a0a0f; display: flex; align-items: center; justify-content: center;
+              transition: opacity 0.8s ease, visibility 0s linear 0.8s; }
+    #loader.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+    #loader span { font: 0.7rem ui-monospace, Consolas, monospace; letter-spacing: 0.14em; color: #475569; opacity: 0; transition: opacity 0.6s; }
+    #loader.slow span { opacity: 1; animation: loaderPulse 1.6s ease-in-out infinite; }
+    @keyframes loaderPulse { 50% { opacity: 0.35; } }
+    body.loading #ov-hero, body.loading #ov-hero * { animation-play-state: paused; }
+
+    .g-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; text-decoration: none;
+                font: 500 0.88rem 'Inter', sans-serif; color: var(--c); border: 1px solid var(--c); border-radius: 999px;
+                padding: 0.6rem 1.3rem; background: rgba(10, 10, 15, 0.75); transition: background 0.3s, color 0.3s; }
+    .g-center:hover { background: var(--c); color: #0a0a0f; }
+
+    /* phones: About = brain on top, text below; the cards stacked, picture left and text right; the career graph
+       swipes sideways (as on the other pages) and its dots follow */
+    @media (max-width: 699px) {
+      .rail { right: 0.45rem; gap: 0.5rem; }
+      .rail i { width: 7px; height: 7px; }
+      .about { left: 6vw; right: 1.9rem; top: auto; bottom: 3.8rem; max-width: none; transform: none; }
+      #play { bottom: 3.6rem; }
+      #more { bottom: 2.1rem; }   /* above the OpenStreetMap credit */
+      .home-footer { justify-content: center; text-align: center; padding: 1rem 5vw; }
+      .foot-cta, .foot-rest { justify-content: center; }
+      .about-head { gap: 0.8rem; margin-bottom: 0.8rem; }
+      .about-pic { width: 56px; height: 56px; }
+      .about h2 { font-size: 1.9rem; }
+      .about p { font-size: 0.84rem; line-height: 1.6; }
+      .stats { gap: 1.3rem; margin-top: 0.9rem; padding-top: 0.8rem; }
+      .stats strong { font-size: 1.2rem; }
+      .stats span { font-size: 0.7rem; }
+      .sec h2 { font-size: 1.9rem; margin-bottom: 0.5rem; }
+      .pcard { justify-content: center; }
+      .pcard-text { gap: 0.3rem; padding: 0.8rem 0.9rem 0.8rem var(--pl, 1.4rem); }
+      .pcard h3 { font-size: 1rem; line-height: 1.25; }
+      .pcard p { font-size: 0.76rem; line-height: 1.4; }
+      .pcard-btn { margin-top: 0.35rem; font-size: 0.78rem; padding: 0.32rem 0.85rem; }
+    }
+  </style>
 </head>
-<body>
+<body class="loading">
+  <div id="loader"><span>loading the city</span></div>
+  <canvas id="streets"></canvas>
+  <canvas class="field" id="c"></canvas>
+  <div id="veil"></div><div id="glow"></div>
 
-  <!-- Canvas covers the entire page -->
-  <canvas id="particle-canvas"></canvas>
+  <div class="credit" id="credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div>
 
-  <!-- HERO: full viewport -->
-  <section class="hero-section">
-    <div class="hero-content">
-      <img src="about/ima_01.jpeg" alt="Sanjay Kumar V" class="hero-profile-pic">
+  <!-- HERO — same markup as the live home page -->
+  <section class="hero-section" id="ov-hero">
+    <div class="hero-content" id="hero-content">
+      <img src="about/profile-400.jpg" alt="Sanjay Kumar V" class="hero-profile-pic">
       <h1 class="name">Sanjay Kumar V</h1>
-      <div class="typewriter-wrap">
-        <span class="typewriter-text" id="typewriter"></span>
-        <span class="cursor">|</span>
-      </div>
+      <div class="typewriter-wrap"><span class="typewriter-text" id="typewriter"></span><span class="cursor">|</span></div>
     </div>
-    <div class="scroll-hint">
-      <p class="scroll-text">What would you like to explore?</p>
-      <div class="scroll-arrow"></div>
-    </div>
+    <div class="scroll-hint"><p class="scroll-text">What would you like to explore?</p><div class="scroll-arrow"></div></div>
   </section>
 
-  <!-- CARDS: seamless continuation -->
-  <section class="cards-section" id="cards-section">
-    <!-- ABOUT + CAREER JOURNEY (violet, same graph as computation/): above the cards so people read it first -->
-    <div class="home-about home-about-intro">
-      <section id="about">
-        <h2 class="section-title">About</h2>
-        <div class="about-section">
-          <img src="about/ima_01.jpeg" alt="Sanjay Kumar V" class="about-photo">
-          <div class="about-text">
-            <p>An AEC tech enthusiast at the intersection of design and intelligence, I graduated with a Master's in City and Technology (MaCT) from IAAC Barcelona, where I was honored with the "Advanced Urban Computation Excellence" award for the batch and served on the IAAC research team. With a Bachelor's in Architecture and over 4+ years of experience in computational design, AI engineering and AEC tech, I develop advanced computational design technologies for complex urban systems and the built environment. My passion lies in transforming raw data into design intelligence by generating, extracting, collecting, and articulating insights that drive innovative, multidisciplinary solutions and multitech stacked automation workflows.</p>
-            <div class="about-stats">
-              <div class="stat-item">
-                <strong>4+</strong><span>Years Experience</span>
-              </div>
-              <div class="stat-item">
-                <strong>MaCT</strong><span>IAAC Barcelona</span>
-              </div>
-              <div class="stat-item">
-                <strong>20+</strong><span>Projects</span>
-              </div>
-            </div>
+  <!-- around the brain, in plan view: the three fields Sanjay works between, each in its colour -->
+  <div class="debug" id="fdebug" style="display:none"></div>
+  <div class="ov fields" id="ov-fields"><svg id="fields-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+
+  <div class="ov about" id="ov-about">
+    <div class="about-head">
+      <img src="about/profile-400.jpg" alt="Sanjay Kumar V" class="about-pic">
+      <h2>About Me</h2>
+    </div>
+    <p>Sanjay is an enthusiast at the intersection of design and intelligence. He graduated with a Master’s in City &amp; Technology from IAAC Barcelona, where he was honored with the “Advanced Urban Computation Excellence” award and served on the IAAC research team. With a Bachelor’s in Architecture and over 5 years of experience in computational design and AI, he develops advanced computational design technologies and multi-tech stacked automation workflows for complex urban systems and the built environment.</p>
+    <div class="stats"><div><strong>5</strong><span>Years AEC Tech Experience</span></div><div><strong>MaCT</strong><span>IAAC Barcelona</span></div><div><strong>20+</strong><span>Projects</span></div></div>
+  </div>
+
+  <!-- CAREER — the site's graph, copied from computation/index.html -->
+  <div class="ov career-wrap" id="ov-career">
+  <section id="journey">
+    <h2 class="section-title">Career Journey</h2>
+    <div class="timeline-section">
+      <!--
+        Year scale: 2016.0 -> 2027.0 maps to 2% -> 94% (8.3636% per year).
+        SVG x = percent * 10, so the chart, the year ticks and the cards all
+        share one mapping. Keep them in sync when editing.
+      -->
+      <div class="career-timeline">
+        <div class="timeline-line"></div>
+
+        <span class="tl-label tl-label-edu">Education</span>
+        <span class="tl-label tl-label-work">Work Experience</span>
+
+        <svg class="tl-chart" viewBox="0 0 1000 380" preserveAspectRatio="none">
+
+          <!-- EDUCATION AREAS (above baseline) -->
+          <g class="tl-area-group">
+            <path class="tl-area-edu" data-tip="edu-sap" d="M 20,190 L 433.2,190 L 433.2,150.6
+              C 412,154 383,157 354.5,160
+              C 328,163 298,166 270.9,168
+              C 245,170 220,172 187.3,175
+              C 135,180 85,184 20,186 Z"/>
+          </g>
+          <g class="tl-area-group">
+            <path class="tl-area-edu" data-tip="edu-hope" d="M 443.2,190 L 521.8,190 L 521.8,130
+              C 495,137 462,145 443.2,148.8 Z"/>
+          </g>
+          <g class="tl-area-group">
+            <path class="tl-area-edu" data-tip="edu-mact" d="M 689.1,190 L 772.7,190 L 772.7,48
+              C 744,80 715,112 689.1,118 Z"/>
+          </g>
+
+          <!-- WORK AREAS (below baseline, between baseline & progression line) -->
+          <g class="tl-area-group">
+            <path class="tl-area-work" data-tip="work-arch" d="M 270.9,190 L 349.5,190 L 349.5,224.1
+              C 328,216 298,204 270.9,194 Z"/>
+          </g>
+          <g class="tl-area-group">
+            <path class="tl-area-work" data-tip="work-free" d="M 359.5,190 L 396.3,190 L 396.3,244
+              C 384,239 369,233 359.5,228.2 Z"/>
+          </g>
+          <g class="tl-area-group">
+            <path class="tl-area-work" data-tip="work-smart" d="M 438.2,190 L 516.8,190 L 516.8,286.2
+              C 495,279 466,268 438.2,258 Z"/>
+          </g>
+          <g class="tl-area-group">
+            <path class="tl-area-work" data-tip="work-dubai" d="M 526.8,190 L 689.1,190 L 689.1,330
+              C 664,326 633,318 605.5,312
+              C 580,306 550,297 526.8,289.4 Z"/>
+          </g>
+          <g class="tl-area-group">
+            <path class="tl-area-work" data-tip="work-iaac" d="M 772.7,190 L 814.5,190 L 814.5,350
+              C 802,348 787,345 772.7,342 Z"/>
+          </g>
+          <g class="tl-area-group">
+            <path class="tl-area-work" data-tip="work-dbf" d="M 877.3,190 L 933.3,190 L 933.3,368
+              C 918,366 897,363 877.3,360 Z"/>
+          </g>
+
+          <!-- EDUCATION PROGRESSION LINE -->
+          <g class="tl-line-group">
+            <path class="tl-progression" d="M 20,186
+              C 85,184 135,180 187.3,175
+              C 220,172 245,170 270.9,168
+              C 298,166 328,163 354.5,160
+              C 383,157 412,154 438.2,150
+              C 462,145 495,137 521.8,130
+              C 551,128 580,126 605.5,124
+              C 633,122 664,120 689.1,118
+              C 715,112 744,80 772.7,48"/>
+          </g>
+
+          <!-- WORK PROGRESSION LINE -->
+          <g class="tl-line-group">
+            <path class="tl-progression" d="M 270.9,194
+              C 298,204 328,216 354.5,226
+              C 369,233 384,239 396.3,244
+              C 410,249 425,254 438.2,258
+              C 466,268 495,279 521.8,288
+              C 550,297 580,306 605.5,312
+              C 633,318 664,326 689.1,330
+              C 717,334 748,339 772.7,342
+              C 787,345 802,348 814.5,350
+              C 828,352 843,354 856.4,356
+              C 863,357 871,358 877.3,360
+              C 897,363 918,366 933.3,368"/>
+          </g>
+
+        </svg>
+
+        <!-- World-event marker: ChatGPT public release, 30 Nov 2022 (day 334/365) -->
+        <div class="tl-event" style="left:59.84%">
+          <span class="tl-event-label">ChatGPT released<em>30 Nov 2022</em></span>
+        </div>
+
+        <!-- Click tooltips -->
+        <div class="tl-area-tip" id="tip-edu-sap" style="left:14%;top:8px">
+          <div class="tip-title">School of Architecture &amp; Planning</div>
+          <div class="tip-place">Chennai | 2016 — 2021</div>
+          <div class="tip-duration">5 years</div>
+          Bachelor of Architecture with a focus on computational design. Five-year programme building foundations in spatial design, structural systems, and digital modelling.
+        </div>
+        <div class="tl-area-tip" id="tip-edu-hope" style="left:40%;top:8px">
+          <div class="tip-title">Hope Artificial Intelligence</div>
+          <div class="tip-place">Coimbatore | 2021 — 2022</div>
+          <div class="tip-duration">1 year</div>
+          Data science, advanced machine learning, deep learning, and project-based learning. Bridging architecture with AI and computational methods.
+        </div>
+        <div class="tl-area-tip" id="tip-edu-mact" style="left:64%;top:8px">
+          <div class="tip-title">Master in City &amp; Technology</div>
+          <div class="tip-place">IAAC Barcelona | 2024 — 2025</div>
+          <div class="tip-duration">1 year</div>
+          Global earth imagery data collection and analysis, Agentic AI, RAG, Building as Graph. Awarded "Advanced Urban Computation Excellence" for the batch.
+        </div>
+        <div class="tl-area-tip" id="tip-work-arch" style="left:22%;bottom:8px">
+          <div class="tip-title">Architectural Designer</div>
+          <div class="tip-place">Mindspace Architects, Bangalore | 2019 — 2020</div>
+          <div class="tip-duration">1 year</div>
+          Worked on multiple large-scale schools and colleges. Architectural drawings, discussions with structural and design consultants, and initial designs for large-scale projects.
+        </div>
+        <div class="tl-area-tip" id="tip-work-free" style="left:32%;bottom:8px">
+          <div class="tip-title">Freelance Computational Designer</div>
+          <div class="tip-place">Super Design, Germany (Remote) | 2020</div>
+          <div class="tip-duration">~6 months</div>
+          ShapeDiver consultation. Automation of furniture designs into CNC fabrication with accurate precision, connected globally through digital platforms.
+        </div>
+        <div class="tl-area-tip" id="tip-work-smart" style="left:43%;bottom:8px">
+          <div class="tip-title">Computational Designer</div>
+          <div class="tip-place">Smartplan.ai, Australia (Remote) | 2021</div>
+          <div class="tip-duration">1 year</div>
+          Managed a team of three computational designers. Evolutionary solvers, office plan generators, reusable room libraries, and layout fitness evaluation.
+        </div>
+        <div class="tl-area-tip" id="tip-work-dubai" style="left:55%;bottom:8px">
+          <div class="tip-title">Design Technologist</div>
+          <div class="tip-place">Hakken, Dubai (On-site) | 2022 — 2023</div>
+          <div class="tip-duration">2 years</div>
+          Research team in digital innovation. Guided generative framework for office layouts with end-to-end deliverables. Spatial data analytics for a 5 sq km master plan.
+        </div>
+        <div class="tl-area-tip" id="tip-work-iaac" style="left:68%;bottom:8px">
+          <div class="tip-title">Research Assistant</div>
+          <div class="tip-place">IAAC Barcelona (On-site) | Jan 2025 — Jul 2025</div>
+          <div class="tip-duration">7 months</div>
+          Research assistant on satellite imagery-based crop monitoring — monitoring and documenting the plantations cultivated for the installation, using Google Earth Engine and Python.
+        </div>
+        <div class="tl-area-tip" id="tip-work-dbf" style="right:0;bottom:8px">
+          <div class="tip-title">AI Engineer</div>
+          <div class="tip-place">Digital Blue Foam, Singapore (Remote) | Apr 2026 — Present</div>
+          <div class="tip-duration">Current role</div>
+          Contributing to Onthology — "a city that remembers" — a graph-based geospatial memory layer for cities built with Pydantic AI, giving cities persistent memory. Working alongside the engineering team.
+        </div>
+
+        <!-- Year markers -->
+        <div class="timeline-years">
+          <span class="timeline-year" style="left:2.00%">2016</span>
+          <span class="timeline-year" style="left:10.36%">2017</span>
+          <span class="timeline-year" style="left:18.73%">2018</span>
+          <span class="timeline-year" style="left:27.09%">2019</span>
+          <span class="timeline-year" style="left:35.45%">2020</span>
+          <span class="timeline-year" style="left:43.82%">2021</span>
+          <span class="timeline-year" style="left:52.18%">2022</span>
+          <span class="timeline-year" style="left:60.55%">2023</span>
+          <span class="timeline-year" style="left:68.91%">2024</span>
+          <span class="timeline-year" style="left:77.27%">2025</span>
+          <span class="timeline-year" style="left:85.64%">2026</span>
+        </div>
+
+        <!-- EDUCATION CARDS -->
+        <div class="tl-item edu" data-tip="edu-sap" style="left:22.91%">
+          <div class="tl-card">
+            <div class="tl-role">School of Architecture &amp; Planning</div>
+            <div class="tl-place">Chennai</div>
+            <div class="tl-period">2016 — 2021</div>
+          </div>
+          <div class="tl-connector" style="height:30px"></div>
+          <div class="tl-dot"></div>
+        </div>
+        <div class="tl-item edu" data-tip="edu-hope" style="left:48.00%">
+          <div class="tl-card">
+            <div class="tl-role">Hope Artificial Intelligence</div>
+            <div class="tl-place">Coimbatore</div>
+            <div class="tl-period">2021 — 2022</div>
+          </div>
+          <div class="tl-connector" style="height:30px"></div>
+          <div class="tl-dot"></div>
+        </div>
+        <div class="tl-item edu" data-tip="edu-mact" style="left:73.09%">
+          <div class="tl-card">
+            <div class="tl-role">Master in City &amp; Technology</div>
+            <div class="tl-place">IAAC Barcelona</div>
+            <div class="tl-period">2024 — 2025</div>
+          </div>
+          <div class="tl-connector" style="height:30px"></div>
+          <div class="tl-dot"></div>
+        </div>
+
+        <!-- WORK CARDS — connector heights alternate so neighbours never collide -->
+        <div class="tl-item work" data-tip="work-arch" style="left:28.44%">
+          <div class="tl-dot"></div>
+          <div class="tl-connector" style="height:30px"></div>
+          <div class="tl-card">
+            <div class="tl-role">Architectural Designer</div>
+            <div class="tl-place">Mindspace Architects, Bangalore</div>
+            <div class="tl-period">2019 — 2020</div>
           </div>
         </div>
-      </section>
-
-    <section id="journey">
-      <h2 class="section-title">Career Journey</h2>
-      <div class="timeline-section">
-        <!--
-          Year scale: 2016.0 -> 2027.0 maps to 2% -> 94% (8.3636% per year).
-          SVG x = percent * 10, so the chart, the year ticks and the cards all
-          share one mapping. Keep them in sync when editing.
-        -->
-        <div class="career-timeline">
-          <div class="timeline-line"></div>
-
-          <span class="tl-label tl-label-edu">Education</span>
-          <span class="tl-label tl-label-work">Work Experience</span>
-
-          <svg class="tl-chart" viewBox="0 0 1000 380" preserveAspectRatio="none">
-
-            <!-- EDUCATION AREAS (above baseline) -->
-            <g class="tl-area-group">
-              <path class="tl-area-edu" data-tip="edu-sap" d="M 20,190 L 433.2,190 L 433.2,150.6
-                C 412,154 383,157 354.5,160
-                C 328,163 298,166 270.9,168
-                C 245,170 220,172 187.3,175
-                C 135,180 85,184 20,186 Z"/>
-            </g>
-            <g class="tl-area-group">
-              <path class="tl-area-edu" data-tip="edu-hope" d="M 443.2,190 L 521.8,190 L 521.8,130
-                C 495,137 462,145 443.2,148.8 Z"/>
-            </g>
-            <g class="tl-area-group">
-              <path class="tl-area-edu" data-tip="edu-mact" d="M 689.1,190 L 772.7,190 L 772.7,48
-                C 744,80 715,112 689.1,118 Z"/>
-            </g>
-
-            <!-- WORK AREAS (below baseline, between baseline & progression line) -->
-            <g class="tl-area-group">
-              <path class="tl-area-work" data-tip="work-arch" d="M 270.9,190 L 349.5,190 L 349.5,224.1
-                C 328,216 298,204 270.9,194 Z"/>
-            </g>
-            <g class="tl-area-group">
-              <path class="tl-area-work" data-tip="work-free" d="M 359.5,190 L 396.3,190 L 396.3,244
-                C 384,239 369,233 359.5,228.2 Z"/>
-            </g>
-            <g class="tl-area-group">
-              <path class="tl-area-work" data-tip="work-smart" d="M 438.2,190 L 516.8,190 L 516.8,286.2
-                C 495,279 466,268 438.2,258 Z"/>
-            </g>
-            <g class="tl-area-group">
-              <path class="tl-area-work" data-tip="work-dubai" d="M 526.8,190 L 689.1,190 L 689.1,330
-                C 664,326 633,318 605.5,312
-                C 580,306 550,297 526.8,289.4 Z"/>
-            </g>
-            <g class="tl-area-group">
-              <path class="tl-area-work" data-tip="work-iaac" d="M 772.7,190 L 814.5,190 L 814.5,350
-                C 802,348 787,345 772.7,342 Z"/>
-            </g>
-            <g class="tl-area-group">
-              <path class="tl-area-work" data-tip="work-dbf" d="M 877.3,190 L 933.3,190 L 933.3,368
-                C 918,366 897,363 877.3,360 Z"/>
-            </g>
-
-            <!-- EDUCATION PROGRESSION LINE -->
-            <g class="tl-line-group">
-              <path class="tl-progression" d="M 20,186
-                C 85,184 135,180 187.3,175
-                C 220,172 245,170 270.9,168
-                C 298,166 328,163 354.5,160
-                C 383,157 412,154 438.2,150
-                C 462,145 495,137 521.8,130
-                C 551,128 580,126 605.5,124
-                C 633,122 664,120 689.1,118
-                C 715,112 744,80 772.7,48"/>
-            </g>
-
-            <!-- WORK PROGRESSION LINE -->
-            <g class="tl-line-group">
-              <path class="tl-progression" d="M 270.9,194
-                C 298,204 328,216 354.5,226
-                C 369,233 384,239 396.3,244
-                C 410,249 425,254 438.2,258
-                C 466,268 495,279 521.8,288
-                C 550,297 580,306 605.5,312
-                C 633,318 664,326 689.1,330
-                C 717,334 748,339 772.7,342
-                C 787,345 802,348 814.5,350
-                C 828,352 843,354 856.4,356
-                C 863,357 871,358 877.3,360
-                C 897,363 918,366 933.3,368"/>
-            </g>
-
-          </svg>
-
-          <!-- World-event marker: ChatGPT public release, 30 Nov 2022 (day 334/365) -->
-          <div class="tl-event" style="left:59.84%">
-            <span class="tl-event-label">ChatGPT released<em>30 Nov 2022</em></span>
+        <div class="tl-item work" data-tip="work-free" style="left:38.94%">
+          <div class="tl-dot"></div>
+          <div class="tl-connector" style="height:30px"></div>
+          <div class="tl-card">
+            <div class="tl-role">Freelance Computational Designer</div>
+            <div class="tl-place">Super Design, Germany (Remote)</div>
+            <div class="tl-period">2020</div>
           </div>
-
-          <!-- Click tooltips -->
-          <div class="tl-area-tip" id="tip-edu-sap" style="left:14%;top:8px">
-            <div class="tip-title">School of Architecture &amp; Planning</div>
-            <div class="tip-place">Chennai | 2016 — 2021</div>
-            <div class="tip-duration">5 years</div>
-            Bachelor of Architecture with a focus on computational design. Five-year programme building foundations in spatial design, structural systems, and digital modelling.
-          </div>
-          <div class="tl-area-tip" id="tip-edu-hope" style="left:40%;top:8px">
-            <div class="tip-title">Hope Artificial Intelligence</div>
-            <div class="tip-place">Coimbatore | 2021 — 2022</div>
-            <div class="tip-duration">1 year</div>
-            Data science, advanced machine learning, deep learning, and project-based learning. Bridging architecture with AI and computational methods.
-          </div>
-          <div class="tl-area-tip" id="tip-edu-mact" style="left:64%;top:8px">
-            <div class="tip-title">Master in City &amp; Technology</div>
-            <div class="tip-place">IAAC Barcelona | 2024 — 2025</div>
-            <div class="tip-duration">1 year</div>
-            Global earth imagery data collection and analysis, Agentic AI, RAG, Building as Graph. Awarded "Advanced Urban Computation Excellence" for the batch.
-          </div>
-          <div class="tl-area-tip" id="tip-work-arch" style="left:22%;bottom:8px">
-            <div class="tip-title">Architectural Designer</div>
-            <div class="tip-place">Mindspace Architects, Bangalore | 2019 — 2020</div>
-            <div class="tip-duration">1 year</div>
-            Worked on multiple large-scale schools and colleges. Architectural drawings, structural and design consultants discussions, initial design for large-scale projects.
-          </div>
-          <div class="tl-area-tip" id="tip-work-free" style="left:32%;bottom:8px">
-            <div class="tip-title">Freelance Computational Designer</div>
-            <div class="tip-place">Super Design, Germany (Remote) | 2020</div>
-            <div class="tip-duration">~6 months</div>
-            ShapeDiver consultation. Automation of furniture designs into CNC fabrication with accurate precision, connected globally through digital platforms.
-          </div>
-          <div class="tl-area-tip" id="tip-work-smart" style="left:43%;bottom:8px">
-            <div class="tip-title">Computational Designer</div>
-            <div class="tip-place">Smartplan.ai, Australia (Remote) | 2021</div>
-            <div class="tip-duration">1 year</div>
-            Managed a team of three computational designers. Evolutionary solvers, office plan generators, reusable room libraries, and layout fitness evaluation.
-          </div>
-          <div class="tl-area-tip" id="tip-work-dubai" style="left:55%;bottom:8px">
-            <div class="tip-title">Design Technologist</div>
-            <div class="tip-place">Hakken, Dubai (On-site) | 2022 — 2023</div>
-            <div class="tip-duration">2 years</div>
-            Research team in digital innovation. Guided generative framework for office layouts with end-to-end deliverables. Spatial data analytics for a 5 sq km master plan.
-          </div>
-          <div class="tl-area-tip" id="tip-work-iaac" style="left:68%;bottom:8px">
-            <div class="tip-title">Research Assistant</div>
-            <div class="tip-place">IAAC Barcelona (On-site) | Jan 2025 — Jul 2025</div>
-            <div class="tip-duration">7 months</div>
-            Research assistant on satellite imagery-based crop monitoring — monitoring and documenting the plantations cultivated for the installation, using Google Earth Engine and Python.
-          </div>
-          <div class="tl-area-tip" id="tip-work-dbf" style="right:0;bottom:8px">
-            <div class="tip-title">AI Engineer</div>
-            <div class="tip-place">Digital Blue Foam, Singapore (Remote) | Apr 2026 — Present</div>
-            <div class="tip-duration">Current role</div>
-            Contributing to Ontology — "a city that remembers" — a graph-based geospatial memory layer for cities built with Pydantic AI, giving cities persistent memory. Working alongside the engineering team.
-          </div>
-
-          <!-- Year markers -->
-          <div class="timeline-years">
-            <span class="timeline-year" style="left:2.00%">2016</span>
-            <span class="timeline-year" style="left:10.36%">2017</span>
-            <span class="timeline-year" style="left:18.73%">2018</span>
-            <span class="timeline-year" style="left:27.09%">2019</span>
-            <span class="timeline-year" style="left:35.45%">2020</span>
-            <span class="timeline-year" style="left:43.82%">2021</span>
-            <span class="timeline-year" style="left:52.18%">2022</span>
-            <span class="timeline-year" style="left:60.55%">2023</span>
-            <span class="timeline-year" style="left:68.91%">2024</span>
-            <span class="timeline-year" style="left:77.27%">2025</span>
-            <span class="timeline-year" style="left:85.64%">2026</span>
-          </div>
-
-          <!-- EDUCATION CARDS -->
-          <div class="tl-item edu" data-tip="edu-sap" style="left:22.91%">
-            <div class="tl-card">
-              <div class="tl-role">School of Architecture &amp; Planning</div>
-              <div class="tl-place">Chennai</div>
-              <div class="tl-period">2016 — 2021</div>
-            </div>
-            <div class="tl-connector" style="height:30px"></div>
-            <div class="tl-dot"></div>
-          </div>
-          <div class="tl-item edu" data-tip="edu-hope" style="left:48.00%">
-            <div class="tl-card">
-              <div class="tl-role">Hope Artificial Intelligence</div>
-              <div class="tl-place">Coimbatore</div>
-              <div class="tl-period">2021 — 2022</div>
-            </div>
-            <div class="tl-connector" style="height:30px"></div>
-            <div class="tl-dot"></div>
-          </div>
-          <div class="tl-item edu" data-tip="edu-mact" style="left:73.09%">
-            <div class="tl-card">
-              <div class="tl-role">Master in City &amp; Technology</div>
-              <div class="tl-place">IAAC Barcelona</div>
-              <div class="tl-period">2024 — 2025</div>
-            </div>
-            <div class="tl-connector" style="height:30px"></div>
-            <div class="tl-dot"></div>
-          </div>
-
-          <!-- WORK CARDS — connector heights alternate so neighbours never collide -->
-          <div class="tl-item work" data-tip="work-arch" style="left:28.44%">
-            <div class="tl-dot"></div>
-            <div class="tl-connector" style="height:30px"></div>
-            <div class="tl-card">
-              <div class="tl-role">Architectural Designer</div>
-              <div class="tl-place">Mindspace Architects, Bangalore</div>
-              <div class="tl-period">2019 — 2020</div>
-            </div>
-          </div>
-          <div class="tl-item work" data-tip="work-free" style="left:38.94%">
-            <div class="tl-dot"></div>
-            <div class="tl-connector" style="height:30px"></div>
-            <div class="tl-card">
-              <div class="tl-role">Freelance Computational Designer</div>
-              <div class="tl-place">Super Design, Germany (Remote)</div>
-              <div class="tl-period">2020</div>
-            </div>
-          </div>
-          <div class="tl-item work" data-tip="work-smart" style="left:49.44%">
-            <div class="tl-dot"></div>
-            <div class="tl-connector" style="height:30px"></div>
-            <div class="tl-card">
-              <div class="tl-role">Computational Designer</div>
-              <div class="tl-place">Smartplan.ai, Australia (Remote)</div>
-              <div class="tl-period">2021</div>
-            </div>
-          </div>
-          <div class="tl-item work" data-tip="work-dubai" style="left:60.55%">
-            <div class="tl-dot"></div>
-            <div class="tl-connector" style="height:30px"></div>
-            <div class="tl-card">
-              <div class="tl-role">Design Technologist</div>
-              <div class="tl-place">Hakken, Dubai (On-site)</div>
-              <div class="tl-period">2022 — 2023</div>
-            </div>
-          </div>
-          <div class="tl-item work" data-tip="work-iaac" style="left:79.36%">
-            <div class="tl-dot"></div>
-            <div class="tl-connector" style="height:30px"></div>
-            <div class="tl-card">
-              <div class="tl-role">Research Assistant</div>
-              <div class="tl-place">IAAC Barcelona</div>
-              <div class="tl-period">Jan — Jul 2025</div>
-            </div>
-          </div>
-          <div class="tl-item work" data-tip="work-dbf" style="left:90.49%">
-            <div class="tl-dot"></div>
-            <div class="tl-connector" style="height:30px"></div>
-            <div class="tl-card">
-              <div class="tl-role">AI Engineer</div>
-              <div class="tl-place">Digital Blue Foam, Singapore (Remote)</div>
-              <div class="tl-period">Apr 2026 — Present</div>
-            </div>
-          </div>
-
         </div>
+        <div class="tl-item work" data-tip="work-smart" style="left:49.44%">
+          <div class="tl-dot"></div>
+          <div class="tl-connector" style="height:30px"></div>
+          <div class="tl-card">
+            <div class="tl-role">Computational Designer</div>
+            <div class="tl-place">Smartplan.ai, Australia (Remote)</div>
+            <div class="tl-period">2021</div>
+          </div>
+        </div>
+        <div class="tl-item work" data-tip="work-dubai" style="left:60.55%">
+          <div class="tl-dot"></div>
+          <div class="tl-connector" style="height:30px"></div>
+          <div class="tl-card">
+            <div class="tl-role">Design Technologist</div>
+            <div class="tl-place">Hakken, Dubai (On-site)</div>
+            <div class="tl-period">2022 — 2023</div>
+          </div>
+        </div>
+        <div class="tl-item work" data-tip="work-iaac" style="left:79.36%">
+          <div class="tl-dot"></div>
+          <div class="tl-connector" style="height:30px"></div>
+          <div class="tl-card">
+            <div class="tl-role">Research Assistant</div>
+            <div class="tl-place">IAAC Barcelona</div>
+            <div class="tl-period">Jan — Jul 2025</div>
+          </div>
+        </div>
+        <div class="tl-item work" data-tip="work-dbf" style="left:90.49%">
+          <div class="tl-dot"></div>
+          <div class="tl-connector" style="height:30px"></div>
+          <div class="tl-card">
+            <div class="tl-role">AI Engineer</div>
+            <div class="tl-place">Digital Blue Foam, Singapore (Remote)</div>
+            <div class="tl-period">Apr 2026 — Present</div>
+          </div>
+        </div>
+
       </div>
-    </section>
     </div>
-
-    <div class="audience-cards" id="audience-cards">
-
-      <a href="urban/" class="audience-card" data-accent="#7ecec1">
-        <div class="card-icon">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="4" y="28" width="8" height="16" fill="currentColor" opacity="0.9"/>
-            <rect x="14" y="20" width="8" height="24" fill="currentColor" opacity="0.7"/>
-            <rect x="24" y="12" width="8" height="32" fill="currentColor" opacity="0.9"/>
-            <rect x="34" y="22" width="10" height="22" fill="currentColor" opacity="0.6"/>
-            <line x1="4" y1="44" x2="44" y2="44" stroke="currentColor" stroke-width="2"/>
-          </svg>
-        </div>
-        <h2 class="card-title">Urban & Planetary Computation</h2>
-        <p class="card-sub">Cities, data, climate &amp; computation</p>
-        <span class="card-arrow">&rarr;</span>
-      </a>
-
-      <a href="architecture/" class="audience-card" data-accent="#f2a7a7">
-        <div class="card-icon">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M4 44 L24 8 L44 44" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
-            <path d="M12 44 L24 20 L36 44" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.5"/>
-            <line x1="4" y1="44" x2="44" y2="44" stroke="currentColor" stroke-width="2"/>
-          </svg>
-        </div>
-        <h2 class="card-title">Architecture & Parametrism</h2>
-        <p class="card-sub">Space, structure, material &amp; craft</p>
-        <span class="card-arrow">&rarr;</span>
-      </a>
-
-      <a href="computation/" class="audience-card" data-accent="#c4b5fd">
-        <div class="card-icon">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="24" cy="24" r="5" fill="currentColor"/>
-            <circle cx="8" cy="12" r="3" fill="currentColor" opacity="0.7"/>
-            <circle cx="40" cy="12" r="3" fill="currentColor" opacity="0.7"/>
-            <circle cx="8" cy="36" r="3" fill="currentColor" opacity="0.7"/>
-            <circle cx="40" cy="36" r="3" fill="currentColor" opacity="0.7"/>
-            <line x1="11" y1="12" x2="19" y2="20" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
-            <line x1="37" y1="12" x2="29" y2="20" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
-            <line x1="11" y1="36" x2="19" y2="28" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
-            <line x1="37" y1="36" x2="29" y2="28" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
-          </svg>
-        </div>
-        <h2 class="card-title">Computation &amp; AI</h2>
-        <p class="card-sub">Automation, tools, code &amp; intelligence</p>
-        <span class="card-arrow">&rarr;</span>
-      </a>
-
-    </div>
-
   </section>
+  </div>
 
+  <div class="ov sec" id="ov-cards"><h2>What would you like to explore?</h2></div>
+  <div class="ov cards" id="ov-links"></div>
+  <div class="tip" id="tip"><b></b><span></span></div>
 
-  <script src="gateway.js"></script>
+  <button id="play" title="A small game: you are Agent Smith">▸ Let's play</button>
+  <div id="more"><i></i>Scroll to explore more</div>
+  <div id="hud"></div>
+
+  <div class="rail" id="rail"></div>
+  <div class="pval" id="pval"></div>
+  <div class="story"></div>
+
+  <footer class="home-footer">
+    <div class="foot-cta">
+      <span>Let's work together</span>
+      <a class="foot-mail" href="mailto:sanjaykumar.v.work@gmail.com">sanjaykumar.v.work@gmail.com &rarr;</a>
+    </div>
+    <div class="foot-rest">
+      <a href="https://www.linkedin.com/in/sanjay-kumar-v-7944a1155/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/sanjaynsan/" target="_blank" rel="noopener">GitHub</a>
+      <span>&copy; 2026 Sanjay Kumar V</span>
+    </div>
+  </footer>
+
+  <script src="home/dots.js"></script>
+  <script src="home/data.js"></script>
+  <script src="home/effects.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var N = 14000;
+    var field = new DotField(document.getElementById('c'), { repelR: 80, spring: 0.12, friction: 0.72, wave: 0.6 });
+    var streetsCanvas = document.getElementById('streets'), sctx = streetsCanvas.getContext('2d');
+    var REGION = [Lab.GROUPS.urban.color, Lab.GROUPS.architecture.color, Lab.GROUPS.computation.color];
+    var C_ARCH = Lab.GROUPS.architecture.color, C_AI = Lab.GROUPS.computation.color, C_URBAN = Lab.GROUPS.urban.color;
+    var W, H, D, brain, world, projects, pins = [], hoverPin = null, PHONE = false;
+    var K = {}, ready = false, full = false;   // ready = the city can show · full = brain, career, map and cards are built too
+    var STEM = 1.3, PITCH = 13 * Math.PI / 180;   // Sanjay's pick in lab 6: stem 1.3× longer, 3D camera 13° above the side view
+    var mouse = { x: -1e4, y: -1e4, on: false };
+
+    // Which colour fills each career area (category colours). Hakken did both generative layouts and a master plan → both.
+    var CAREER_COLORS = {
+      'edu-sap': [C_ARCH], 'edu-hope': [C_AI], 'edu-mact': [C_URBAN],
+      'work-arch': [C_ARCH], 'work-free': [C_ARCH], 'work-smart': [C_AI],
+      'work-dubai': [C_AI, C_URBAN], 'work-iaac': [C_URBAN], 'work-dbf': [C_AI]
+    };
+
+    // ── scroll position → section ─────────────────────────────────────────
+    // p: 0 dark city · 1 bright city · 2 brain plan · 3 brain 3D + About · 4 About end · 5 career · 6 map · 7 cards
+    var STOPS = ['city', 'city', 'brainPlan', 'brain3d', 'brain3d', 'career', 'map', 'cards'];
+    // where the page stops when you scroll (one scroll = one stop), and their names on the right-hand rail
+    var SNAPS = [[0, 'Hero'], [1, 'City'], [2, 'Brain'], [3.5, 'About'], [5, 'Career'], [6, 'Map'], [7, 'Cards']];
+    var LAG = 0.45, MAX_SPEED = 1.4;   // the picture follows the scroll a little late (s), and never faster than this (sections/s)
+    var game = { on: false };
+    function scrollProgress() {
+      if (game.on) return 1;
+      var forced = /p=([\d.]+)/.exec(location.hash);   // e.g. #p=3 jumps there (for testing)
+      return Math.max(0, Math.min(STOPS.length - 1, forced ? +forced[1] : window.scrollY / window.innerHeight));
+    }
+    var pv = null, pvT = 0;   // the eased progress the picture uses
+    function easeProgress(t) {
+      var target = scrollProgress();
+      if (!full) target = Math.min(target, 0.999);   // brain/map still growing: hold the city (p = 1 already blends towards the brain)
+      var dt = pvT ? Math.min(0.1, (t - pvT) / 1000) : 0; pvT = t;
+      if (pv === null || /p=/.test(location.hash)) pv = target;
+      else {
+        var testing = pv >= 1 && pv < 2 && FS.trans !== 'wave';   // the city → brain transition test has its own speed
+        var step = (target - pv) * (1 - Math.exp(-dt / LAG)), cap = (testing ? FS.transSpeed : MAX_SPEED) * dt;
+        pv += Math.max(-cap, Math.min(cap, step));
+        if (Math.abs(target - pv) < 0.001) pv = target;
+      }
+      return pv;
+    }
+    function progress() { return pv === null ? scrollProgress() : pv; }
+    function smooth(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+    function band(p, a, b, fade) { fade = fade || 0.3; return Math.max(0, Math.min(1, (p - a) / fade, (b - p) / fade)); }
+
+    // ── data ──────────────────────────────────────────────────────────────
+    // Coming back (the Back button, a reload) or from "← All Work" on a section page (#explore): the page opens
+    // straight at that section, behind the loading screen — not at the city and then riding through the whole story.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // the page puts itself back (below)
+    var arriveAt = 0;
+    try {
+      var navType = ((performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}).type;
+      if (location.hash === '#explore') arriveAt = 7;
+      else if (navType === 'back_forward' || navType === 'reload') arriveAt = +sessionStorage.getItem('home-p') || 0;
+      if (arriveAt < 0.5) arriveAt = 0;
+    } catch (e) {}
+    window.addEventListener('pagehide', function () { try { sessionStorage.setItem('home-p', (window.scrollY / window.innerHeight).toFixed(3)); } catch (e) {} });
+    var arrivedResolve, arrived = new Promise(function (r) { arrivedResolve = r; });
+    function arrive() {   // once everything is built: jump there, the dots already in place
+      window.scrollTo({ top: arriveAt * window.innerHeight, behavior: 'instant' });
+      if (location.hash === '#explore') history.replaceState(null, '', location.pathname);
+      pv = scrollProgress();
+      field.beforeDraw(field.ctx, performance.now());
+      field.dots.forEach(function (d) { d.x = d.hx; d.y = d.hy; d.vx = d.vy = 0; });
+      arrivedResolve();
+    }
+
+    // The city comes first (so the hero and its typewriter start at once); the brain grows in the
+    // background in small slices, then career, map and cards are laid out.
+    var cityShownResolve, cityShown = new Promise(function (r) { cityShownResolve = r; });   // → the loading screen lifts
+    Promise.all([
+      fetch('home/barcelona.json').then(function (r) { return r.json(); }),
+      Lab.loadWorld('home/world.svg'),
+      Lab.loadProjects()
+    ]).then(function (res) {
+      D = res[0]; world = res[1]; projects = res[2];
+      buildGraph();
+      spawnAgents();
+      layoutCity();
+      ready = true;
+      cityShownResolve();
+      return Lab.loadFolds('home/folds.png', 85);
+    }).then(function (folds) {
+      return Lab.brain3d(N, folds, { async: true, stem: STEM, slice: arriveAt ? 60 : 8 });   // arriving behind the loading screen: bigger slices, done sooner
+    }).then(function (b) {
+      brain = b;
+      brain.sort(function (a, b) { return b.x - a.x; });   // left → right as seen from above, to line up with the city
+      applyShares();
+      setTimeout(function () {
+        layoutRest();
+        field.onResize = layout;
+        if (document.fonts) document.fonts.ready.then(function () { layout(); });   // career graph may shift once fonts load
+        full = true;
+        initTests();
+        if (arriveAt) arrive();
+      }, 0);
+    }).catch(function (e) { console.error('story data failed to load', e); liftLoader(); });
+
+    // ── keyframes (recomputed on resize) ──────────────────────────────────
+    var cityView = { k: 1, ox: 0, oy: 0 };
+    function layout() { layoutCity(); if (brain) layoutRest(); }
+    function layoutCity() {
+      W = field.w; H = field.h; PHONE = W < 700;
+      var k = Math.max(W / D.w, H / D.h), ox = (W - D.w * k) / 2, oy = (H - D.h * k) / 2, city = [];
+      cityView = { k: k, ox: ox, oy: oy };
+      for (var i = 0; i < D.buildings.length; i += 2) {
+        var x = ox + D.buildings[i] * k, y = oy + D.buildings[i + 1] * k;
+        if (x > 0 && x < W && y > 0 && y < H) city.push({ x: x, y: y, color: '#cbd5e1', a: 0.38, r: 1.1 });
+      }
+      K.city = Lab.resample(city, N);
+      drawStreets(k, ox, oy);
+      if (!field.dots.length) field.setPoints(K.city, true);
+    }
+    var aboutTop = 0;
+    function layoutRest() {
+      aboutTop = document.getElementById('ov-about').getBoundingClientRect().top;
+      CAR = careerLines();
+      layoutFields();
+      var g = new Float32Array(N), maxD = Math.hypot(W / 2, H / 2);
+      for (var i = 0; i < N; i++) g[i] = Math.min(1, Math.hypot(K.city[i].x - W / 2, K.city[i].y - H * 0.53) / maxD);
+      STAGGER[1] = g;
+
+      // map: dotted land only; the project pins are drawn on top as real pins (not dots)
+      var fit = Lab.fitWorld(world, W, H * 0.92, PHONE ? 14 : 70);
+      fit.oy += H * 0.05;
+      var land = Lab.landPoints(world, fit, Math.max(5, Math.round(world.w * fit.k / 170)))
+        .map(function (p) { return { x: p.x, y: p.y, color: '#94a3b8', a: 0.3, r: 1.1 }; });
+      K.map = Lab.resample(land, N);
+      pins = fanOut(Lab.pins(projects, world, fit));
+
+      layoutCards();
+      buildCardLinks();
+    }
+
+    // The three fields around the plan-view brain, in big letters curving round it (Sanjay's sketches): URBAN AI
+    // over the upper left (largest), AEC TECH along the bottom, ARCHITECTURE small on the right; sub-headings sit
+    // between the brain and each word. No lines by default (they hid the brain). Everything is in FS, which the
+    // debug panel changes (D, or #fields in the address); Sanjay's values are saved in his browser.
+    // angle: where round the brain (0 = right, 90 = bottom, 180 = left, 270 = top) · dist / size: % of the brain's
+    // half-height · spacing: % of the letter size · gap: px between the sub-headings and the word.
+    var FS_DEFAULTS = {   // Sanjay's settings from the debug panel (2026-12-03)
+      brainSize: 64, brainLight: 65, urbanShare: 48, archShare: 17, lines: 0, lineSpan: 110, weight: 700,
+      // city → brain transition: 'spiral' (Sanjay's pick); 'wave' (every other transition) and 'burst' stay available
+      trans: 'spiral', transSpeed: 0.8, spiralTurns: 1, spiralPinch: 0.35, burstSize: 1, burstZoom: 1.2, burstSuck: 0.25,
+      urban_text: 'URBAN AI', urban_angle: 197, urban_dist: 33, urban_size: 22.5, urban_spacing: 8, urban_opacity: 80, urban_subSize: 24, urban_subOpacity: 40, urban_gap: 9,
+      aec_text: 'AEC TECH', aec_angle: 341, aec_dist: 39, aec_size: 20, aec_spacing: 6, aec_opacity: 100, aec_subSize: 24, aec_subOpacity: 40, aec_gap: 10,
+      arch_text: 'ARCHITECTURE', arch_angle: 94, arch_dist: 32, arch_size: 18, arch_spacing: 6, arch_opacity: 100, arch_subSize: 24, arch_subOpacity: 45, arch_gap: 8
+    };
+    var DEBUG = /debug|fields/.test(location.hash);   // #debug: settings panel (D) + the scroll value; saved settings apply only then
+    var FSTORE = 'story-fields-v2', FS = JSON.parse(JSON.stringify(FS_DEFAULTS));
+    if (DEBUG) try { Object.assign(FS, JSON.parse(localStorage.getItem(FSTORE) || '{}')); } catch (e) {}
+    var FIELDS = [   // sub-headings: the first line is nearest the brain
+      { key: 'urban', name: 'Urban', region: 0, subs: ['Urban data science · GIS · Spatial AI'] },
+      { key: 'aec', name: 'AEC Tech', region: 2, subs: ['Computation · ML / DL · Agentic workflows · RAG', 'Agentic Harness · Forward Deployed Engineering'] },
+      { key: 'arch', name: 'Architecture', region: 1, subs: ['Concept design · Parametrism · Fabrication'] }
+    ];
+    // brain colours by share of the surface, front → back: Urban, then Architecture, then AEC Tech (+ cerebellum, stem)
+    function applyShares() {
+      if (!brain) return;
+      var bands = brain.filter(function (q) { return !q.under; }).map(function (q) { return q.band; }).sort(function (a, b) { return b - a; });
+      var n = bands.length, cut = function (pc) { return bands[Math.max(0, Math.min(n - 1, Math.floor(n * pc / 100)))]; };
+      var u = cut(FS.urbanShare), ar = FS.urbanShare + FS.archShare >= 100 ? -1e9 : cut(FS.urbanShare + FS.archShare);
+      brain.forEach(function (q) { q.region = q.under ? 2 : q.band > u ? 0 : q.band > ar ? 1 : 2; });
+    }
+    var fieldArcs = [], fieldTexts = [], fieldsA = -1, typeT0 = 0;
+    // typing entrance: the words type in one letter at a time, URBAN AI → AEC TECH → ARCHITECTURE; each word's
+    // sub-headings type quickly right after it (ms)
+    var TYPE = { wordGap: 650, word: 55, sub: 14 };
+    function svgEl(tag, at) {
+      var e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (var k in at) e.setAttribute(k, at[k]);
+      return e;
+    }
+    function layoutFields() {
+      var cam = camera('brainPlan', 0), x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      for (var i = 0; i < N; i += 3) {
+        var q = brainPoint(i, cam, 0);
+        if (q.a < 0.1) continue;
+        x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y);
+      }
+      var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, rx = (x1 - x0) / 2, ry = (y1 - y0) / 2;
+      var svg = document.getElementById('fields-svg');
+      svg.innerHTML = ''; fieldArcs = []; fieldTexts = []; fieldsA = -1;
+      FIELDS.forEach(function (f, n) {
+        var clock = n * TYPE.wordGap;   // when this field starts typing
+        function g(k) { return FS[f.key + '_' + k]; }
+        var ang = ((+g('angle') % 360) + 360) % 360, bottom = ang > 15 && ang < 165, color = REGION[f.region];
+        function arc(d, span, readBottom) {   // an elliptical arc d px outside the brain's outline, ±span° round the field's angle
+          var a0 = (ang - span) * Math.PI / 180, a1 = (ang + span) * Math.PI / 180, R1 = Math.max(1, rx + d), R2 = Math.max(1, ry + d);
+          var st = readBottom ? a1 : a0, en = readBottom ? a0 : a1;   // along the bottom it runs the other way, so it reads left → right
+          return 'M' + (cx + R1 * Math.cos(st)).toFixed(1) + ' ' + (cy + R2 * Math.sin(st)).toFixed(1) +
+            ' A' + R1.toFixed(1) + ' ' + R2.toFixed(1) + ' 0 ' + (2 * span > 180 ? 1 : 0) + ' ' + (readBottom ? 0 : 1) + ' ' +
+            (cx + R1 * Math.cos(en)).toFixed(1) + ' ' + (cy + R2 * Math.sin(en)).toFixed(1);
+        }
+        if (FS.lines > 0) {
+          var line = svgEl('path', { d: arc(ry * 0.05, FS.lineSpan / 2, false), fill: 'none', stroke: color, 'stroke-width': 1.5, 'stroke-linecap': 'round',
+            opacity: (FS.lines / 100).toFixed(2), pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 });
+          svg.appendChild(line); fieldArcs.push(line);
+        }
+        var big = ry * g('size') / 100, cap = big * 0.72, D = ry * g('dist') / 100, subCap, lineH;
+        var sub = g('subSize') * Math.min(1, ry / 260);   // sub-headings shrink with a small brain (phones) …
+        if (PHONE) sub = Math.max(sub, Math.min(10, g('subSize')));   // … but stay readable
+        subCap = sub * 0.72; lineH = sub * 1.4;
+        // more sub-heading lines than fit between the brain and the word: the word moves out (keeps the gap Sanjay set)
+        D = Math.max(D, g('gap') + subCap + (bottom ? sub * 0.24 : 0) + (f.subs.length - 1) * lineH + ry * 0.13);
+        // clockwise text stands outward from its line; along the bottom it hangs inward, so its line is its outer edge
+        var rows = [{ t: g('text'), size: big, cls: 'big', fill: color, op: g('opacity'), base: bottom ? D + cap : D, ls: big * g('spacing') / 100 }];
+        f.subs.slice().reverse().forEach(function (t, k) {
+          rows.push({ t: t, size: sub, cls: 'sub', fill: '#cbd5e1', op: g('subOpacity'), ls: 0.3,
+            base: bottom ? D - g('gap') - sub * 0.24 - k * lineH : D - g('gap') - subCap - k * lineH });   // along the bottom, room for the p / g tails
+        });
+        rows.forEach(function (r, j) {
+          var id = 'fpath-' + n + '-' + j, path = svgEl('path', { id: id, d: arc(r.base, 100, bottom), fill: 'none' });
+          svg.appendChild(path);
+          var text = svgEl('text', { 'class': r.cls, 'font-size': r.size.toFixed(1), fill: r.fill, 'fill-opacity': (r.op / 100).toFixed(2), 'letter-spacing': r.ls.toFixed(1) });
+          if (r.cls === 'big') text.style.fontWeight = FS.weight;
+          var tp = svgEl('textPath', { href: '#' + id, startOffset: '50%', 'text-anchor': 'middle' });
+          tp.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', '#' + id);
+          var spans = r.t.split('').map(function (ch) {   // one span per letter, so they can appear one by one
+            var sp = svgEl('tspan', {}); sp.textContent = ch === ' ' ? ' ' : ch; sp.style.fillOpacity = 0; tp.appendChild(sp); return sp;
+          });
+          var rate = r.cls === 'big' ? TYPE.word : TYPE.sub;
+          text.appendChild(tp); svg.appendChild(text);
+          fieldTexts.push({ spans: spans, op: (r.op / 100).toFixed(2), start: clock, rate: rate, shown: -1 });
+          clock += spans.length * rate;
+          // a word may use ±75° of its curve, a sub-heading ±60°; longer than that (small screens): smaller letters
+          var room = path.getTotalLength() * (r.cls === 'big' ? 0.75 : 0.6), used = text.getComputedTextLength();
+          if (used > room) text.setAttribute('font-size', (r.size * room / used).toFixed(1));
+        });
+      });
+    }
+    function animateFields(A) {   // lines (if switched on) draw in as the brain forms
+      A = Math.round(smooth(A) * 100) / 100;
+      if (A === fieldsA) return;
+      fieldsA = A;
+      fieldArcs.forEach(function (l) { l.style.strokeDashoffset = (1 - A).toFixed(2); });
+    }
+    function typeFields(now) {   // show as many letters of each line as its schedule allows (0 = none, before typing starts)
+      var el = typeT0 ? now - typeT0 : -1;
+      fieldTexts.forEach(function (ft) {
+        var n = el < ft.start ? 0 : Math.min(ft.spans.length, Math.floor((el - ft.start) / ft.rate) + 1);
+        if (n === ft.shown) return;
+        ft.spans.forEach(function (sp, k) { sp.style.fillOpacity = k < n ? ft.op : 0; });
+        ft.shown = n;
+      });
+    }
+
+    // ── transition test, city → brain only. SPIRAL: every dot circles the middle on its way (a whole turn or more),
+    // drawn in half-way like a vortex. BURST: a short black-hole pull, then the city bursts into a coloured cloud,
+    // the camera dives into it (near dots fly past faster) and back out as the cloud re-forms into the brain. ──
+    var TR_RND = null, trOut = { x: 0, y: 0, z: 1, fi: 0 };
+    function trRnd() {
+      if (!TR_RND) { TR_RND = [0, 1, 2, 3].map(function () { var a = new Float32Array(N); for (var i = 0; i < N; i++) a[i] = Math.random(); return a; }); }
+      return TR_RND;
+    }
+    function spiralStep(ax, ay, bx, by, fi, cx, cy) {
+      ax -= cx; ay -= cy; bx -= cx; by -= cy;
+      var ra = Math.hypot(ax, ay), rb = Math.hypot(bx, by), ta = Math.atan2(ay, ax), tb = Math.atan2(by, bx);
+      var dt = tb - ta; dt -= Math.round(dt / 6.2832) * 6.2832;   // the short way round …
+      var th = ta + (dt + FS.spiralTurns * 6.2832) * fi;           // … plus whole turns
+      var r = (ra + (rb - ra) * fi) * (1 - FS.spiralPinch * Math.sin(Math.PI * fi));
+      trOut.x = cx + r * Math.cos(th); trOut.y = cy + r * Math.sin(th);
+    }
+    function burstStep(i, ax, ay, bx, by, u, cx, cy, R) {
+      var rnd = trRnd(), fi = Math.max(0, Math.min(1, (u - rnd[0][i] * 0.15) / 0.85)), x, y, k;
+      var ang = rnd[1][i] * 6.2832, rad = R * Math.sqrt(rnd[2][i]);                       // this dot's spot in the cloud
+      var px = cx + rad * Math.cos(ang), py = cy + rad * Math.sin(ang);
+      var sx = ax + (cx - ax) * FS.burstSuck, sy = ay + (cy - ay) * FS.burstSuck;          // pulled in first
+      if (fi < 0.12) { k = smooth(fi / 0.12); x = ax + (sx - ax) * k; y = ay + (sy - ay) * k; }
+      else if (fi < 0.5) { k = 1 - Math.pow(1 - (fi - 0.12) / 0.38, 3); x = sx + (px - sx) * k; y = sy + (py - sy) * k; }   // burst: fast, then slowing
+      else { k = smooth((fi - 0.5) / 0.5); x = px + (bx - px) * k; y = py + (by - py) * k; }                                  // re-form
+      var Z = 1 + FS.burstZoom * Math.pow(Math.sin(Math.PI * u), 1.5) * (0.4 + rnd[3][i]);   // the camera dives in and back out
+      trOut.x = cx + (x - cx) * Z; trOut.y = cy + (y - cy) * Z; trOut.z = Z; trOut.fi = fi;
+    }
+
+    // ── debug panel for the field names and brain colours (D to show / hide; open at once with #fields) ──
+    var FSPEC = [
+      ['City → brain transition (spiral)'],
+      ['transSpeed', 'Speed (sections per second)', 0.3, 1.4, 0.05, ''],
+      ['spiralTurns', 'Spiral: extra turns', 0, 3, 0.05, ''],
+      ['spiralPinch', 'Spiral: pull to the middle', 0, 0.8, 0.05, ''],
+      ['burstSize', 'Burst: cloud size', 0.3, 2, 0.05, '×'],
+      ['burstZoom', 'Burst: camera dive', 0, 3, 0.05, ''],
+      ['burstSuck', 'Burst: black-hole pull first', 0, 0.6, 0.05, ''],
+      ['Brain (plan view)'],
+      ['brainSize', 'Brain size', 40, 100, 1, '%'],
+      ['brainLight', 'Brain brightness', 30, 160, 5, '%'],
+      ['urbanShare', 'Urban colour — front', 10, 80, 1, '%'],
+      ['archShare', 'Architecture colour — middle', 0, 60, 1, '%'],
+      ['Lines round the brain'],
+      ['lines', 'Line opacity (0 = no lines)', 0, 100, 5, '%'],
+      ['lineSpan', 'Line length', 30, 180, 5, '°'],
+      ['Letters'],
+      ['weight', 'Boldness (400 · 500 · 700)', 400, 700, 100, '']
+    ];
+    FIELDS.forEach(function (f) {
+      FSPEC.push([f.name], [f.key + '_text', 'Word', 'text'],
+        [f.key + '_angle', 'Position (0 right · 90 bottom · 180 left · 270 top)', 0, 359, 1, '°'],
+        [f.key + '_dist', 'Distance from the brain', 0, 80, 1, '%'],
+        [f.key + '_size', 'Letter size', 4, 50, 0.5, '%'],
+        [f.key + '_spacing', 'Letter spacing', -5, 40, 1, '%'],
+        [f.key + '_opacity', 'Letter opacity', 0, 100, 5, '%'],
+        [f.key + '_subSize', 'Sub-heading size', 8, 24, 0.5, ' px'],
+        [f.key + '_subOpacity', 'Sub-heading opacity', 0, 100, 5, '%'],
+        [f.key + '_gap', 'Gap sub-headings → word', 0, 80, 1, ' px']);
+    });
+    var fpanel = document.getElementById('fdebug'), fpanelOpen = DEBUG;
+    if (DEBUG) document.body.classList.add('debug');
+    function fsave() { try { localStorage.setItem(FSTORE, JSON.stringify(FS)); } catch (e) {} }
+    function fshow(k) {
+      var sp = FSPEC.filter(function (x) { return x[0] === k; })[0];
+      if (sp[2] === 'text') return;
+      document.getElementById('fo-' + k).textContent = (+FS[k]).toFixed(sp[4] < 1 ? 1 : 0) + sp[5];
+      if (k === 'urbanShare' || k === 'archShare')
+        document.getElementById('fo-aec').textContent = 'AEC Tech colour — back: ' + Math.max(0, 100 - FS.urbanShare - FS.archShare) + '% + cerebellum';
+    }
+    function buildFieldsPanel() {
+      var h = '<div class="debug-head"><b>Brain, field names, transition</b><span><button class="debug-reset" id="f-reset-top">Reset to defaults</button> · D to hide</span></div>';
+      FSPEC.forEach(function (sp) {
+        if (sp.length === 1) { h += '<div class="debug-group">' + sp[0] + '</div>'; return; }
+        if (sp[2] === 'text') { h += '<label class="debug-row"><span>' + sp[1] + '</span><input type="text" data-k="' + sp[0] + '" value="' + String(FS[sp[0]]).replace(/"/g, '&quot;') + '"></label>'; return; }
+        h += '<label class="debug-row"><span>' + sp[1] + '</span><output id="fo-' + sp[0] + '"></output>' +
+             '<input type="range" data-k="' + sp[0] + '" min="' + sp[2] + '" max="' + sp[3] + '" step="' + sp[4] + '" value="' + FS[sp[0]] + '"></label>';
+        if (sp[0] === 'archShare') h += '<div class="debug-view" id="fo-aec"></div>';
+      });
+      h += '<div class="debug-buttons"><button id="f-replay">Replay entrance</button><button id="f-copy">Copy settings</button><button id="f-reset">Reset to defaults</button></div><div class="debug-note" id="f-note"></div>';
+      fpanel.innerHTML = h;
+      FSPEC.forEach(function (sp) { if (sp.length > 1) fshow(sp[0]); });
+      document.getElementById('f-replay').onclick = function () { typeT0 = performance.now(); };
+      function resetAll() { FS = JSON.parse(JSON.stringify(FS_DEFAULTS)); fsave(); applyShares(); if (brain) layoutFields(); buildFieldsPanel(); }
+      document.getElementById('f-reset').onclick = resetAll;
+      document.getElementById('f-reset-top').onclick = resetAll;
+      document.getElementById('f-copy').onclick = function () {
+        var text = JSON.stringify(FS, null, 2), note = document.getElementById('f-note');
+        (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () {
+          note.textContent = 'Copied — paste it to Claude.';
+        }, function () { note.innerHTML = '<textarea readonly rows="8">' + text + '</textarea>'; });
+      };
+    }
+    fpanel.addEventListener('input', function (e) {
+      var k = e.target.dataset.k;
+      if (!k) return;
+      FS[k] = e.target.type === 'text' ? e.target.value : +e.target.value;
+      fshow(k); fsave();
+      if (k === 'urbanShare' || k === 'archShare') applyShares();
+      if (brain) layoutFields();
+    });
+    function showFieldsPanel() { fpanel.style.display = fpanelOpen ? 'block' : 'none'; }
+    buildFieldsPanel(); showFieldsPanel();
+    window.addEventListener('keydown', function (e) {
+      if (DEBUG && (e.key === 'd' || e.key === 'D') && !(e.target.closest && e.target.closest('input, textarea'))) { fpanelOpen = !fpanelOpen; showFieldsPanel(); }
+    });
+
+    // Pins at the same or nearby places (Barcelona, Dubai, South India…) fan out in a small circle;
+    // a thin line joins each pin to its real spot. Then any pins that still touch are pushed apart.
+    function fanOut(list) {
+      var NEAR = 16, MIN = 14, n = list.length, parent = list.map(function (_, i) { return i; }), i, j;
+      function root(i) { while (parent[i] !== i) i = parent[i] = parent[parent[i]]; return i; }
+      list.forEach(function (q) { q.tx = q.x; q.ty = q.y; });   // the real spot
+      for (i = 0; i < n; i++) for (j = i + 1; j < n; j++)
+        if (Math.hypot(list[i].tx - list[j].tx, list[i].ty - list[j].ty) < NEAR) parent[root(i)] = root(j);
+      var groups = {};
+      list.forEach(function (q, i) { (groups[root(i)] = groups[root(i)] || []).push(q); });
+      Object.keys(groups).forEach(function (k) {
+        var g = groups[k], m = g.length, cx = 0, cy = 0;
+        if (m < 2) return;
+        g.forEach(function (q) { cx += q.tx / m; cy += q.ty / m; });
+        g.forEach(function (q) { q.ang = Math.atan2(q.ty - cy, q.tx - cx); });
+        g.sort(function (a, b) { return a.ang - b.ang; });   // keep each pin on its own side, so lines don't cross
+        var r = 9 + m * 2.6, a0 = g[0].ang;
+        g.forEach(function (q, i) { var a = a0 + i * 2 * Math.PI / m; q.x = cx + r * Math.cos(a); q.y = cy + r * Math.sin(a); });
+      });
+      for (var it = 0; it < 40; it++) {
+        for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
+          var P = list[i], Q = list[j], dx = Q.x - P.x, dy = Q.y - P.y, d = Math.hypot(dx, dy) || 0.01;
+          if (d >= MIN) continue;
+          var push = (MIN - d) / 2 / d; P.x -= dx * push; P.y -= dy * push; Q.x += dx * push; Q.y += dy * push;
+        }
+      }
+      list.forEach(function (q) { q.fan = Math.hypot(q.x - q.tx, q.y - q.ty) > 3; });
+      return list;
+    }
+    function drawPins(ctx, A) {
+      ctx.lineWidth = 0.7; ctx.strokeStyle = '#ffffff'; ctx.globalAlpha = A * 0.3;
+      ctx.beginPath();
+      pins.forEach(function (q) { if (q.fan) { ctx.moveTo(q.tx, q.ty); ctx.lineTo(q.x, q.y); } });
+      ctx.stroke();
+      pins.forEach(function (q) {
+        var R = q === hoverPin ? 6.5 : 4.5;
+        ctx.fillStyle = q.color;
+        ctx.globalAlpha = A * 0.16; ctx.beginPath(); ctx.arc(q.x, q.y, R * 2.2, 0, 6.2832); ctx.fill();   // soft glow
+        ctx.globalAlpha = A; ctx.beginPath(); ctx.arc(q.x, q.y, R, 0, 6.2832); ctx.fill();
+        ctx.lineWidth = 1.2; ctx.strokeStyle = '#0a0a0f'; ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
+    }
+
+    // Career: every dot sits on one of the two progression lines (education, work), coloured by the experience
+    // it runs past (grey between jobs). Signals = bright comets that travel the lines left → right (in time).
+    var CAR = [], GAP_COLOR = '#64748b', carLeft0 = 0, carDX = 0;
+    function careerLines() {
+      var svg = document.querySelector('#ov-career .tl-chart');
+      var r = svg.getBoundingClientRect();
+      carLeft0 = r.left; carDX = 0;
+      var kx = r.width / 1000, ky = r.height / 380, areas = [];
+      svg.querySelectorAll('path[data-tip]').forEach(function (el) {
+        var bb = el.getBBox(), id = el.getAttribute('data-tip');
+        areas.push({ edu: id.indexOf('edu') === 0, x0: bb.x, x1: bb.x + bb.width, cols: CAREER_COLORS[id] });
+      });
+      var lines = [].slice.call(svg.querySelectorAll('.tl-progression'));   // [0] education, [1] work
+      var lens = lines.map(function (el) { return el.getTotalLength(); }), total = lens[0] + lens[1], out = [];
+      for (var i = 0; i < N; i++) {
+        var s = (i + Math.random()) / N * total, li = s < lens[0] ? 0 : 1, sl = li ? s - lens[0] : s;
+        var q = lines[li].getPointAtLength(sl), col = GAP_COLOR;
+        areas.forEach(function (A) { if (A.edu === !li && q.x >= A.x0 && q.x <= A.x1) col = A.cols[Math.floor(Math.random() * A.cols.length)]; });
+        out.push({ x: r.left + q.x * kx, y: r.top + q.y * ky + (Math.random() - 0.5) * 2, u: sl / lens[li], line: li, color: col,
+                   base: Math.random() < 0.3 ? (col === GAP_COLOR ? 0.3 : 0.5) : 0 });
+      }
+      return out.sort(function (a, b) { return a.x - b.x; });
+    }
+    function careerSignal(u, line, t) {   // 0..1: how lit this spot of the line is by a passing signal
+      var best = 0;
+      for (var k = 0; k < 3; k++) {
+        var head = (t / 5200 + k / 3 + line * 0.17) % 1, d = head - u;
+        if (d < 0) d += 1;
+        if (d < 0.1) { var v = 1 - d / 0.1; v *= v; if (v > best) best = v; }
+      }
+      return best;
+    }
+    document.querySelector('#ov-career .timeline-section').addEventListener('scroll', function () {   // swiped sideways (phones)
+      carDX = document.querySelector('#ov-career .tl-chart').getBoundingClientRect().left - carLeft0;
+    }, { passive: true });
+    // the site's soft area fills, in each experience's category colour (Hakken: AI → urban gradient)
+    (function colourCareerAreas() {
+      var svg = document.querySelector('#ov-career .tl-chart');
+      svg.insertAdjacentHTML('afterbegin', '<defs><linearGradient id="mix-ai-urban" x1="0" x2="1"><stop offset="0" stop-color="' + C_AI + '"/><stop offset="1" stop-color="' + C_URBAN + '"/></linearGradient></defs>');
+      svg.querySelectorAll('path[data-tip]').forEach(function (el) {
+        var cols = CAREER_COLORS[el.getAttribute('data-tip')];
+        if (cols.length > 1) el.style.fill = 'url(#mix-ai-urban)'; else el.style.color = cols[0];
+      });
+    })();
+
+    function drawStreets(k, ox, oy) {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      streetsCanvas.width = Math.round(W * dpr); streetsCanvas.height = Math.round(H * dpr);
+      sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var s = D.sea;
+      sctx.beginPath(); sctx.moveTo(ox + s[0] * k, oy + s[1] * k);
+      for (var i = 2; i < s.length; i += 2) sctx.lineTo(ox + s[i] * k, oy + s[i + 1] * k);
+      sctx.closePath(); sctx.fillStyle = '#0d1422'; sctx.fill();
+      [[2, 0.14, 0.6], [1, 0.25, 0.85], [0, 0.38, 1.3]].forEach(function (st) {
+        sctx.beginPath();
+        EDGES.forEach(function (E) {
+          if (E.cls !== st[0]) return;
+          var p = E.pts;
+          sctx.moveTo(ox + p[0] * k, oy + p[1] * k);
+          for (var j = 2; j < p.length; j += 2) sctx.lineTo(ox + p[j] * k, oy + p[j + 1] * k);
+        });
+        sctx.strokeStyle = '#94a3b8'; sctx.globalAlpha = st[1]; sctx.lineWidth = st[2]; sctx.stroke();
+      });
+      sctx.globalAlpha = 1;
+    }
+
+    // ── traffic agents (same behaviour as lab 5's defaults: in reach they head for the cursor) ──
+    var AG = { n: 260, speed: 82, mainBoost: 1.9, reach: 170, reachSpeed: 1.7, stopDist: 28, link: 62, linkAlpha: 0.22, cursorLines: 0.4, size: 1.6, glow: 4 };
+    var AGENT_COLORS = ['#00c9a7', '#7ecec1', '#a7d2f0', '#64dcb4'], SMITH = '#00ff41', AGENT_COLS = AGENT_COLORS.concat([SMITH]);
+    var NX, NY, EDGES = [], ADJ = [], agents = [], lastT = 0;
+    function buildGraph() {
+      var n = D.nodes.length / 2;
+      NX = new Float32Array(n); NY = new Float32Array(n);
+      for (var i = 0; i < n; i++) { NX[i] = D.nodes[2 * i]; NY[i] = D.nodes[2 * i + 1]; ADJ.push([]); }
+      D.edges.forEach(function (e, idx) {
+        var a = e[0], b = e[1], pts = [NX[a], NY[a]].concat(e.slice(3)).concat([NX[b], NY[b]]), cum = [0];
+        for (var k = 2; k < pts.length; k += 2) cum.push(cum[cum.length - 1] + Math.hypot(pts[k] - pts[k - 2], pts[k + 1] - pts[k - 1]));
+        EDGES.push({ a: a, b: b, cls: e[2], pts: pts, cum: cum, len: cum[cum.length - 1] || 1 });
+        ADJ[a].push({ e: idx, fwd: true }); ADJ[b].push({ e: idx, fwd: false });
+      });
+      for (var j = 0; j < D.buildings.length; j += 2) {   // buildings in 40 m cells, to find the ones a route passes
+        var key = Math.floor(D.buildings[j] / RT.cell) + ',' + Math.floor(D.buildings[j + 1] / RT.cell);
+        (BGRID[key] || (BGRID[key] = [])).push(j / 2);
+      }
+    }
+    function spawnAgents() {
+      var pool = [];
+      EDGES.forEach(function (E, i) { var w = E.cls === 0 ? 6 : E.cls === 1 ? 3 : 1; for (var r = 0; r < w; r++) pool.push(i); });
+      for (var i = 0; i < AG.n; i++) {
+        var e = pool[Math.floor(Math.random() * pool.length)];
+        agents.push({ e: e, fwd: Math.random() < 0.5, s: Math.random() * EDGES[e].len, vj: 0.7 + Math.random() * 0.6,
+          color: AGENT_COLORS[i % 4], ci: i % 4, phase: Math.random() * 6.28 });
+      }
+    }
+    function along(E, d, fwd) {
+      if (!fwd) d = E.len - d;
+      d = Math.max(0, Math.min(E.len, d));
+      var c = E.cum, k = 1;
+      while (k < c.length - 1 && c[k] < d) k++;
+      var f = (d - c[k - 1]) / ((c[k] - c[k - 1]) || 1), p = E.pts;
+      return { x: p[2 * k - 2] + (p[2 * k] - p[2 * k - 2]) * f, y: p[2 * k - 1] + (p[2 * k + 1] - p[2 * k - 1]) * f };
+    }
+    function endNode(E, fwd) { return fwd ? E.b : E.a; }
+    function stepAgent(A, steer, fast, dt) {
+      var E = EDGES[A.e], cls = E.cls === 0 ? AG.mainBoost : E.cls === 1 ? (1 + AG.mainBoost) / 2 : 1;
+      A.s += AG.speed * A.vj * cls * (fast ? AG.reachSpeed : 1) * dt;
+      while (A.s >= EDGES[A.e].len) {
+        var cur = EDGES[A.e]; A.s -= cur.len;
+        var node = endNode(cur, A.fwd), opts = ADJ[node].filter(function (o) { return o.e !== A.e; }), pick = null;
+        if (!opts.length) opts = ADJ[node];
+        if (game.on) {   // in the game everyone stays on the streets you can see (and reach); at a dead end, turn back
+          var seen = opts.filter(function (o) { return nodeOnScreen(endNode(EDGES[o.e], o.fwd)); });
+          if (!seen.length) seen = ADJ[node].filter(function (o) { return nodeOnScreen(endNode(EDGES[o.e], o.fwd)); });
+          if (seen.length) opts = seen;
+        }
+        if (steer) {   // take the road that gets closest to the cursor
+          var cx = (mouse.x - cityView.ox) / cityView.k, cy = (mouse.y - cityView.oy) / cityView.k, best = Infinity;
+          opts.forEach(function (o) { var far = endNode(EDGES[o.e], o.fwd), d = Math.hypot(NX[far] - cx, NY[far] - cy); if (d < best) { best = d; pick = o; } });
+        } else {       // wander, preferring main roads
+          var tot = 0, ws = opts.map(function (o) { var w = EDGES[o.e].cls === 0 ? 4 : EDGES[o.e].cls === 1 ? 2 : 1; tot += w; return w; }), r = Math.random() * tot;
+          for (var i = 0; i < opts.length; i++) { r -= ws[i]; if (r <= 0) { pick = opts[i]; break; } }
+        }
+        pick = pick || opts[0];
+        A.e = pick.e; A.fwd = pick.fwd;
+      }
+    }
+    function nodeOnScreen(n) {
+      var x = cityView.ox + NX[n] * cityView.k, y = cityView.oy + NY[n] * cityView.k;
+      return x > 12 && x < W - 12 && y > 12 && y < H - 12;
+    }
+    // game start: humans on streets you can't see (the city is wider/taller than the screen) move onto visible ones,
+    // so every one of them can be reached
+    function bringAgentsOnScreen() {
+      var pool = [];
+      EDGES.forEach(function (E, i) {
+        if (!nodeOnScreen(E.a) || !nodeOnScreen(E.b)) return;
+        var w = E.cls === 0 ? 6 : E.cls === 1 ? 3 : 1; for (var r = 0; r < w; r++) pool.push(i);
+      });
+      if (!pool.length) return;
+      agents.forEach(function (A) {
+        if (nodeOnScreen(endNode(EDGES[A.e], A.fwd))) return;
+        A.e = pool[Math.floor(Math.random() * pool.length)]; A.s = Math.random() * EDGES[A.e].len;
+      });
+    }
+
+    // ── click in the city: curves run along the streets from the nearest junction and light up the buildings
+    // they pass; a label says how far they went and how many buildings they reached (lab 5's splines) ──
+    var RT = { routes: 6, length: 1200, speed: 1, reach: 35, cell: 40, color: '#7ecec1' }, BGRID = {}, routeFx = [];
+    function nearestNode(x, y) {
+      var best = 0, bd = Infinity;
+      for (var i = 0; i < NX.length; i++) { var d = (NX[i] - x) * (NX[i] - x) + (NY[i] - y) * (NY[i] - y); if (d < bd) { bd = d; best = i; } }
+      return best;
+    }
+    function chaikin(p, times) {   // corner-cutting: turns the street polyline into a smooth curve
+      for (var t = 0; t < times; t++) {
+        var q = [p[0], p[1]];
+        for (var i = 0; i < p.length - 2; i += 2) {
+          q.push(0.75 * p[i] + 0.25 * p[i + 2], 0.75 * p[i + 1] + 0.25 * p[i + 3],
+                 0.25 * p[i] + 0.75 * p[i + 2], 0.25 * p[i + 1] + 0.75 * p[i + 3]);
+        }
+        q.push(p[p.length - 2], p[p.length - 1]);
+        p = q;
+      }
+      return p;
+    }
+    function heading(p, i) { return Math.atan2(p[i + 3] - p[i + 1], p[i + 2] - p[i]); }
+    function routesFrom(px, py) {
+      var start = nearestNode((px - cityView.ox) / cityView.k, (py - cityView.oy) / cityView.k);
+      var now = performance.now(), routes = [], reached = {}, total = 0, reach = RT.reach, cells = Math.ceil(reach / RT.cell);
+      for (var r = 0; r < RT.routes; r++) {
+        var cur = start, prevE = -1, pts = [NX[start], NY[start]], dist = 0, target = RT.length * (0.6 + Math.random() * 0.8), seen = {};
+        seen[start] = 1;
+        while (dist < target) {
+          var opts = ADJ[cur].filter(function (o) { return o.e !== prevE && !seen[endNode(EDGES[o.e], o.fwd)]; });
+          if (!opts.length) break;
+          var pick = opts[Math.floor(Math.random() * opts.length)];
+          if (pts.length >= 4 && Math.random() < 0.65) {   // mostly keep going straight
+            var h0 = heading(pts, pts.length - 4), bestA = Infinity;
+            opts.forEach(function (o) {
+              var E = EDGES[o.e], q = along(E, Math.min(E.len, 15), o.fwd);
+              var dA = Math.abs(((Math.atan2(q.y - NY[cur], q.x - NX[cur]) - h0 + 9.42478) % 6.28319) - 3.14159);
+              if (dA < bestA) { bestA = dA; pick = o; }
+            });
+          }
+          var E = EDGES[pick.e], seq = E.pts.slice();
+          if (!pick.fwd) { var rev = []; for (var k = seq.length - 2; k >= 0; k -= 2) rev.push(seq[k], seq[k + 1]); seq = rev; }
+          for (var m = 2; m < seq.length; m++) pts.push(seq[m]);
+          dist += E.len; prevE = pick.e; cur = endNode(E, pick.fwd); seen[cur] = 1;
+        }
+        if (pts.length < 6) continue;
+        pts = chaikin(pts, 3);
+        var cum = [0];
+        for (var i = 2; i < pts.length; i += 2) cum.push(cum[cum.length - 1] + Math.hypot(pts[i] - pts[i - 2], pts[i + 1] - pts[i - 1]));
+        var len = cum[cum.length - 1], lit = [];
+        for (var j = 0; j < cum.length; j += 3) {   // buildings within `reach` of the route, and when it reaches them
+          var x = pts[2 * j], y = pts[2 * j + 1], gx0 = Math.floor(x / RT.cell), gy0 = Math.floor(y / RT.cell);
+          for (var gx = gx0 - cells; gx <= gx0 + cells; gx++) for (var gy = gy0 - cells; gy <= gy0 + cells; gy++) {
+            (BGRID[gx + ',' + gy] || []).forEach(function (bi) {
+              if (reached[bi]) return;
+              var bx = D.buildings[2 * bi], by = D.buildings[2 * bi + 1];
+              if ((bx - x) * (bx - x) + (by - y) * (by - y) < reach * reach) { reached[bi] = 1; lit.push([bx, by, cum[j] / len]); }
+            });
+          }
+        }
+        total += lit.length;
+        routes.push({ pts: pts, cum: cum, len: len, lit: lit, start: now + r * 110, dur: (1500 + len * 0.6) / RT.speed });
+      }
+      var meters = Math.round(routes.reduce(function (s, rt) { return Math.max(s, rt.len); }, 0) / 50) * 50;
+      routeFx.push({ routes: routes, start: now, x: NX[start], y: NY[start], label: '≈ ' + meters + ' m along the streets · ' + total + ' buildings reached' });
+    }
+    function drawRoutes(ctx, t, vis) {
+      if (!routeFx.length) return;
+      var k = cityView.k, ox = cityView.ox, oy = cityView.oy;
+      routeFx = routeFx.filter(function (fx) {
+        var alive = false;
+        fx.routes.forEach(function (rt) {
+          var age = t - rt.start;
+          if (age < 0) { alive = true; return; }
+          var p = Math.min(1, age / rt.dur), fade = (age > rt.dur ? 1 - (age - rt.dur) / 1800 : 1);
+          if (fade <= 0) return;
+          alive = true; fade *= vis;
+          var e = 1 - Math.pow(1 - p, 2.2), L = rt.len * e, hx, hy;
+          ctx.beginPath();
+          ctx.moveTo(ox + rt.pts[0] * k, oy + rt.pts[1] * k);
+          for (var j = 1; j < rt.cum.length; j++) {
+            if (rt.cum[j] <= L) { hx = rt.pts[2 * j]; hy = rt.pts[2 * j + 1]; ctx.lineTo(ox + hx * k, oy + hy * k); continue; }
+            var f = (L - rt.cum[j - 1]) / ((rt.cum[j] - rt.cum[j - 1]) || 1);
+            hx = rt.pts[2 * j - 2] + (rt.pts[2 * j] - rt.pts[2 * j - 2]) * f;
+            hy = rt.pts[2 * j - 1] + (rt.pts[2 * j + 1] - rt.pts[2 * j - 1]) * f;
+            ctx.lineTo(ox + hx * k, oy + hy * k);
+            break;
+          }
+          ctx.strokeStyle = RT.color;
+          ctx.globalAlpha = 0.16 * fade; ctx.lineWidth = 6; ctx.stroke();
+          ctx.globalAlpha = 0.95 * fade; ctx.lineWidth = 1.6; ctx.stroke();
+          if (p < 1 && hx != null) {   // the bright head of the curve
+            ctx.globalAlpha = vis; ctx.fillStyle = '#fff';
+            ctx.beginPath(); ctx.arc(ox + hx * k, oy + hy * k, 2.2, 0, 6.2832); ctx.fill();
+          }
+          ctx.fillStyle = RT.color;   // buildings the route has reached
+          rt.lit.forEach(function (b) {
+            if (b[2] > e) return;
+            var since = (e - b[2]) * rt.dur, glow = Math.max(0, 1 - since / 900);
+            ctx.globalAlpha = fade * (0.55 + 0.45 * glow);
+            var sz = 1.6 + glow * 2.2;
+            ctx.fillRect(ox + b[0] * k - sz / 2, oy + b[1] * k - sz / 2, sz, sz);
+          });
+        });
+        if (alive) {   // the label at the start point: how far, how many buildings
+          var la = Math.min(1, (t - fx.start) / 400), lx = ox + fx.x * k, ly = oy + fx.y * k;
+          ctx.globalAlpha = vis; ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(lx, ly, 3, 0, 6.2832); ctx.fill();
+          ctx.globalAlpha = 0.9 * la * vis; ctx.font = '500 12px Inter, sans-serif'; ctx.fillStyle = '#e2e8f0';
+          ctx.fillText(fx.label, lx + 10, ly - 10);
+        }
+        ctx.globalAlpha = 1;
+        return alive;
+      });
+    }
+
+    function drawAgents(ctx, t, vis) {
+      var dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 0.016; lastT = t;
+      if (vis <= 0.01) return;
+      var Pts = [], k = cityView.k;
+      for (var i = 0; i < agents.length; i++) {
+        var A = agents[i], q = along(EDGES[A.e], A.s, A.fwd), X = cityView.ox + q.x * k, Y = cityView.oy + q.y * k;
+        var dm = mouse.on ? Math.hypot(X - mouse.x, Y - mouse.y) : 1e9, near = dm < AG.reach;
+        stepAgent(A, near && dm > AG.stopDist, near, dt);   // the same in the game: only agents in reach head for you
+        Pts.push({ x: X, y: Y, a: A, near: near, dm: dm });
+      }
+      // the game: agents in reach are connected to you (your network) and show green; out of reach they go their own way
+      var inNet = 0;
+      if (game.on) Pts.forEach(function (p) { p.net = p.near; if (p.net) inNet++; });
+      var LD2 = AG.link * AG.link, links = {}, glows = {}, cores = {};
+      function put(bag, key, x1, y1, x2, y2) { (bag[key] || (bag[key] = [])).push(x1, y1, x2, y2); }
+      for (var a = 0; a < Pts.length; a++) {
+        for (var c = a + 1; c < Pts.length; c++) {
+          var dx = Pts[a].x - Pts[c].x, dy = Pts[a].y - Pts[c].y, d2 = dx * dx + dy * dy;
+          if (d2 >= LD2) continue;
+          var A1 = Pts[a].a, A2 = Pts[c].a;
+          var al = Math.round(50 * vis * Math.min(1, (1 - Math.sqrt(d2) / AG.link) * AG.linkAlpha * ((Pts[a].near || Pts[c].near) ? 2.5 : 1)));
+          if (al > 0) put(links, (Pts[a].net && Pts[c].net ? 4 : A1.ci) * 64 + al, Pts[a].x, Pts[a].y, Pts[c].x, Pts[c].y);
+        }
+      }
+      if (mouse.on) {
+        Pts.forEach(function (p) {
+          if (!p.near) return;
+          var al = Math.round(50 * vis * (1 - p.dm / AG.reach) * AG.cursorLines);
+          if (al > 0) put(links, (p.net ? 4 : p.a.ci) * 64 + al, mouse.x, mouse.y, p.x, p.y);
+        });
+      }
+      Pts.forEach(function (p) {
+        var ci = p.net ? 4 : p.a.ci, br = 0.65 + 0.35 * Math.sin(t * 0.002 + p.a.phase);
+        put(glows, ci * 64 + Math.round(50 * vis * 0.18 * br), p.x, p.y, AG.glow * (p.near ? 1.5 : 1), 0);
+        put(cores, ci, p.x, p.y, AG.size * (p.near ? 1.35 : 1), 0);
+      });
+      ctx.lineWidth = 0.75;
+      for (var lk in links) {
+        var L = links[lk];
+        ctx.strokeStyle = AGENT_COLS[lk >> 6]; ctx.globalAlpha = (lk & 63) / 50;
+        ctx.beginPath();
+        for (var m = 0; m < L.length; m += 4) { ctx.moveTo(L[m], L[m + 1]); ctx.lineTo(L[m + 2], L[m + 3]); }
+        ctx.stroke();
+      }
+      [[glows, 0], [cores, 1]].forEach(function (pair) {
+        for (var gk in pair[0]) {
+          var G = pair[0][gk];
+          ctx.fillStyle = AGENT_COLS[pair[1] ? gk : gk >> 6]; ctx.globalAlpha = pair[1] ? vis * 0.9 : (gk & 63) / 50;
+          ctx.beginPath();
+          for (var n2 = 0; n2 < G.length; n2 += 4) { ctx.moveTo(G[n2] + G[n2 + 2], G[n2 + 1]); ctx.arc(G[n2], G[n2 + 1], G[n2 + 2], 0, 6.2832); }
+          ctx.fill();
+        }
+      });
+      if (game.on) {
+        if (mouse.on) {   // you: Agent Smith
+          ctx.globalAlpha = 0.8; ctx.strokeStyle = SMITH; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.arc(mouse.x, mouse.y, 30, 0, 6.2832); ctx.stroke(); ctx.setLineDash([]);
+        }
+        updateHud(t, inNet);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // ── the brain at any camera (plan = from above, 3D = tilted, turning) ──
+    var brainOut = { x: 0, y: 0, a: 0 };
+    function prep(cam) {   // the camera's sines/cosines, worked out once per frame
+      cam.cyw = Math.cos(cam.yaw); cam.syw = Math.sin(cam.yaw); cam.cp = Math.cos(cam.pitch); cam.sp = Math.sin(cam.pitch);
+      cam.vx = -cam.syw * cam.cp; cam.vz = cam.cyw * cam.cp;   // towards the camera
+      return cam;
+    }
+    function brainPoint(i, cam, t) {
+      var p = brain[i], cyw = cam.cyw, syw = cam.syw, cp = cam.cp, sp = cam.sp;
+      var wave = Math.sin(t * 0.0012 - (p.z * 3.2 + p.y * 2.0)), w = 0.012 * wave;
+      var px = p.x + p.nx * w, py = p.y + p.ny * w, pz = p.z + p.nz * w;
+      var x1 = px * cyw + pz * syw, z1 = -px * syw + pz * cyw;
+      var y2 = py * cp - z1 * sp, z2 = py * sp + z1 * cp, persp = 3.2 / (3.2 - z2);
+      brainOut.x = cam.cx + x1 * cam.S * persp;
+      brainOut.y = cam.cy - y2 * cam.S * persp;
+      var n1 = -p.nx * syw + p.nz * cyw, facing = p.ny * sp + n1 * cp;
+      brainOut.a = facing > 0 ? Math.min(1, (0.22 + 0.78 * p.a) * (0.3 + 0.7 * facing) * (1 + 0.35 * Math.max(0, wave))) : 0.04;
+      if (p.under && Lab.brainHidden(p, cam.vx, sp, cam.vz)) brainOut.a = 0.04;   // stem / cerebellum behind the cerebrum
+      return brainOut;
+    }
+    function camera(name, t) {
+      var S = Math.min(W * 0.3, H * 0.4);
+      if (name === 'brainPlan') {   // smaller, so the field names fit round it (a little bigger on narrow screens)
+        var SP = W < 700 ? Math.min(W * 0.42, H * 0.4) : S;
+        return prep({ yaw: Math.PI, pitch: Math.PI / 2, cx: W < 700 ? W * 0.47 : W / 2, cy: H * 0.5, S: SP * FS.brainSize / 100 });   // phone: a little left, clear of the dot rail
+      }
+      if (PHONE) {   // About on a phone: the brain turns in the space above the text
+        var top = aboutTop || H * 0.5;
+        return prep({ yaw: Math.PI - 1.15 - Math.sin(t * 0.00025) * 0.5, pitch: PITCH, cx: W / 2, cy: top * 0.47, S: Math.min(W * 0.34, top * 0.36) });
+      }
+      return prep({ yaw: Math.PI - 1.15 - Math.sin(t * 0.00025) * 0.5, pitch: PITCH, cx: W * 0.3, cy: H * 0.47, S: S * 0.92 });   // About: brain on the left, its front turned to the text
+    }
+    function mixCam(a, b, f) {
+      return prep({ yaw: a.yaw + (b.yaw - a.yaw) * f, pitch: a.pitch + (b.pitch - a.pitch) * f,
+                    cx: a.cx + (b.cx - a.cx) * f, cy: a.cy + (b.cy - a.cy) * f, S: a.S + (b.S - a.S) * f });
+    }
+
+    // ── cards: three cards, each with a dot picture on top — a piece of Barcelona (Urban), a slowly turning
+    //    twisted tower (Architecture), a small turning brain (Computation & AI). A third of the dots each. ──
+    var CARD_DEFS = [
+      { group: 'urban',        href: 'urban/',           sub: 'Cities, data, climate & computation',    slot: 0 },
+      { group: 'architecture', href: 'architecture/',    sub: 'Space, structure, material & craft',     slot: 2 },
+      { group: 'computation',  href: 'computation/',     sub: 'Automation, tools, code & intelligence', slot: 1 }
+    ];
+    var CN = Math.floor(N / 3), cardBoxes = [], CITYPIC = [], TOWER = [], cardHover = -1;
+    function layoutCards() {
+      if (PHONE) {   // a phone: the three cards one under the other, the dot picture on the left, the text on the right
+        var top = document.querySelector('#ov-cards h2').getBoundingClientRect().bottom + 16, gp = 12;
+        var foot = document.querySelector('.home-footer').offsetHeight;   // at the very end the footer slides up: the cards end above it
+        var px = W * 0.06, pw = W - px - 26, ph = Math.min(230, (H - top - foot - 12 - 2 * gp) / 3);
+        cardBoxes = CARD_DEFS.map(function (c, k) {
+          var y = top + c.slot * (ph + gp);
+          return { def: c, x: px, y: y, w: pw, h: ph, pic: { x: px + 10, y: y + 10, w: Math.min(ph - 20, pw * 0.4), h: ph - 20 } };
+        });
+      } else {
+      var gap = Math.max(18, W * 0.02), cw = Math.min(330, (W * 0.84 - 2 * gap) / 3), ch = Math.min(H * 0.66, cw * 1.45);
+      var x0 = (W - 3 * cw - 2 * gap) / 2, y0 = Math.max(H * 0.24, (H - ch) / 2 + H * 0.06);
+      ch = Math.min(ch, H - document.querySelector('.home-footer').offsetHeight - 16 - y0);   // short screens: end above the footer
+      cardBoxes = CARD_DEFS.map(function (c, k) {
+        var x = x0 + c.slot * (cw + gap);
+        return { def: c, x: x, y: y0, w: cw, h: ch, pic: { x: x + 12, y: y0 + 12, w: cw - 24, h: ch * 0.58 - 12 } };
+      });
+      }
+      // Urban: the buildings of a piece of Barcelona (Eixample), fading out in a soft round window
+      var P = cardBoxes[0].pic, cx = D.w * 0.474, cy = D.h * 0.467, span = 2300, k = P.w / span, list = [];
+      for (var i = 0; i < D.buildings.length; i += 2) {
+        var x = (D.buildings[i] - cx) * k, y = (D.buildings[i + 1] - cy) * k;
+        var rr = Math.hypot(x / (P.w / 2), y / (P.h / 2));
+        if (rr < 1) list.push({ x: P.x + P.w / 2 + x, y: P.y + P.h / 2 + y, a: 0.8 * (1 - smooth((rr - 0.55) / 0.45)) });
+      }
+      DotField.shuffle(list);
+      CITYPIC = [];
+      for (var j = 0; j < CN; j++) CITYPIC.push(j < list.length ? list[j] : { x: list[j % list.length].x, y: list[j % list.length].y, a: 0 });
+      if (!TOWER.length) TOWER = buildTower(N - 2 * CN);
+    }
+    // Twisted tower, after Sanjay's references (Absolute Towers, Mississauga + a white ribbed twisting tower):
+    // 36 long oval floor plates, each turned a little more than the one below (about 200 degrees in all) — the turn
+    // speeds up and slows down, so the outline curves — with a soft waist; two edge lines spiral up the long ends.
+    function towerTurn(y) { return 3.6 * y + 0.45 * Math.sin(2 * Math.PI * y); }
+    function towerSize(y) { return 1 - 0.1 * Math.sin(Math.PI * y) - 0.05 * y; }
+    function towerAt(y, phi) {
+      var sz = towerSize(y), px = 0.21 * sz * Math.cos(phi), pz = 0.11 * sz * Math.sin(phi), a = towerTurn(y), c = Math.cos(a), sn = Math.sin(a);
+      return { x: px * c - pz * sn, y: y, z: px * sn + pz * c };
+    }
+    function buildTower(n) {
+      var F = 36, FINS = 2, per = Math.floor(n * 0.88 / F), pts = [];
+      for (var f = 0; f < F; f++) for (var m = 0; m < per; m++) pts.push(towerAt(f / (F - 1), (m + 0.5) / per * 2 * Math.PI));
+      var rest = n - pts.length, rows = Math.ceil(rest / FINS);
+      for (var i = 0; i < rest; i++) pts.push(towerAt((Math.floor(i / FINS) + 0.5) / rows, (i % FINS) / FINS * 2 * Math.PI));
+      return pts;
+    }
+    var cardOut = { x: 0, y: 0, a: 0 }, cardFrame = { t: -1 };
+    function cardSetup(t) {   // once per frame: the tower's turn and the small brain's camera
+      if (cardFrame.t === t) return;
+      var yaw = t * 0.00028, P = cardBoxes[2].pic;
+      cardFrame.t = t; cardFrame.c = Math.cos(yaw); cardFrame.s = Math.sin(yaw); cardFrame.cp = Math.cos(0.4); cardFrame.sp = Math.sin(0.4);
+      cardFrame.cam = prep({ yaw: Math.PI + 1.15 + yaw, pitch: PITCH, cx: P.x + P.w / 2, cy: P.y + P.h * 0.45, S: Math.min(P.w, P.h) * 0.47 });
+    }
+    function towerPoint(j, P, t) {
+      var q = TOWER[j], c = cardFrame.c, s = cardFrame.s, cp = cardFrame.cp, sp = cardFrame.sp;
+      var x1 = q.x * c + q.z * s, z1 = -q.x * s + q.z * c, yc = q.y - 0.5;
+      var y2 = yc * cp - z1 * sp, z2 = yc * sp + z1 * cp, Sc = P.h * 0.8, persp = 3 / (3 - z2);
+      cardOut.x = P.x + P.w / 2 + x1 * Sc * persp;
+      cardOut.y = P.y + P.h * 0.5 - y2 * Sc * persp;
+      cardOut.a = 0.18 + 0.72 * Math.max(0, Math.min(1, (z1 / 0.2 + 1) / 2));   // the far side of each floor is dimmer
+      return cardOut;
+    }
+    function cardPoint(i, t) {
+      cardSetup(t);
+      var k = i < CN ? 0 : i < 2 * CN ? 1 : 2, j = i - k * CN, P = cardBoxes[k].pic, lift = cardHover === k ? 1.45 : 1;
+      if (k === 0) {
+        var q = CITYPIC[j]; tmp.x = q.x; tmp.y = q.y; tmp.a = q.a; tmp.color = C_URBAN; tmp.r = 1;
+      } else if (k === 1) {
+        var w = towerPoint(Math.min(j, TOWER.length - 1), P, t); tmp.x = w.x; tmp.y = w.y; tmp.a = w.a; tmp.color = C_ARCH; tmp.r = 1;
+      } else {
+        var b = brainPoint((j * 3) % N, cardFrame.cam, t); tmp.x = b.x; tmp.y = b.y; tmp.a = Math.min(1, b.a * 1.35); tmp.color = C_AI; tmp.r = 1;
+      }
+      tmp.a = Math.min(1, tmp.a * lift);
+      return tmp;
+    }
+
+    // ── every frame: blend the two keyframes around the scroll position ────
+    var tmp = { x: 0, y: 0, a: 0, color: '', r: 1 };
+    function keyPoint(name, i, t, cam) {
+      if (name === 'brainPlan' || name === 'brain3d') {
+        var b = brainPoint(i, cam, t);
+        tmp.x = b.x; tmp.y = b.y; tmp.a = name === 'brainPlan' && FS.brainLight !== 100 ? Math.min(1, b.a * FS.brainLight / 100) : b.a;
+        tmp.color = REGION[brain[i].region]; tmp.r = 0.8 + 0.5 * brain[i].a;
+      } else if (name === 'cards') {
+        cardPoint(i, t);
+      } else if (name === 'career') {
+        var c = CAR[i], I = careerSignal(c.u, c.line, t);
+        tmp.x = c.x + carDX; tmp.y = c.y; tmp.color = c.color; tmp.a = c.base + (0.95 - c.base) * I; tmp.r = 1 + 0.6 * I;
+      } else {
+        var q = K[name][i];
+        tmp.x = q.x; tmp.y = q.y; tmp.a = q.a; tmp.color = q.color; tmp.r = q.r;
+      }
+      return tmp;
+    }
+    // Transitions: each dot leaves at its own moment, so a wave runs across the picture (left → right; from the
+    // city the dots nearest the middle go first and the rest stream in), flies on a gentle curve and glows a
+    // little on the way — instead of every dot sliding at once.
+    var TRANS = { stagger: 0.6, curve: 0.18, glow: 0.35 }, STAGGER = {};
+    field.beforeDraw = function (ctx, t) {
+      if (!ready) return;
+      var p = easeProgress(t), s = Math.min(STOPS.length - 2, Math.floor(p)), u = p - s, f = smooth(u);
+      var A = STOPS[s], B = STOPS[s + 1];
+      var brainA = A.indexOf('brain') === 0, brainB = B.indexOf('brain') === 0;
+      var camA = brainA ? camera(A, t) : null, camB = brainB ? camera(B, t) : null;
+      var same = A === B || (brainA && brainB);   // same points at both ends (plan → 3D only turns the camera)
+      if (brainA && brainB) { camA = camB = mixCam(camA, camB, f); }
+      var rest = same || u <= 0 ? 0 : u >= 1 ? 1 : -1;   // resting on one section: only that keyframe is needed
+      var key = STAGGER[s], SW = TRANS.stagger;
+      // in the dark hero only the dots inside the cursor's light can be seen: don't draw the rest
+      var cull = !game.on && p < 0.15, lx = mouse.on ? mouse.x : W / 2, ly = mouse.on ? mouse.y : H / 2, LR2 = 270 * 270;
+      var mode = s === 1 ? FS.trans : 'wave', RB = FS.burstSize * Math.hypot(W, H) * 0.35;   // the transition test is city → brain only
+      for (var i = 0; i < N; i++) {
+        var d = field.dots[i], fi = rest;
+        if (fi < 0 && mode === 'burst') fi = 0.5;   // worked out per dot below (the camera moves even before a dot does)
+        else if (fi < 0) { fi = (u - (key ? key[i] : i / N) * SW) / (1 - SW); fi = fi <= 0 ? 0 : fi >= 1 ? 1 : fi * fi * (3 - 2 * fi); }
+        if (fi === 0 || fi === 1) {
+          var q = fi ? keyPoint(B, i, t, camB) : keyPoint(A, i, t, camA);
+          d.hx = q.x; d.hy = q.y; d.a = Math.round(q.a * 20) / 20; d.color = q.color; d.r = q.r;
+          if (cull && (q.x - lx) * (q.x - lx) + (q.y - ly) * (q.y - ly) > LR2) d.a = 0;
+          continue;
+        }
+        var a = keyPoint(A, i, t, camA), ax = a.x, ay = a.y, aa = a.a, ac = a.color, ar = a.r;
+        var b = keyPoint(B, i, t, camB), dx = b.x - ax, dy = b.y - ay, arc, bend;
+        if (mode === 'burst') {
+          burstStep(i, ax, ay, b.x, b.y, u, W / 2, H / 2, RB);
+          fi = trOut.fi; arc = Math.sin(Math.PI * fi);
+          d.hx = trOut.x; d.hy = trOut.y;
+          d.a = Math.round(Math.min(1, aa + (b.a - aa) * fi + arc * TRANS.glow * 1.4) * 20) / 20;
+          d.color = fi < 0.3 ? ac : b.color;
+          d.r = Math.min(3.2, (ar + (b.r - ar) * fi + arc * 0.3) * Math.sqrt(trOut.z));   // near the camera: bigger
+          continue;
+        }
+        arc = Math.sin(Math.PI * fi); bend = arc * TRANS.curve;
+        if (mode === 'spiral') { spiralStep(ax, ay, b.x, b.y, fi, W / 2, H / 2); d.hx = trOut.x; d.hy = trOut.y; }
+        else {
+          d.hx = ax + dx * fi - dy * bend;   // a curve, always bending the same way
+          d.hy = ay + dy * fi + dx * bend;
+        }
+        d.a = Math.round(Math.min(1, aa + (b.a - aa) * fi + arc * TRANS.glow) * 20) / 20;
+        d.color = fi < 0.5 ? ac : b.color;
+        d.r = Math.min(1.6, ar + (b.r - ar) * fi + arc * 0.3);
+      }
+      var cityFade = Math.max(0, 1 - Math.max(0, p - 1) * 1.6);   // streets + agents leave as the brain forms
+      css(streetsCanvas, 'opacity', +cityFade.toFixed(3));
+      css(creditEl, 'opacity', +cityFade.toFixed(3));
+      overlays(p);
+    };
+    field.afterDraw = function (ctx, t) {
+      if (!ready) return;
+      var p = progress();
+      var cityVis = game.on ? 1 : Math.max(0, 1 - Math.max(0, p - 0.95) * 2.5);
+      drawRoutes(ctx, t, cityVis);
+      drawAgents(ctx, t, cityVis);
+      if (full) { var pinA = band(p, 5.7, 6.4, 0.2); if (pinA > 0) drawPins(ctx, pinA); }
+    };
+
+    // ── overlays: the dark veil, the hero, text sections ───────────────────
+    var veil = document.getElementById('veil'), glow = document.getElementById('glow');
+    var hero = document.getElementById('ov-hero'), heroContent = document.getElementById('hero-content'), playBtn = document.getElementById('play');
+    var creditEl = document.getElementById('credit'), aboutEl = document.getElementById('ov-about'), moreEl = document.getElementById('more'), pvalEl = document.getElementById('pval'), ovEls = {};
+    function css(el, prop, v) { if (el['_' + prop] !== v) { el['_' + prop] = v; el.style[prop] = v; } }   // only touch the page when a value changes
+    function fade(el, v) { v = +v.toFixed(3); css(el, 'opacity', v); css(el, 'visibility', v > 0 ? 'visible' : 'hidden'); return v; }
+    function setOv(id, v) { var el = ovEls[id] || (ovEls[id] = document.getElementById(id)); v = fade(el, v); css(el, 'pointerEvents', v > 0.5 ? 'auto' : 'none'); }
+    var railEls = [], railOn = null;
+    function overlays(p) {
+      // the city lights up as you scroll: the veil lifts (fully gone by p = 0.9)
+      var dark = game.on ? 0 : 1 - smooth((p - 0.05) / 0.85);
+      fade(veil, dark); fade(glow, dark);
+      // the name moves up and away as you scroll
+      if (fade(hero, game.on ? 0 : 1 - smooth((p - 0.45) / 0.5)) > 0)
+        css(heroContent, 'transform', 'translateY(' + (-p * 34).toFixed(2) + 'vh) scale(' + (1 - 0.28 * smooth(p)).toFixed(4) + ')');
+      // the quiet game button: only while the city is bright
+      var pb = fade(playBtn, game.on ? 0 : band(p, 0.55, 1.25, 0.2) * 0.9);
+      css(playBtn, 'pointerEvents', pb > 0.2 ? 'auto' : 'none');
+
+      var fieldsIn = band(p, 1.55, 2.5, 0.25);
+      setOv('ov-fields', fieldsIn);
+      if (fieldsIn > 0) animateFields(fieldsIn);
+      if (fieldsIn > 0.3 && p > 1.85 && !typeT0) typeT0 = performance.now();   // the brain has formed: start typing
+      if (fieldsIn === 0) typeT0 = 0;                                // gone: type again next time
+      if (fieldsIn > 0) typeFields(performance.now());
+      var aboutIn = band(p, 2.55, 4.35, 0.35);
+      setOv('ov-about', aboutIn);
+      if (aboutIn > 0) css(aboutEl, 'transform', PHONE ? 'translateY(' + (24 * (1 - aboutIn)).toFixed(1) + 'px)' : 'translateY(-50%) translateX(' + (30 * (1 - aboutIn)).toFixed(1) + 'px)');
+      setOv('ov-career', band(p, 4.6, 5.45, 0.25));
+      var rest = 9;   // how far the page is from the nearest section with a scroll hint (City … Map)
+      for (var si = 1; si < SNAPS.length - 1; si++) rest = Math.min(rest, Math.abs(p - SNAPS[si][0]));
+      fade(moreEl, game.on ? 0 : 1 - smooth(rest / 0.3));
+      if (hoverPin && Math.abs(p - 6) > 0.3) { hoverPin = null; tip.classList.remove('show'); }   // scrolled away from the map (a tapped pin's note)
+      setOv('ov-cards', band(p, 6.7, 8, 0.25));
+      setOv('ov-links', band(p, 6.85, 8, 0.1));
+      var pv2 = 'scroll ' + p.toFixed(2); if (pvalEl._txt !== pv2) { pvalEl._txt = pv2; pvalEl.textContent = pv2; }
+      var near = railEls.reduce(function (b, el) { return Math.abs(p - el.dataset.p) < Math.abs(p - b.dataset.p) ? el : b; }, railEls[0]);
+      if (near !== railOn) { railOn = near; railEls.forEach(function (el) { el.classList.toggle('on', el === near); }); }
+    }
+    window.addEventListener('pointermove', function (e) {
+      mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true;
+      veil.style.setProperty('--mx', e.clientX + 'px'); veil.style.setProperty('--my', e.clientY + 'px');
+      glow.style.setProperty('--mx', e.clientX + 'px'); glow.style.setProperty('--my', e.clientY + 'px');
+    });
+    document.addEventListener('pointerleave', function () { mouse.on = false; });
+
+    SNAPS.forEach(function (sn) {
+      var stop = document.createElement('i'); stop.className = 'snap'; stop.style.top = (sn[0] * 100) + 'vh';
+      document.querySelector('.story').appendChild(stop);
+      document.querySelector('.home-footer').classList.add('stop');
+      var el = document.createElement('i'); el.title = sn[1]; el.dataset.p = sn[0];
+      el.addEventListener('click', function () { if (game.on) return; history.replaceState(null, '', location.pathname); window.scrollTo({ top: sn[0] * window.innerHeight, behavior: 'smooth' }); });
+      document.getElementById('rail').appendChild(el); railEls.push(el);
+    });
+
+    function buildCardLinks() {
+      var holder = document.getElementById('ov-links');
+      holder.innerHTML = '';
+      cardBoxes.map(function (b, k) { return { b: b, k: k }; })
+        .sort(function (m, n) { return m.b.def.slot - n.b.def.slot; })   // in the order they stand (for the Tab key too)
+        .forEach(function (o) {
+        var b = o.b, k = o.k, a = document.createElement('a'), g = Lab.GROUPS[b.def.group];
+        a.className = 'pcard'; a.href = b.def.href;
+        a.style.left = b.x + 'px'; a.style.top = b.y + 'px'; a.style.width = b.w + 'px'; a.style.height = b.h + 'px';
+        a.style.setProperty('--c', g.color);
+        if (PHONE) a.style.setProperty('--pl', (b.pic.w + 22) + 'px');   // the text starts right of the picture
+        a.innerHTML = '<div class="pcard-text"><h3></h3><p></p><span class="pcard-btn">Explore →</span></div>';
+        a.querySelector('h3').textContent = g.label; a.querySelector('p').textContent = b.def.sub;
+        a.addEventListener('mouseenter', function () { cardHover = k; });
+        a.addEventListener('mouseleave', function () { cardHover = -1; });
+        holder.appendChild(a);
+      });
+    }
+    var tip = document.getElementById('tip'), touchPin = false, lastTouch = false;
+    function pinUnder(e, reach) {
+      var p = progress();
+      hoverPin = null; document.body.style.cursor = '';
+      if (!full || Math.abs(p - 6) > 0.3) { tip.classList.remove('show'); return; }
+      var best = null, bd = reach;
+      pins.forEach(function (q) { var d = Math.hypot(q.x - e.clientX, q.y - e.clientY); if (d < bd) { bd = d; best = q; } });
+      if (!best) { tip.classList.remove('show'); return; }
+      hoverPin = best; document.body.style.cursor = 'pointer';
+      tip.style.left = Math.max(140, Math.min(W - 140, best.x)) + 'px'; tip.style.top = best.y + 'px'; tip.style.setProperty('--c', best.color);
+      tip.querySelector('b').textContent = best.project.title + (best.project.year ? ' (' + best.project.year + ')' : '');
+      tip.querySelector('span').textContent = best.place + (best.project.credit ? ' · Credit: ' + best.project.credit : '');
+      tip.classList.add('show');
+    }
+    window.addEventListener('pointermove', function (e) { if (e.pointerType !== 'touch') pinUnder(e, 9); });
+    window.addEventListener('pointerdown', function (e) {
+      lastTouch = e.pointerType === 'touch';
+      if (!lastTouch) { touchPin = false; return; }
+      var was = hoverPin; pinUnder(e, 22); touchPin = !!hoverPin && hoverPin === was;   // the same pin tapped twice
+    });
+
+    window.addEventListener('click', function (e) {
+      var p = progress();
+      if (e.target.closest && e.target.closest('a, button, input, label, #hud, .rail, .debug')) return;
+      if (full && !game.on && p > 1.6 && p < 4.5) Lab.fx.network(field, e.clientX, e.clientY, '#c4b5fd');
+      if (ready && !game.on && p < 1.3) routesFrom(e.clientX, e.clientY);
+      if (hoverPin && (touchPin || !lastTouch)) { history.replaceState(null, '', location.pathname); window.scrollTo({ top: 7 * window.innerHeight, behavior: 'smooth' }); }   // a pin takes you down to the three cards
+    });
+
+    // career graph: click an area or card to open its details (same as the site)
+    document.querySelectorAll('#ov-career [data-tip]').forEach(function (area) {
+      area.addEventListener('click', function (e) {
+        var tipEl = document.getElementById('tip-' + area.getAttribute('data-tip'));
+        if (!tipEl) return;
+        document.querySelectorAll('.tl-area-tip.visible').forEach(function (x) { if (x !== tipEl) x.classList.remove('visible'); });
+        tipEl.classList.toggle('visible');
+        e.stopPropagation();
+      });
+    });
+    document.addEventListener('click', function () { document.querySelectorAll('.tl-area-tip.visible').forEach(function (x) { x.classList.remove('visible'); }); });
+
+    // ── the game: you are Agent Smith. Agents in your reach join your network (green) and follow you, just like
+    // before the game; move too fast and they drop out and go their own way. The count is your network right now. ──
+    // The HUD is built once; each frame only its text changes (rebuilding it every frame swallowed clicks on the button).
+    var hud = document.getElementById('hud');
+    hud.innerHTML = '<span id="hud-t"></span><button id="hud-x"></button>';
+    var hudT = document.getElementById('hud-t'), hudX = document.getElementById('hud-x');
+    hudX.addEventListener('click', function (e) { e.stopPropagation(); stopGame(); });
+    function startGame() {
+      if (!/p=/.test(location.hash)) window.scrollTo(0, window.innerHeight);   // the bright-city stop (tests jump with #p= instead)
+      document.documentElement.style.overflow = 'hidden';   // stops the scrolling
+      document.body.classList.add('game');
+      bringAgentsOnScreen();
+      field.still = true;   // the building dots stay, but hold still
+      game = { on: true, start: performance.now(), best: 0 };
+    }
+    function stopGame() {
+      game = { on: false };
+      field.still = false;
+      document.documentElement.style.overflow = '';
+      document.body.classList.remove('game');
+      css(hud, 'display', 'none');
+    }
+    function clock(ms) { var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+    function setText(el, s) { if (el._txt !== s) { el._txt = s; el.textContent = s; } }
+    function updateHud(t, inNet) {   // no win: just how many are with you now, and your best
+      if (inNet > game.best) game.best = inNet;
+      css(hud, 'display', 'block');
+      setText(hudT, 'AGENT SMITH · move slowly, gather them · ' + inNet + ' in your network · best ' + game.best + ' · ' + clock(t - game.start));
+      setText(hudX, '✕ exit');
+    }
+    playBtn.addEventListener('click', function (e) { e.stopPropagation(); startGame(); });
+    window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && game.on) stopGame(); });
+
+    // ── first load: the dark screen lifts once the city is drawn, the photo is in and the fonts are loaded ──
+    var loaderEl = document.getElementById('loader'), heroImg = document.querySelector('#ov-hero .hero-profile-pic');
+    var loaderHint = setTimeout(function () { loaderEl.classList.add('slow'); }, 1500);
+    function imgReady(img) { return new Promise(function (r) { if (!img || img.complete) r(); else { img.addEventListener('load', r); img.addEventListener('error', r); } }); }
+    Promise.all([arriveAt ? arrived : cityShown, imgReady(heroImg), document.fonts ? document.fonts.ready : null])
+      .then(function () { requestAnimationFrame(function () { requestAnimationFrame(liftLoader); }); });   // two frames: the city has been drawn
+    setTimeout(liftLoader, 15000);   // never stay dark if something is very slow
+    function liftLoader() {
+      if (!document.body.classList.contains('loading')) return;
+      clearTimeout(loaderHint);
+      document.body.classList.remove('loading');   // the hero's fade-ins start now
+      loaderEl.classList.add('gone');
+      startTypewriter();
+    }
+
+    // hero typewriter — same words and timing as the live home page (starts when the loading screen lifts)
+    function startTypewriter() {
+      var words = ['Computational Design', 'Urban AI', 'AI Engineer', 'AEC Automation', 'Generative Design'];
+      var el = document.getElementById('typewriter'), wi = 0, ci = 0, del = false;
+      (function tick() {
+        var cur = words[wi];
+        if (!del) {
+          el.textContent = cur.substring(0, ++ci);
+          if (ci === cur.length) return setTimeout(function () { del = true; tick(); }, 2500);
+          setTimeout(tick, 60);
+        } else {
+          el.textContent = cur.substring(0, --ci);
+          if (ci === 0) { del = false; wi = (wi + 1) % words.length; return setTimeout(tick, 400); }
+          setTimeout(tick, 35);
+        }
+      })();
+    }
+
+    // ── test switches: #p=3 jump · -settle snap dots · -perf time frames · -mouse=x,y fake cursor · -game start the game ──
+    function initTests() {
+      var h = location.hash, mm = /mouse=(\d+),(\d+)/.exec(h);
+      if (mm) {
+        mouse = { x: +mm[1], y: +mm[2], on: true };
+        [veil, glow].forEach(function (el) { el.style.setProperty('--mx', mm[1] + 'px'); el.style.setProperty('--my', mm[2] + 'px'); });
+      }
+      if (/game/.test(h)) startGame();
+      if (/settle/.test(h)) {
+        field.beforeDraw(field.ctx, performance.now());
+        field.dots.forEach(function (d) { d.x = d.hx; d.y = d.hy; d.vx = d.vy = 0; });
+      }
+      if (/perf/.test(h)) {
+        var t = performance.now(), times = [];
+        for (var f = 0; f < 100; f++) { t += 16.7; var s0 = performance.now(); field.frame(t); field.ctx.getImageData(0, 0, 1, 1); times.push(performance.now() - s0); }
+        document.body.insertAdjacentHTML('beforeend', '<pre id="perf" style="display:none">' + JSON.stringify({ p: progress(), points: N,
+          avgFrame: +(times.reduce(function (a, b) { return a + b; }, 0) / times.length).toFixed(2), slowest: +Math.max.apply(null, times).toFixed(1),
+          careerDots: CAR.length }) + '</pre>');
+      }
+    }
+  })();
+  </script>
 </body>
 </html>
