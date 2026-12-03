@@ -422,40 +422,41 @@ nav.subsite-nav a.active {
   display: block;
 }
 
-/* ── FOOTER ── */
+/* ── FOOTER: one line — a call to write on the left (the mail as a button; opens Gmail), LinkedIn, GitHub and © on the right ── */
 
-footer.subsite-footer {
-  padding: 2.5rem;
+.cta-footer {
   margin-top: 4rem;
+  background: var(--bg-dark);
   border-top: 1px solid var(--border);
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  text-align: center;
-}
-
-.footer-links {
-  display: flex;
-  gap: 1.5rem;
+  justify-content: space-between;
   flex-wrap: wrap;
-  justify-content: center;
+  gap: 0.8rem 2rem;
+  padding: 1.1rem 6vw;
 }
 
-.footer-links a {
-  color: var(--text-muted);
-  text-decoration: none;
-  font-size: 0.85rem;
-  transition: color 0.2s;
-}
+.foot-cta { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.foot-cta span { font: 600 1.05rem var(--font-heading); color: var(--text-primary); }
 
-.footer-links a:hover {
+.foot-mail {
+  font: 500 0.85rem var(--font-body);
   color: var(--accent);
+  text-decoration: none;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 0.42rem 1.05rem;
+  transition: background 0.25s, color 0.25s;
 }
+.foot-mail:hover { background: var(--accent); color: var(--bg-dark); }
 
-.footer-copy {
-  font-size: 0.75rem;
-  color: var(--text-muted);
+.foot-rest { display: flex; align-items: center; gap: 1.5rem; font-size: 0.8rem; color: #64748b; }
+.foot-rest a { color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
+.foot-rest a:hover { color: var(--accent); }
+
+@media (max-width: 699px) {
+  .cta-footer { justify-content: center; text-align: center; padding: 1rem 5vw; }
+  .foot-cta, .foot-rest { justify-content: center; }
 }
 
 /* ── IMAGE LOADING SPINNER ── */

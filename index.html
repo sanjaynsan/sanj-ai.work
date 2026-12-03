@@ -81,18 +81,8 @@
     body.debug .pval { display: block; }
     .credit { position: fixed; left: 1rem; bottom: 0.6rem; z-index: 4; font-size: 0.65rem; color: #475569; }
     .credit a { color: inherit; }
-    /* footer: the site's footer, sliding up over the cards at the very end */
-    /* footer: one line — a call to write (the mail as a button) on the left; LinkedIn, GitHub and © on the right */
-    .home-footer { position: relative; z-index: 7; background: #0a0a0f; border-top: 1px solid rgba(255, 255, 255, 0.08);
-                   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem 2rem; padding: 1.1rem 6vw; }
-    .foot-cta { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-    .foot-cta span { font: 600 1.05rem 'Space Grotesk', sans-serif; color: #f1f5f9; }
-    .foot-mail { font: 500 0.85rem 'Inter', sans-serif; color: #c4b5fd; text-decoration: none; border: 1px solid #c4b5fd; border-radius: 999px;
-                 padding: 0.42rem 1.05rem; transition: background 0.25s, color 0.25s; }
-    .foot-mail:hover { background: #c4b5fd; color: #0a0a0f; }
-    .foot-rest { display: flex; align-items: center; gap: 1.5rem; font-size: 0.8rem; color: #64748b; }
-    .foot-rest a { color: #94a3b8; text-decoration: none; transition: color 0.2s; }
-    .foot-rest a:hover { color: #c4b5fd; }
+    /* footer: the site's footer (shared.css .cta-footer), sliding up over the cards at the very end */
+    .home-footer { position: relative; z-index: 7; margin-top: 0; --accent: #c4b5fd; }
     .home-footer.stop { scroll-snap-align: end; }   /* a scroll stop too — switched on only once the section stops exist, or the page would open at the footer */
 
     /* the game: a quiet button, and a small heads-up line while playing */
@@ -113,6 +103,18 @@
            font: 0.8rem ui-monospace, Consolas, monospace; color: #00ff41; background: rgba(0, 10, 3, 0.75);
            border: 1px solid rgba(0, 255, 65, 0.3); border-radius: 6px; padding: 0.45rem 0.8rem; white-space: nowrap; }
     #hud button { font: inherit; color: #0a0a0f; background: #00ff41; border: 0; border-radius: 3px; padding: 0.1rem 0.45rem; margin-left: 0.7rem; cursor: pointer; }
+    #gpanel { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6; width: min(25rem, 90vw);
+              font: 0.8rem/1.65 ui-monospace, Consolas, monospace; color: #86efac; background: rgba(0, 10, 3, 0.82);
+              border: 1px solid rgba(0, 255, 65, 0.3); border-radius: 8px; padding: 1rem 1.25rem 1.1rem; }
+    #gpanel[hidden] { display: none; }
+    #gpanel .g-title { color: #00ff41; letter-spacing: 0.2em; margin-bottom: 0.6rem; }
+    #gpanel ol { list-style: decimal; padding-left: 1.2rem; margin: 0 0 0.6rem; }
+    #gpanel li { margin-bottom: 0.3rem; }
+    #gpanel .g-goal, #gpanel .g-result { color: #00ff41; }
+    #gpanel.done .g-rules, #gpanel:not(.done) .g-result { display: none; }
+    #gpanel .g-btns { display: flex; gap: 0.6rem; margin-top: 0.9rem; }
+    #gpanel button { font: inherit; color: #0a0a0f; background: #00ff41; border: 0; border-radius: 3px; padding: 0.22rem 0.8rem; cursor: pointer; }
+    #gpanel button.g-quiet { background: transparent; color: #86efac; border: 1px solid rgba(0, 255, 65, 0.35); }
     body.game .rail { opacity: 0.15; pointer-events: none; }
     body.game { touch-action: none; }   /* on a phone, dragging moves Agent Smith instead of trying to scroll */
 
@@ -139,8 +141,7 @@
       .about { left: 6vw; right: 1.9rem; top: auto; bottom: 3.8rem; max-width: none; transform: none; }
       #play { bottom: 3.6rem; }
       #more { bottom: 2.1rem; }   /* above the OpenStreetMap credit */
-      .home-footer { justify-content: center; text-align: center; padding: 1rem 5vw; }
-      .foot-cta, .foot-rest { justify-content: center; }
+      #hud { white-space: normal; width: 92vw; text-align: center; font-size: 0.74rem; }   /* the game's score line wraps on a phone */
       .about-head { gap: 0.8rem; margin-bottom: 0.8rem; }
       .about-pic { width: 56px; height: 56px; }
       .about h2 { font-size: 1.9rem; }
@@ -172,7 +173,6 @@
       <h1 class="name">Sanjay Kumar V</h1>
       <div class="typewriter-wrap"><span class="typewriter-text" id="typewriter"></span><span class="cursor">|</span></div>
     </div>
-    <div class="scroll-hint"><p class="scroll-text">What would you like to explore?</p><div class="scroll-arrow"></div></div>
   </section>
 
   <!-- around the brain, in plan view: the three fields Sanjay works between, each in its colour -->
@@ -452,18 +452,32 @@
   <div class="ov cards" id="ov-links"></div>
   <div class="tip" id="tip"><b></b><span></span></div>
 
-  <button id="play" title="A small game: you are Agent Smith">▸ Let's play</button>
+  <button id="play" title="Go Agent Smith — a small game in the city">▸ Let's play</button>
   <div id="more"><i></i>Scroll to explore more</div>
   <div id="hud"></div>
+  <!-- the game's rules (before a round) and result (after 2 minutes): quiet, in the HUD's green -->
+  <div id="gpanel" hidden>
+    <p class="g-title">GO AGENT SMITH</p>
+    <div class="g-rules">
+      <ol>
+        <li>Move slowly. Every agent within your reach becomes your clone and turns green.</li>
+        <li>Keep your crowd close: move too fast and your clones break away.</li>
+        <li>Agents run fast on primary and secondary roads, slowly on internal streets.</li>
+      </ol>
+      <p class="g-goal">Goal: more than 100 clones in 2 minutes. Make it and play on for your best.</p>
+    </div>
+    <p class="g-result"></p>
+    <div class="g-btns"><button id="g-go" type="button">&#9656; Start</button><button id="g-x" class="g-quiet" type="button">&#10005; exit</button></div>
+  </div>
 
   <div class="rail" id="rail"></div>
   <div class="pval" id="pval"></div>
   <div class="story"></div>
 
-  <footer class="home-footer">
+  <footer class="cta-footer home-footer">
     <div class="foot-cta">
       <span>Let's work together</span>
-      <a class="foot-mail" href="mailto:sanjaykumar.v.work@gmail.com">sanjaykumar.v.work@gmail.com &rarr;</a>
+      <a class="foot-mail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sanjaykumar.v.work@gmail.com" target="_blank" rel="noopener" title="Write to me in Gmail">sanjaykumar.v.work@gmail.com &rarr;</a>
     </div>
     <div class="foot-rest">
       <a href="https://www.linkedin.com/in/sanjay-kumar-v-7944a1155/" target="_blank" rel="noopener">LinkedIn</a>
@@ -1141,10 +1155,11 @@
       var dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 0.016; lastT = t;
       if (vis <= 0.01) return;
       var Pts = [], k = cityView.k;
+      var REACH = AG.reach, STOP = AG.stopDist;
       for (var i = 0; i < agents.length; i++) {
         var A = agents[i], q = along(EDGES[A.e], A.s, A.fwd), X = cityView.ox + q.x * k, Y = cityView.oy + q.y * k;
-        var dm = mouse.on ? Math.hypot(X - mouse.x, Y - mouse.y) : 1e9, near = dm < AG.reach;
-        stepAgent(A, near && dm > AG.stopDist, near, dt);   // the same in the game: only agents in reach head for you
+        var dm = mouse.on ? Math.hypot(X - mouse.x, Y - mouse.y) : 1e9, near = dm < REACH;
+        stepAgent(A, near && dm > STOP, near, dt);   // the same in the game: only agents in reach head for you
         Pts.push({ x: X, y: Y, a: A, near: near, dm: dm });
       }
       // the game: agents in reach are connected to you (your network) and show green; out of reach they go their own way
@@ -1164,7 +1179,7 @@
       if (mouse.on) {
         Pts.forEach(function (p) {
           if (!p.near) return;
-          var al = Math.round(50 * vis * (1 - p.dm / AG.reach) * AG.cursorLines);
+          var al = Math.round(50 * vis * (1 - p.dm / REACH) * AG.cursorLines);
           if (al > 0) put(links, (p.net ? 4 : p.a.ci) * 64 + al, mouse.x, mouse.y, p.x, p.y);
         });
       }
@@ -1430,8 +1445,8 @@
       setOv('ov-about', aboutIn);
       if (aboutIn > 0) css(aboutEl, 'transform', PHONE ? 'translateY(' + (24 * (1 - aboutIn)).toFixed(1) + 'px)' : 'translateY(-50%) translateX(' + (30 * (1 - aboutIn)).toFixed(1) + 'px)');
       setOv('ov-career', band(p, 4.6, 5.45, 0.25));
-      var rest = 9;   // how far the page is from the nearest section with a scroll hint (City … Map)
-      for (var si = 1; si < SNAPS.length - 1; si++) rest = Math.min(rest, Math.abs(p - SNAPS[si][0]));
+      var rest = 9;   // how far the page is from the nearest section with a scroll hint (Hero … Map)
+      for (var si = 0; si < SNAPS.length - 1; si++) rest = Math.min(rest, Math.abs(p - SNAPS[si][0]));
       fade(moreEl, game.on ? 0 : 1 - smooth(rest / 0.3));
       if (hoverPin && Math.abs(p - 6) > 0.3) { hoverPin = null; tip.classList.remove('show'); }   // scrolled away from the map (a tapped pin's note)
       setOv('ov-cards', band(p, 6.7, 8, 0.25));
@@ -1497,7 +1512,7 @@
 
     window.addEventListener('click', function (e) {
       var p = progress();
-      if (e.target.closest && e.target.closest('a, button, input, label, #hud, .rail, .debug')) return;
+      if (e.target.closest && e.target.closest('a, button, input, label, #hud, #gpanel, .rail, .debug')) return;
       if (full && !game.on && p > 1.6 && p < 4.5) Lab.fx.network(field, e.clientX, e.clientY, '#c4b5fd');
       if (ready && !game.on && p < 1.3) routesFrom(e.clientX, e.clientY);
       if (hoverPin && (touchPin || !lastTouch)) { history.replaceState(null, '', location.pathname); window.scrollTo({ top: 7 * window.innerHeight, behavior: 'smooth' }); }   // a pin takes you down to the three cards
@@ -1515,8 +1530,9 @@
     });
     document.addEventListener('click', function () { document.querySelectorAll('.tl-area-tip.visible').forEach(function (x) { x.classList.remove('visible'); }); });
 
-    // ── the game: you are Agent Smith. Agents in your reach join your network (green) and follow you, just like
-    // before the game; move too fast and they drop out and go their own way. The count is your network right now. ──
+    // ── the game, "Go Agent Smith" (Sanjay's name): you are Agent Smith. Agents in your reach become your clones (green) and follow you, just like
+    // before the game; move too fast and they break away. Rules first (Start), then a 2-minute round; the score is
+    // your biggest crowd, the goal (Sanjay) more than 100 clones. ──
     // The HUD is built once; each frame only its text changes (rebuilding it every frame swallowed clicks on the button).
     var hud = document.getElementById('hud');
     hud.innerHTML = '<span id="hud-t"></span><button id="hud-x"></button>';
@@ -1528,7 +1544,20 @@
       document.body.classList.add('game');
       bringAgentsOnScreen();
       field.still = true;   // the building dots stay, but hold still
-      game = { on: true, start: performance.now(), best: 0 };
+      game = { on: true, phase: 'rules', best: 0 };
+      gpanel.classList.remove('done'); gpanel.hidden = false;   // the rules, then Start
+      setText(goBtn, '▸ Start');
+    }
+    function beginRound() {   // Start / Play again: the 2-minute clock runs from now
+      game = { on: true, phase: 'play', start: performance.now(), best: 0 };
+      gpanel.hidden = true;
+    }
+    function endRound() {
+      game.phase = 'done';
+      css(hud, 'display', 'none');
+      setText(resultEl, 'Game over. Your biggest crowd: ' + game.best + ' clones. The goal is more than ' + GOAL + ' in 2 minutes.');
+      setText(goBtn, '▸ Play again');
+      gpanel.classList.add('done'); gpanel.hidden = false;
     }
     function stopGame() {
       game = { on: false };
@@ -1536,15 +1565,24 @@
       document.documentElement.style.overflow = '';
       document.body.classList.remove('game');
       css(hud, 'display', 'none');
+      gpanel.hidden = true;
     }
     function clock(ms) { var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
     function setText(el, s) { if (el._txt !== s) { el._txt = s; el.textContent = s; } }
-    function updateHud(t, inNet) {   // no win: just how many are with you now, and your best
+    var GOAL = 100, ROUND = 120000;   // more than 100 clones in 2 minutes
+    function updateHud(t, inNet) {   // during a round: your crowd now, your biggest, the goal, the time left (after a made goal: time played)
+      if (game.phase !== 'play') return;
+      var left = ROUND - (t - game.start);
+      if (left <= 0 && !game.made) { if (game.best > GOAL) game.made = true; else { endRound(); return; } }   // 2 minutes: goal missed → game over; made → play on
       if (inNet > game.best) game.best = inNet;
       css(hud, 'display', 'block');
-      setText(hudT, 'AGENT SMITH · move slowly, gather them · ' + inNet + ' in your network · best ' + game.best + ' · ' + clock(t - game.start));
+      setText(hudT, 'GO AGENT SMITH · ' + inNet + ' clones · best ' + game.best + (game.best > GOAL ? ' ✓ goal' : ' · goal ' + GOAL + '+') + ' · ' +
+        (game.made ? clock(t - game.start) + ' · play on' : clock(left + 999) + ' left'));
       setText(hudX, '✕ exit');
     }
+    var gpanel = document.getElementById('gpanel'), goBtn = document.getElementById('g-go'), resultEl = gpanel.querySelector('.g-result');
+    goBtn.addEventListener('click', function (e) { e.stopPropagation(); beginRound(); });
+    document.getElementById('g-x').addEventListener('click', function (e) { e.stopPropagation(); stopGame(); });
     playBtn.addEventListener('click', function (e) { e.stopPropagation(); startGame(); });
     window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && game.on) stopGame(); });
 
